@@ -62,6 +62,7 @@ export default function MessageCard ({
               <span className='pb-tag' style={{ color: '#b45309' }}><PushpinOutlined /> 置顶</span>
             )}
             {item.status === 0 && <span className='pb-tag'>审核中</span>}
+            {item.status === 2 && <span className='pb-tag' style={{ color: '#b91c1c' }}>已隐藏</span>}
             {item.website && (
               <a href={item.website} target='_blank' rel='noreferrer' className='pb-tag'>网站</a>
             )}
@@ -102,13 +103,24 @@ export default function MessageCard ({
             >
               <PushpinOutlined /> {item.is_top ? '取消置顶' : '置顶'}
             </button>
-            <button
-              type='button'
-              className='pb-message-card__action'
-              onClick={() => onStatus(item.id, { status: 2 })}
-            >
-              <EyeInvisibleOutlined /> 隐藏
-            </button>
+            {item.status !== 1 && (
+              <button
+                type='button'
+                className='pb-message-card__action'
+                onClick={() => onStatus(item.id, { status: 1 })}
+              >
+                {item.status === 0 ? '通过' : '恢复'}
+              </button>
+            )}
+            {item.status !== 2 && (
+              <button
+                type='button'
+                className='pb-message-card__action'
+                onClick={() => onStatus(item.id, { status: 2 })}
+              >
+                <EyeInvisibleOutlined /> 隐藏
+              </button>
+            )}
             <button type='button' className='pb-message-card__action' onClick={handleDelete}>
               <DeleteOutlined /> 删除
             </button>

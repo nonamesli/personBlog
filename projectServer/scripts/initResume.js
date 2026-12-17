@@ -1,6 +1,7 @@
 // 初始化简历默认数据
 // 将 config/resumeDefault.js 中的 schema 与 content 写入 resume 表
 
+require('dotenv').config();
 const connection = require('../mysql/connect');
 const { resumeSchema, defaultResumeData } = require('../config/resumeDefault');
 

@@ -2,7 +2,8 @@ import http from 'utils/http';
 
 export const getResume = () => http({
   url: '/api/getResume',
-  method: 'get'
+  method: 'get',
+  skipAuthRedirect: true
 });
 
 export const updateResume = (data) => http({

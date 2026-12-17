@@ -3,7 +3,8 @@ import http from 'utils/http';
 export const aiChat = (data) => http({
   url: '/api/ai/chat',
   method: 'post',
-  data
+  data,
+  skipAuthRedirect: true
 });
 
 export const getAiConfig = () => http({

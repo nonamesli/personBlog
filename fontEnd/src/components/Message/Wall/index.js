@@ -14,6 +14,8 @@ export default function MessageWall ({
   onSortChange,
   onRetry,
   admin,
+  adminStatus,
+  onAdminStatusChange,
   onLike,
   onReply,
   onStatus,
@@ -40,6 +42,26 @@ export default function MessageWall ({
           ))}
         </div>
       </div>
+
+      {admin && (
+        <div className='pb-message-wall__sort' role='group' aria-label='留言状态筛选' style={{ marginBottom: 14 }}>
+          {[
+            { value: '1', label: '已发布' },
+            { value: '0', label: '待审核' },
+            { value: '2', label: '已隐藏' },
+            { value: 'all', label: '全部' }
+          ].map(opt => (
+            <button
+              key={opt.value}
+              type='button'
+              className={`pb-filters__chip ${adminStatus === opt.value ? 'is-active' : ''}`}
+              onClick={() => onAdminStatusChange(opt.value)}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {status === 'loading' && <MessageSkeleton rows={3} />}
       {status === 'error' && <ErrorState error={error} onRetry={onRetry} />}

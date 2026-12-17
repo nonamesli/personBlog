@@ -56,6 +56,7 @@ function mapMessageRow (row, { liked = false } = {}) {
       ? { content: replyContent, createdAt: row.reply_at || null }
       : null,
     created_at: row.created_at,
+    status: row.status === undefined ? 1 : Number(row.status),
     is_author: Number(row.user_id) === 1,
     liked: !!liked
   };

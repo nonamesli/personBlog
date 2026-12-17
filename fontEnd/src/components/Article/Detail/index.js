@@ -34,7 +34,10 @@ export default function Detail () {
     { deps: [id], emptyWhen: data => !(data?.data?.length) }
   );
 
-  const article = detailReq.data?.data?.[0];
+  const rawArticle = detailReq.data?.data?.[0];
+  // 切换文章时 useRequest 会保留上一份 data，id 不一致时按 loading 处理，避免闪回旧内容
+  const article = rawArticle && String(rawArticle.id) === String(id) ? rawArticle : null;
+  const detailStatus = detailReq.status === 'success' && rawArticle && !article ? 'loading' : detailReq.status;
   const activeId = useScrollSpy(toc.map(item => item.id));
 
   const canEdit = article && (isAdmin || (user && Number(user.id) === Number(article.user_id)));
@@ -101,7 +104,7 @@ export default function Detail () {
       {article && <ReadingProgress targetRef={bodyRef} />}
       <PageContainer>
         <AsyncBoundary
-          status={detailReq.status}
+          status={detailStatus}
           error={detailReq.error}
           onRetry={detailReq.refresh}
           skeleton={<ArticleDetailSkeleton />}

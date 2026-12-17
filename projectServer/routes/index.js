@@ -238,8 +238,11 @@ router.get('/api/getArticleDetailById', optionalAuth, async function (req, res) 
 router.post('/api/addArticle', authMiddleware, async function (req, res) {
   let { title, type, desc: description, content, is_public = 1, tags } = req.body;
   if (!title || !String(title).trim()) return fail(res, 400, '标题不能为空');
+  if (String(title).trim().length > 200) return fail(res, 400, '标题不能超过 200 字');
   if (!isValidType(type)) return fail(res, 400, '文章类型只能是 tech 或 live');
   if (!content || !String(content).trim()) return fail(res, 400, '正文不能为空');
+  if (String(content).length > 200000) return fail(res, 400, '正文不能超过 20 万字符');
+  if (description && String(description).length > 500) return fail(res, 400, '摘要不能超过 500 字');
 
   const userId = req.user.userId;
   const submiter = req.user.nickname || req.user.username;
@@ -274,8 +277,11 @@ router.post('/api/updateArticle', authMiddleware, async function (req, res) {
   let { id, title, type, desc: description, content, is_public = 1, tags } = req.body;
   if (!id) return fail(res, 400, '缺少文章 ID');
   if (!title || !String(title).trim()) return fail(res, 400, '标题不能为空');
+  if (String(title).trim().length > 200) return fail(res, 400, '标题不能超过 200 字');
   if (!isValidType(type)) return fail(res, 400, '文章类型只能是 tech 或 live');
   if (!content || !String(content).trim()) return fail(res, 400, '正文不能为空');
+  if (String(content).length > 200000) return fail(res, 400, '正文不能超过 20 万字符');
+  if (description && String(description).length > 500) return fail(res, 400, '摘要不能超过 500 字');
 
   const isAdminUser = req.user.role === 'admin';
   try {
@@ -417,8 +423,12 @@ router.post('/api/updateResumeSchema', authMiddleware, requireAdmin, async funct
 // AI 对话（后端代理，保护 API Key）
 router.post('/api/ai/chat', async function (req, res) {
   const { message, history = [] } = req.body;
-  if (!message) {
+  const text = typeof message === 'string' ? message.trim() : '';
+  if (!text) {
     return fail(res, 400, '消息不能为空');
+  }
+  if (text.length > 2000) {
+    return fail(res, 400, '单条消息不能超过 2000 字');
   }
 
   const apiKey = getConfig('AI_API_KEY');
@@ -431,10 +441,16 @@ router.post('/api/ai/chat', async function (req, res) {
   }
 
   try {
+    // 只保留最近 10 轮，限制单条长度与角色，避免上游 400 或超长请求
+    const safeHistory = (Array.isArray(history) ? history : [])
+      .filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string')
+      .slice(-10)
+      .map(item => ({ role: item.role, content: item.content.slice(0, 2000) }));
+
     const messages = [
       { role: 'system', content: systemPrompt },
-      ...(Array.isArray(history) ? history : []),
-      { role: 'user', content: message }
+      ...safeHistory,
+      { role: 'user', content: text }
     ];
 
     const response = await axios.post(
@@ -452,10 +468,9 @@ router.post('/api/ai/chat', async function (req, res) {
     const reply = response.data.choices?.[0]?.message?.content || 'AI 没有返回内容';
     ok(res, reply);
   } catch (err) {
-    const detail = err.response?.data;
-    console.error('AI 调用失败:', detail || err.message);
-    const msg = detail?.error?.message || detail?.message || 'AI 服务调用失败';
-    fail(res, 500, msg);
+    // 上游错误详情只记录在服务端，避免把供应商报文/密钥线索透传给前端
+    console.error('AI 调用失败:', err.response?.status, err.response?.data || err.message);
+    fail(res, 502, 'AI 服务暂时不可用，请稍后重试');
   }
 });
 
@@ -475,12 +490,12 @@ router.post('/api/admin/aiConfig', authMiddleware, requireAdmin, async function 
   if (!AI_BASE_URL || !AI_MODEL) {
     return fail(res, 400, 'Base URL 和 Model 不能为空');
   }
-  // 如果前端传的是脱敏后的 Key（含 ****），则保持原值不变
-  if (AI_API_KEY && AI_API_KEY.includes('****')) {
-    AI_API_KEY = getConfig('AI_API_KEY');
-  }
+  const nextKey = typeof AI_API_KEY === 'string' ? AI_API_KEY.trim() : '';
   try {
-    await setConfig('AI_API_KEY', AI_API_KEY || '', 1, 'AI API Key');
+    // 留空或回传脱敏值（含 ****）时保持原 Key，避免保存配置把已存 Key 清空
+    if (nextKey && !nextKey.includes('****')) {
+      await setConfig('AI_API_KEY', nextKey, 1, 'AI API Key');
+    }
     await setConfig('AI_BASE_URL', AI_BASE_URL, 0, 'AI API Base URL');
     await setConfig('AI_MODEL', AI_MODEL, 0, 'AI 模型名称');
     await setConfig('AI_SYSTEM_PROMPT', AI_SYSTEM_PROMPT || '', 0, 'AI 系统提示词');

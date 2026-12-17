@@ -103,6 +103,7 @@ export default function ArticleList ({ defaultCat = 'tech', title, description }
   const loadMore = useCallback(() => {
     if (inFlightRef.current || list.length >= total) return;
     const nextPage = loadedPage + 1;
+    const requestId = requestIdRef.current;
     inFlightRef.current = true;
     setLoadingMore(true);
     setLoadMoreError(null);
@@ -116,12 +117,17 @@ export default function ArticleList ({ defaultCat = 'tech', title, description }
       pageSize: ARTICLE_PAGE_SIZE
     })
       .then(res => {
+        if (requestId !== requestIdRef.current) return;
         setList(prev => [...prev, ...(res.data || [])]);
         setTotal(res.total || 0);
         setLoadedPage(nextPage);
       })
-      .catch(err => setLoadMoreError(err))
+      .catch(err => {
+        if (requestId !== requestIdRef.current) return;
+        setLoadMoreError(err);
+      })
       .finally(() => {
+        if (requestId !== requestIdRef.current) return;
         inFlightRef.current = false;
         setLoadingMore(false);
       });
@@ -151,8 +157,9 @@ export default function ArticleList ({ defaultCat = 'tech', title, description }
     ? '把技术札记与生活随笔放在一起，按时间与热度浏览。'
     : (description || DEFAULT_DESCRIPTION[query.cat] || '');
 
-  const tags = statsReq.data?.tags || [];
-  const stats = statsReq.data;
+  // http 返回的是信封 { data, meta }，业务数据在 data.data
+  const stats = statsReq.data?.data;
+  const tags = stats?.tags || [];
 
   return (
     <div className='pb-page'>

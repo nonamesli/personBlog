@@ -3,7 +3,8 @@ import http from 'utils/http';
 export const getMessages = (params) => http({
   url: '/api/messages',
   method: 'get',
-  params
+  params,
+  skipAuthRedirect: true
 });
 
 export const postMessage = (data) => http({

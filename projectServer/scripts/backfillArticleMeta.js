@@ -2,6 +2,7 @@
 // 用法：
 //   node scripts/backfillArticleMeta.js           # 执行写库
 //   node scripts/backfillArticleMeta.js --dry-run # 只打印将产生的变化
+require('dotenv').config();
 const connection = require('../mysql/connect');
 const { calcWordCount, normalizeTags, parseTags } = require('../services/article');
 

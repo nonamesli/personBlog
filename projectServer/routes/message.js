@@ -29,17 +29,25 @@ function isLiked (req, id) {
   return !!(req.cookies && req.cookies[likeCookieName(id)]);
 }
 
-// 留言列表（status=1 才公开可见）
+// 留言列表：访客只看 status=1；管理员可按 0/1/2/all 筛选（审核/恢复）
 router.get('/api/messages', optionalAuth, async function (req, res) {
   const pageNum = Math.max(Number(req.query.pageNum) || 1, 1);
   const pageSize = Math.min(Math.max(Number(req.query.pageSize) || 10, 1), 50);
   const offset = (pageNum - 1) * pageSize;
   const sort = req.query.sort === 'hot' ? 'hot' : 'new';
+  const isAdmin = req.user && req.user.role === 'admin';
+
+  let statusFilter = 1;
+  if (isAdmin && req.query.status !== undefined) {
+    const raw = String(req.query.status);
+    if (raw === 'all') statusFilter = 'all';
+    else if (['0', '1', '2'].includes(raw)) statusFilter = Number(raw);
+  }
 
   try {
-    const built = sql.buildMessageList({ sort });
-    const rows = await query(built.sql, [offset, pageSize]);
-    const countRows = await query(built.countSql);
+    const built = sql.buildMessageList({ sort, status: statusFilter });
+    const rows = await query(built.sql, [...built.filterParams, offset, pageSize]);
+    const countRows = await query(built.countSql, built.filterParams);
     const statsRows = await query(sql.getMessageStats);
 
     ok(res, {

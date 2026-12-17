@@ -32,7 +32,7 @@ export function AuthProvider ({ children }) {
       setLoginState(true);
       return nextUser;
     } catch (err) {
-      // 401 已由 http.js 统一清理并跳转，其余错误保留本地缓存
+      // getUserInfo 使用 skipAuthRedirect：token 失效只清理本地状态，不打断公开页浏览；其余错误保留本地缓存
       if (err?.isAuthError) {
         setUser(null);
         setLoginState(false);

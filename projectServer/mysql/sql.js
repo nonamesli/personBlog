@@ -189,15 +189,18 @@ exports.updateSystemConfig = `insert into system_config(config_value, is_secret,
 /*
     留言墙
 */
-exports.buildMessageList = function ({ sort }) {
+exports.buildMessageList = function ({ sort, status = 1 }) {
     const order = sort === 'hot'
         ? 'is_top desc, like_count desc, id desc'
         : 'is_top desc, created_at desc, id desc';
+    const where = status === 'all' ? '' : 'where status = ?';
+    const filterParams = status === 'all' ? [] : [Number(status)];
     return {
-        sql: `select id, nickname, website, content, is_top, like_count, reply_content, reply_at,
+        sql: `select id, nickname, website, content, status, is_top, like_count, reply_content, reply_at,
                      user_id, created_at
-              from messages where status = 1 order by ${order} limit ?, ?`,
-        countSql: 'select count(*) as total from messages where status = 1'
+              from messages ${where} order by ${order} limit ?, ?`,
+        countSql: `select count(*) as total from messages ${where}`,
+        filterParams
     };
 };
 

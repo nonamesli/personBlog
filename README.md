@@ -74,7 +74,7 @@ cp .env.example .env
 # 按需填写 JWT_SECRET、IP_SALT、AI_API_KEY 等
 ```
 
-数据库连接仍在 `projectServer/mysql/connect.js` 中配置。
+数据库连接从 `.env` 的 `DB_HOST / DB_PORT / DB_USER / DB_PASSWORD / DB_NAME` 读取，仓库内不保存明文口令。
 
 ### 3. 初始化数据库（顺序固定）
 

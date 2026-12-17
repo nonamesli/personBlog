@@ -12,9 +12,11 @@ export const register = (data) => http({
   data
 });
 
+// 用于恢复登录态：token 过期时只清理本地状态，不打断访客浏览公开页
 export const getUserInfo = () => http({
   url: '/api/getUserInfo',
-  method: 'get'
+  method: 'get',
+  skipAuthRedirect: true
 });
 
 export const changePassword = (data) => http({

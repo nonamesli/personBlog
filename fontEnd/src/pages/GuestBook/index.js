@@ -32,16 +32,22 @@ export default function GuestBook () {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [focusSignal, setFocusSignal] = useState(0);
+  const [adminStatus, setAdminStatus] = useState('1');
   const requestIdRef = useRef(0);
 
-  const fetchPage = useCallback((targetPage, append, sortValue) => {
+  const fetchPage = useCallback((targetPage, append, sortValue, statusValue) => {
     const id = ++requestIdRef.current;
     if (append) setLoadingMore(true);
     else {
       setStatus('loading');
       setError(null);
     }
-    return getMessages({ pageNum: targetPage, pageSize: MESSAGE_PAGE_SIZE, sort: sortValue })
+    return getMessages({
+      pageNum: targetPage,
+      pageSize: MESSAGE_PAGE_SIZE,
+      sort: sortValue,
+      status: statusValue
+    })
       .then(res => {
         if (id !== requestIdRef.current) return;
         const data = res.data || {};
@@ -67,8 +73,13 @@ export default function GuestBook () {
   }, []);
 
   useEffect(() => {
-    fetchPage(1, false, sort);
-  }, [sort, fetchPage]);
+    fetchPage(1, false, sort, adminStatus);
+  }, [sort, adminStatus, fetchPage]);
+
+  // 退出管理员或切换账号后回到公开列表，避免本地残留非公开数据
+  useEffect(() => {
+    if (!isAdmin && adminStatus !== '1') setAdminStatus('1');
+  }, [isAdmin, adminStatus]);
 
   const handleSubmit = async (values) => {
     setSubmitting(true);
@@ -89,8 +100,12 @@ export default function GuestBook () {
         created_at: created.created_at,
         status: created.status
       };
-      setList(prev => [optimistic, ...prev]);
-      setTotal(t => t + 1);
+      const visible = created.status === 1
+        || (isAdmin && (adminStatus === 'all' || String(created.status) === adminStatus));
+      if (visible) {
+        setList(prev => [optimistic, ...prev]);
+        setTotal(t => t + 1);
+      }
       if (created.status === 1) {
         setStatus('success');
         setStats(prev => prev ? { ...prev, total: prev.total + 1 } : prev);
@@ -136,13 +151,17 @@ export default function GuestBook () {
     try {
       const res = await updateMessageStatus(id, patch);
       const updated = res.data;
-      if (patch.status === 2) {
+      const keep = adminStatus === 'all' || String(updated.status) === String(adminStatus);
+      if (keep) {
+        setList(prev => prev.map(row => (
+          row.id === id ? { ...row, status: updated.status, is_top: updated.is_top } : row
+        )));
+      } else {
         setList(prev => prev.filter(row => row.id !== id));
         setTotal(t => Math.max(t - 1, 0));
-        antMessage.success('留言已隐藏');
-      } else {
-        setList(prev => prev.map(row => (row.id === id ? { ...row, is_top: updated.is_top } : row)));
       }
+      const tips = { 0: '留言已转为待审核', 1: '留言已通过 / 恢复', 2: '留言已隐藏' };
+      antMessage.success(tips[updated.status] || '操作成功');
     } catch (err) {
       antMessage.error(err.message || '操作失败');
     }
@@ -178,15 +197,17 @@ export default function GuestBook () {
             total={total}
             sort={sort}
             onSortChange={setSort}
-            onRetry={() => fetchPage(1, false, sort)}
+            onRetry={() => fetchPage(1, false, sort, adminStatus)}
             admin={isAdmin}
+            adminStatus={adminStatus}
+            onAdminStatusChange={setAdminStatus}
             onLike={handleLike}
             onReply={handleReply}
             onStatus={handleStatus}
             onDelete={handleDelete}
             hasMore={list.length < total}
             loadingMore={loadingMore}
-            onLoadMore={() => fetchPage(page + 1, true, sort)}
+            onLoadMore={() => fetchPage(page + 1, true, sort, adminStatus)}
             onFocusForm={() => setFocusSignal(v => v + 1)}
           />
         </div>
