@@ -21,7 +21,12 @@ export const resumeSchema = {
                 email: { type: 'string', title: '邮箱', default: '' },
                 jobType: { type: 'string', title: '工作性质', default: '全职' },
                 expectCity: { type: 'string', title: '期望城市', default: '' },
-                salary: { type: 'string', title: '期望月薪', default: '面议' }
+                salary: { type: 'string', title: '期望月薪', default: '面议' },
+                avatarUrl: { type: 'string', title: '头像地址', default: '' },
+                github: { type: 'string', title: 'GitHub', default: '' },
+                website: { type: 'string', title: '个人网站', default: '' },
+                expectTime: { type: 'string', title: '到岗时间', default: '' },
+                status: { type: 'string', title: '求职状态', default: '' }
             }
         },
         workExperience: {
@@ -92,7 +97,12 @@ export const defaultResumeData = {
         email: '18372620459@163.com',
         jobType: '全职',
         expectCity: '武汉',
-        salary: '面议'
+        salary: '面议',
+        avatarUrl: '',
+        github: 'https://github.com/nonamesli',
+        website: '',
+        expectTime: '一个月内',
+        status: '在职 · 看机会'
     },
     workExperience: [
         {

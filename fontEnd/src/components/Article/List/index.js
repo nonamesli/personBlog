@@ -1,196 +1,258 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { withRouter } from 'react-router-dom'
-import { List, Tag, Empty, Spin, Pagination } from 'antd';
-import { Link } from 'react-router-dom';
-import {
-    CalendarOutlined,
-    UserOutlined,
-    FileTextOutlined,
-    LoadingOutlined
-} from '@ant-design/icons';
-import { getArticleList_request } from 'api/request';
-import { getUserInfo } from 'utils/auth';
-import './index.scss';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useHistory, useLocation } from 'react-router-dom';
+import { ARTICLE_PAGE_SIZE, parseListQuery, toListSearch, TYPE_FULL_LABEL, TYPE_LABEL } from 'constants/article';
+import { getArticleList, getArticleStats } from 'api/article';
+import useMediaQuery from 'hooks/useMediaQuery';
+import useRequest from 'hooks/useRequest';
+import { useAuth } from 'context/AuthContext';
+import PageContainer from 'components/Common/PageContainer';
+import AsyncBoundary from 'components/Common/AsyncBoundary';
+import { ArticleListSkeleton } from 'components/Common/Skeletons';
+import ArticleCard from 'components/Article/Card';
+import ListHeader from 'components/Article/ListHeader';
+import Filters from 'components/Article/Filters';
+import ListEmpty from 'components/Article/ListEmpty';
+import ArticlePagination from 'components/Article/Pagination';
+import LoadMore from 'components/Article/LoadMore';
+import WidgetRank from 'components/Sidebar/WidgetRank';
+import WidgetTags from 'components/Sidebar/WidgetTags';
 
-const PAGE_SIZE = 5;
-const MOBILE_BREAKPOINT = 768;
+const DEFAULT_DESCRIPTION = {
+  tech: '记录前端开发、工具链等领域的实践与思考。从 React 到 Node.js，从 Webpack 到数据库优化，每一篇都是真实项目中踩坑后的沉淀。',
+  live: '生活不止代码，还有诗和远方。这里分享日常感悟、读书笔记、旅行见闻，以及那些与技术无关却同样珍贵的瞬间。'
+};
 
-const Index = (props) => {
+export default function ArticleList ({ defaultCat = 'tech', title, description }) {
+  const history = useHistory();
+  const location = useLocation();
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  const { isAdmin } = useAuth();
+  const query = parseListQuery(location.search, defaultCat);
 
-    const { type, match: { path }, description } = props;
+  const [list, setList] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [status, setStatus] = useState('loading');
+  const [error, setError] = useState(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadMoreError, setLoadMoreError] = useState(null);
+  const [loadedPage, setLoadedPage] = useState(query.page);
+  const [refreshTick, setRefreshTick] = useState(0);
 
-    const [list, setList] = useState([]);
-    const [total, setTotal] = useState(0);
-    const [currentPage, setCurrentPage] = useState(1);
-    const [loading, setLoading] = useState(true);
-    const [loadingMore, setLoadingMore] = useState(false);
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= MOBILE_BREAKPOINT);
+  const inFlightRef = useRef(false);
+  const requestIdRef = useRef(0);
+  const sentinelRef = useRef(null);
 
-    const currentUser = getUserInfo();
-    const isAdmin = currentUser?.role === 'admin';
+  const statsReq = useRequest(
+    () => getArticleStats(query.cat === 'all' ? {} : { type: query.cat }),
+    { deps: [query.cat], emptyWhen: () => false }
+  );
 
-    // 监听窗口变化，判断是否为移动端
-    useEffect(() => {
-        const handleResize = () => {
-            setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT);
-        };
-        window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, []);
+  const rankReq = useRequest(
+    () => getArticleList({ type: query.cat, pageNum: 1, pageSize: 5, sort: 'views' }),
+    { deps: [query.cat], emptyWhen: () => false }
+  );
 
-    // 加载文章列表
-    const fetchList = useCallback((page, isAppend = false) => {
-        if (isAppend) {
-            setLoadingMore(true);
-        } else {
-            setLoading(true);
-        }
-        return getArticleList_request({
-            type,
-            pageNum: String(page),
-            pageSize: String(PAGE_SIZE)
-        }).then((res) => {
-            if (res?.meta?.code === 0) {
-                const data = res.data || [];
-                setTotal(res.total || 0);
-                if (isAppend) {
-                    setList(prev => [...prev, ...data]);
-                } else {
-                    setList(data);
-                }
-            }
-        }).catch(() => { }).finally(() => {
-            setLoading(false);
-            setLoadingMore(false);
-        });
-    }, [type]);
+  useEffect(() => {
+    const id = ++requestIdRef.current;
+    inFlightRef.current = true;
+    setStatus('loading');
+    setError(null);
+    setLoadMoreError(null);
 
-    // type 变化时重置列表
-    useEffect(() => {
-        setCurrentPage(1);
-        fetchList(1, false);
-    }, [type, fetchList]);
+    getArticleList({
+      type: query.cat,
+      tag: query.tag || undefined,
+      keyword: query.keyword || undefined,
+      sort: query.sort,
+      pageNum: query.page,
+      pageSize: ARTICLE_PAGE_SIZE
+    })
+      .then(res => {
+        if (id !== requestIdRef.current) return;
+        const data = res.data || [];
+        setList(data);
+        setTotal(res.total || 0);
+        setLoadedPage(query.page);
+        setStatus(data.length ? 'success' : 'empty');
+      })
+      .catch(err => {
+        if (id !== requestIdRef.current) return;
+        setError(err);
+        setStatus(err.isForbidden ? 'forbidden' : err.isNotFound ? 'notFound' : 'error');
+      })
+      .finally(() => {
+        if (id === requestIdRef.current) inFlightRef.current = false;
+      });
 
-    const onPageChange = (page) => {
-        setCurrentPage(page);
-        fetchList(page, false);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
+    return () => { requestIdRef.current += 1; };
+  }, [query.cat, query.tag, query.keyword, query.sort, query.page, refreshTick]);
 
-    // 移动端滚动加载
-    useEffect(() => {
-        if (!isMobile) return;
+  useEffect(() => {
+    if (!isMobile) return undefined;
+    const node = sentinelRef.current;
+    if (!node || status !== 'success') return undefined;
 
-        const handleScroll = () => {
-            if (loading || loadingMore) return;
-            if (list.length >= total) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0]?.isIntersecting) loadMore();
+    }, { rootMargin: '220px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isMobile, status, list.length, total, loadedPage]);
 
-            const scrollTop = window.scrollY || document.documentElement.scrollTop;
-            const clientHeight = window.innerHeight;
-            const scrollHeight = document.documentElement.scrollHeight;
+  const loadMore = useCallback(() => {
+    if (inFlightRef.current || list.length >= total) return;
+    const nextPage = loadedPage + 1;
+    inFlightRef.current = true;
+    setLoadingMore(true);
+    setLoadMoreError(null);
 
-            if (scrollTop + clientHeight >= scrollHeight - 100) {
-                setCurrentPage(prev => {
-                    const nextPage = prev + 1;
-                    fetchList(nextPage, true);
-                    return nextPage;
-                });
-            }
-        };
+    getArticleList({
+      type: query.cat,
+      tag: query.tag || undefined,
+      keyword: query.keyword || undefined,
+      sort: query.sort,
+      pageNum: nextPage,
+      pageSize: ARTICLE_PAGE_SIZE
+    })
+      .then(res => {
+        setList(prev => [...prev, ...(res.data || [])]);
+        setTotal(res.total || 0);
+        setLoadedPage(nextPage);
+      })
+      .catch(err => setLoadMoreError(err))
+      .finally(() => {
+        inFlightRef.current = false;
+        setLoadingMore(false);
+      });
+  }, [loadedPage, list.length, total, query.cat, query.tag, query.keyword, query.sort]);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [isMobile, loading, loadingMore, list.length, total, fetchList]);
+  const updateQuery = (patch) => {
+    const next = { ...query, ...patch, page: patch.page || 1 };
+    history.replace(`${location.pathname}${toListSearch(next)}`);
+  };
 
-    // 类型标签颜色映射
-    const typeColorMap = {
-        '1': 'processing',   // tech -> 蓝
-        '2': 'success',     // live -> 绿
-        '4': 'purple'       // guestbook -> 紫
-    };
+  const handleTabChange = (key) => {
+    const base = key === 'live' ? '/live' : '/tech';
+    const params = new URLSearchParams();
+    params.set('cat', key);
+    if (query.keyword) params.set('keyword', query.keyword);
+    history.push(`${base}?${params.toString()}`);
+  };
 
-    const hasMore = list.length < total;
+  const handleClear = () => {
+    history.replace(`${location.pathname}${toListSearch({ cat: query.cat, sort: query.sort, page: 1 })}`);
+  };
 
-    return <div className='article-list-page'>
-        {/* 栏目描述区 */}
-        {description && (
-            <div className='category-desc-banner'>
-                <p className='category-desc-text'>{description}</p>
+  const pageTitle = query.cat === 'all'
+    ? '全部文章'
+    : (title || TYPE_FULL_LABEL[query.cat] || '文章列表');
+  const pageDesc = query.cat === 'all'
+    ? '把技术札记与生活随笔放在一起，按时间与热度浏览。'
+    : (description || DEFAULT_DESCRIPTION[query.cat] || '');
+
+  const tags = statsReq.data?.tags || [];
+  const stats = statsReq.data;
+
+  return (
+    <div className='pb-page'>
+      <PageContainer columns='two'>
+        <div>
+          <ListHeader
+            cat={query.cat}
+            title={pageTitle}
+            description={pageDesc}
+            stats={stats}
+            total={status === 'success' || status === 'empty' ? total : null}
+            tagCount={stats ? tags.length : null}
+            latest={stats?.types?.[query.cat]?.latestTime}
+            onTabChange={handleTabChange}
+          />
+
+          <Filters
+            tags={tags}
+            activeTag={query.tag}
+            sort={query.sort}
+            onTagChange={tag => updateQuery({ tag })}
+            onSortChange={sort => updateQuery({ sort })}
+          />
+
+          {query.keyword && (
+            <div className='pb-search-banner'>
+              <span>搜索：<strong>{query.keyword}</strong></span>
+              <button type='button' className='pb-btn pb-btn--text' onClick={handleClear}>清除搜索</button>
             </div>
-        )}
+          )}
 
-        {/* 页面标题区 */}
-        <div className='list-header'>
-            <FileTextOutlined className='list-header-icon' />
-            <h2 className='list-header-title'>文章列表</h2>
-            <span className='list-header-count'>共 {total} 篇</span>
+          <AsyncBoundary
+            status={status}
+            error={error}
+            onRetry={() => setRefreshTick(v => v + 1)}
+            skeleton={<ArticleListSkeleton rows={3} />}
+            empty={
+              <ListEmpty
+                hasFilter={!!(query.tag || query.keyword)}
+                isAdmin={isAdmin}
+                onClear={handleClear}
+              />
+            }
+          >
+            <div style={{ marginTop: 8 }}>
+              {list.map((article, index) => (
+                <ArticleCard
+                  key={article.id}
+                  article={article}
+                  pinned={index === 0 && !query.tag && !query.keyword && query.sort === 'new'}
+                />
+              ))}
+            </div>
+
+            {!isMobile && (
+              <ArticlePagination
+                page={query.page}
+                total={total}
+                pageSize={ARTICLE_PAGE_SIZE}
+                onChange={page => {
+                  updateQuery({ page });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            )}
+
+            {isMobile && (
+              <LoadMore
+                loading={loadingMore}
+                hasMore={list.length < total}
+                error={loadMoreError}
+                onLoadMore={loadMore}
+                sentinelRef={sentinelRef}
+              />
+            )}
+          </AsyncBoundary>
         </div>
 
-        <Spin spinning={loading}>
-            <List
-                className='article-list'
-                dataSource={list}
-                locale={{ emptyText: <Empty description='暂无文章，敬请期待' /> }}
-                renderItem={item => {
-                    const isMyArticle = currentUser && Number(item.user_id) === Number(currentUser.id);
-                    return (
-                        <List.Item className='article-card'>
-                            <Link to={`${path}/article/${item.id}`} className='article-card-link'>
-                                <div className='article-card-body'>
-                                    <div className='article-title-row'>
-                                        <h3 className='article-title'>{item.title}</h3>
-                                        <div className='article-tags'>
-                                            {item.is_public === 0 && <Tag color='warning'>非公开</Tag>}
-                                            {isAdmin && !isMyArticle && <Tag color='blue'>他人</Tag>}
-                                            {isMyArticle && <Tag color='purple'>我的</Tag>}
-                                        </div>
-                                    </div>
-                                    <p className='article-desc'>{item.description}</p>
-                                    <div className='article-meta'>
-                                        <span className='meta-item'><UserOutlined /> {item.submiter || '青春的脚步'}</span>
-                                        <span className='meta-divider'>·</span>
-                                        <span className='meta-item'><CalendarOutlined /> {item.submitTime || ''}</span>
-                                        <span className='meta-divider'>·</span>
-                                        <Tag color={typeColorMap[type] || 'default'} className='meta-tag'>
-                                            {type === '1' ? '技术' : type === '2' ? '生活' : item.type}
-                                        </Tag>
-                                    </div>
-                                </div>
-                            </Link>
-                        </List.Item>
-                    );
-                }}
-            />
-
-            {/* 移动端加载更多提示 */}
-            {isMobile && list.length > 0 && (
-                <div className='load-more-tip'>
-                    {loadingMore ? (
-                        <span className='load-more-text'><LoadingOutlined /> 加载中...</span>
-                    ) : hasMore ? (
-                        <span className='load-more-text'>上拉加载更多</span>
-                    ) : (
-                        <span className='load-more-text no-more'>— 已经到底了 —</span>
-                    )}
-                </div>
-            )}
-
-            {/* PC 端分页器 */}
-            {!isMobile && total > PAGE_SIZE && (
-                <div className='pagination-wrapper'>
-                    <Pagination
-                        current={currentPage}
-                        total={total}
-                        pageSize={PAGE_SIZE}
-                        onChange={onPageChange}
-                        showSizeChanger={false}
-                        showQuickJumper
-                        showTotal={(t, range) => `第 ${range[0]}-${range[1]} 篇 / 共 ${t} 篇`}
-                    />
-                </div>
-            )}
-        </Spin>
+        <aside className='pb-sidebar'>
+          <WidgetRank
+            title='本栏目热榜'
+            articles={rankReq.data?.data || []}
+            moreTo={`/${query.cat === 'live' ? 'live' : 'tech'}?cat=${query.cat}&sort=views`}
+          />
+          <WidgetTags tags={tags} type={query.cat} />
+          <div className='pb-write-cta'>
+            <h3>有想写的东西？</h3>
+            <p>把踩过的坑写下来，下一次就能少走一点弯路。</p>
+            <Link to='/write'>去写文章 →</Link>
+          </div>
+          <div className='pb-widget'>
+            <div className='pb-widget__body'>
+              <p className='pb-muted' style={{ fontSize: 12.5, marginBottom: 8 }}>
+                当前栏目：{query.cat === 'all' ? '全部文章' : TYPE_LABEL[query.cat]}
+              </p>
+              <Link className='pb-btn pb-btn--sm' to='/guestbook'>去留言板聊聊</Link>
+            </div>
+          </div>
+        </aside>
+      </PageContainer>
     </div>
+  );
 }
-
-export default withRouter(Index);

@@ -8,6 +8,11 @@ var logger = require('morgan');
 var app = express();
 var { loadConfig } = require('./utils/configStore');
 
+// Nginx 反代时需要显式信任一层代理，否则 req.ip 全是 127.0.0.1
+if (process.env.TRUST_PROXY === '1') {
+  app.set('trust proxy', 1);
+}
+
 // 启动时从数据库加载系统配置
 loadConfig().then(() => {
   console.log('系统配置已从数据库加载');
@@ -17,6 +22,7 @@ loadConfig().then(() => {
 
 var indexRouter = require('./routes/index');
 var userRouter = require('./routes/user');
+var messageRouter = require('./routes/message');
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
@@ -38,20 +44,31 @@ app.use('/api', function (req, res, next) {
 
 app.use('/', indexRouter);
 app.use('/', userRouter);
+app.use('/', messageRouter);
+
+// API 404 返回 JSON，避免前端拿到 HTML 错误页
+app.use('/api', function (req, res) {
+  res.status(404).send({ data: null, meta: { code: 404, msg: '接口不存在' } });
+});
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
 });
 
-// error handler
+// error handler：API 统一 JSON，页面仍渲染错误页
 app.use(function (err, req, res, next) {
-  // set locals, only providing error in development
+  const status = err.status || 500;
+  if (req.path.indexOf('/api') === 0) {
+    return res.status(status).send({
+      data: null,
+      meta: { code: status, msg: status === 500 ? '服务暂时不可用' : err.message }
+    });
+  }
+
   res.locals.message = err.message;
   res.locals.error = req.app.get('env') === 'development' ? err : {};
-
-  // render the error page
-  res.status(err.status || 500);
+  res.status(status);
   res.render('error');
 });
 

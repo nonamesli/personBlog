@@ -1,193 +1,148 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useHistory } from 'react-router-dom';
-import { getArticleDetailById_request, deleteArticle_request } from 'api/request';
-import { withRouter } from 'react-router-dom';
-import { Button, Space, Tag, Modal, message } from 'antd';
-import { EditOutlined, DeleteOutlined, LockOutlined } from '@ant-design/icons';
+import React, { useCallback, useRef, useState } from 'react';
+import { useHistory, useParams } from 'react-router-dom';
+import { Modal, message } from 'antd';
+import { getArticleDetail, deleteArticle } from 'api/article';
+import useRequest from 'hooks/useRequest';
+import useScrollSpy from 'hooks/useScrollSpy';
+import { useAuth } from 'context/AuthContext';
+import PageContainer from 'components/Common/PageContainer';
+import AsyncBoundary from 'components/Common/AsyncBoundary';
+import { ArticleDetailSkeleton } from 'components/Common/Skeletons';
 import BreadCrumb from 'components/BreadCrumb';
-import { getUserInfo, isLogin } from 'utils/auth';
-import './index.scss';
+import DetailHeader from 'components/Article/DetailHeader';
+import DetailBody from 'components/Article/DetailBody';
+import Toc from 'components/Article/Toc';
+import Copyright from 'components/Article/Copyright';
+import AuthorCard from 'components/Article/AuthorCard';
+import ArticleNav from 'components/Article/Nav';
+import Related from 'components/Article/Related';
+import Comments from 'components/Article/Comments';
+import ReadingProgress from 'components/Article/ReadingProgress';
+import BackTop from 'components/Common/BackTop';
+import NotFoundState from 'components/Common/NotFoundState';
+import ForbiddenState from 'components/Common/ForbiddenState';
 
-const Index = (props) => {
+export default function Detail () {
+  const { id } = useParams();
+  const history = useHistory();
+  const { user, isAdmin } = useAuth();
+  const [toc, setToc] = useState([]);
+  const bodyRef = useRef(null);
 
-    const { match: { params: { id, pageType } } } = props;
-    const history = useHistory();
+  const detailReq = useRequest(
+    () => getArticleDetail(id),
+    { deps: [id], emptyWhen: data => !(data?.data?.length) }
+  );
 
-    const [articleMsg, setArticleMsg] = useState(null);
-    const [currentUser, setCurrentUser] = useState(getUserInfo());
+  const article = detailReq.data?.data?.[0];
+  const activeId = useScrollSpy(toc.map(item => item.id));
 
-    useEffect(() => {
-        setCurrentUser(getUserInfo());
-        getArticleDetailById_request({
-            id
-        }).then((res) => {
-            if (res?.meta?.code === 0) {
-                setArticleMsg(res.data[0]);
-            }
-        });
-    }, [id]);
+  const canEdit = article && (isAdmin || (user && Number(user.id) === Number(article.user_id)));
+  const isOwner = article && user && Number(user.id) === Number(article.user_id);
 
-    useEffect(() => {
-        const onStorage = () => {
-            setCurrentUser(getUserInfo());
-        };
-        window.addEventListener('storage', onStorage);
-        return () => window.removeEventListener('storage', onStorage);
-    }, []);
+  const handleCopy = useCallback(() => {
+    const url = window.location.href;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => message.success('链接已复制'))
+        .catch(() => message.warning('复制失败，请手动复制地址栏'));
+    } else {
+      message.info(url);
+    }
+  }, []);
 
-    const isOwner = currentUser && articleMsg && Number(currentUser.id) === Number(articleMsg.user_id);
-    const isAdmin = currentUser?.role === 'admin';
-    const canEdit = isOwner || isAdmin;
-    const isPublic = articleMsg?.is_public === 1 || articleMsg?.is_public === undefined;
-    const canView = isPublic || isOwner || isAdmin;
-
-    const handleDelete = () => {
-        Modal.confirm({
-            title: '确认删除',
-            content: '删除后无法恢复，是否继续？',
-            okText: '删除',
-            okType: 'danger',
-            cancelText: '取消',
-            onOk: async () => {
-                try {
-                    const res = await deleteArticle_request({ id });
-                    if (res?.meta?.code === 0) {
-                        message.success('删除成功');
-                        history.push(`/${pageType || 'tech'}`);
-                    } else {
-                        message.error(res?.meta?.msg || '删除失败');
-                    }
-                } catch {
-                    message.error('网络错误');
-                }
-            }
-        });
-    };
-
-    let getPathList = (pageType) => {
-        switch (pageType) {
-            case 'live':
-                return [
-                    {
-                        name: '首页',
-                        path: '/'
-                    },
-                    {
-                        name: '生活',
-                        path: '/live'
-                    },
-                    {
-                        name: '文章详情',
-                        path: '/articleDetail'
-                    }
-                ];
-            case 'tech':
-                return [
-                    {
-                        name: '首页',
-                        path: '/'
-                    },
-                    {
-                        name: '技术',
-                        path: '/tech'
-                    },
-                    {
-                        name: '文章详情',
-                        path: '/articleDetail'
-                    }
-                ];
-            default:
-                return [
-                    {
-                        name: '首页',
-                        path: '/'
-                    },
-                    {
-                        name: '文章详情',
-                        path: '/articleDetail'
-                    }
-                ];
+  const handleDelete = () => {
+    Modal.confirm({
+      title: '确认删除',
+      content: '删除后无法恢复，是否继续？',
+      okText: '删除',
+      okType: 'danger',
+      cancelText: '取消',
+      onOk: async () => {
+        try {
+          await deleteArticle(article.id);
+          message.success('删除成功');
+          history.push(`/${article.type || 'tech'}`);
+        } catch (err) {
+          message.error(err.message || '删除失败');
         }
-    }
+      }
+    });
+  };
 
-    if (!canView && articleMsg) {
-        return <div className='article-content'>
-            <BreadCrumb pathList={getPathList(pageType)} />
-            <div className='article-private-tip'>
-                <LockOutlined className='private-icon' />
-                <h2>该文章为非公开状态</h2>
-                <p>只有文章作者可以查看，请先登录作者账号</p>
-                {!isLogin() && <Button type='primary' onClick={() => history.push('/login')}>去登录</Button>}
+  if (detailReq.status === 'forbidden') {
+    return (
+      <div className='pb-page'>
+        <PageContainer>
+          <BreadCrumb pathList={[{ name: '首页', path: '/' }, { name: '文章详情' }]} />
+          <ForbiddenState
+            title='该文章为非公开状态'
+            desc='只有作者或管理员可以查看这篇内容。登录作者账号后再试。'
+            backTo='/tech'
+          />
+        </PageContainer>
+      </div>
+    );
+  }
+
+  if (detailReq.status === 'notFound') {
+    return (
+      <div className='pb-page'>
+        <PageContainer>
+          <BreadCrumb pathList={[{ name: '首页', path: '/' }, { name: '文章详情' }]} />
+          <NotFoundState title='文章不存在或已删除' backTo='/tech' backText='返回文章列表' />
+        </PageContainer>
+      </div>
+    );
+  }
+
+  return (
+    <div className='pb-page'>
+      {article && <ReadingProgress targetRef={bodyRef} />}
+      <PageContainer>
+        <AsyncBoundary
+          status={detailReq.status}
+          error={detailReq.error}
+          onRetry={detailReq.refresh}
+          skeleton={<ArticleDetailSkeleton />}
+        >
+          {article && (
+            <div className='pb-detail'>
+              <main className='pb-detail__main'>
+                <DetailHeader
+                  article={article}
+                  canEdit={canEdit}
+                  isOwner={isOwner}
+                  isAdmin={isAdmin}
+                  onDelete={handleDelete}
+                  onCopy={handleCopy}
+                />
+
+                <DetailBody html={article.content} onTocChange={setToc} bodyRef={bodyRef} />
+
+                <div className='pb-detail-footer'>
+                  <Copyright article={article} />
+                  <AuthorCard />
+                  <ArticleNav article={article} />
+                  <Related articles={article.related || []} current={article} />
+                  <Comments />
+                </div>
+              </main>
+
+              <aside className='pb-detail-aside'>
+                <Toc items={toc} activeId={activeId} />
+                <div className='pb-widget'>
+                  <div className='pb-widget__body' style={{ display: 'grid', gap: 8 }}>
+                    <button type='button' className='pb-btn pb-btn--sm' onClick={handleCopy}>复制链接</button>
+                    <a className='pb-btn pb-btn--sm' href='#comments'>去评论</a>
+                  </div>
+                </div>
+              </aside>
             </div>
-        </div>
-    }
-
-    return <div className='article-content'>
-        <BreadCrumb pathList={getPathList(pageType)} />
-        <div className='article-title-row'>
-            <div className='title'>{articleMsg?.title}</div>
-            {canEdit && (
-                <Space className='article-actions'>
-                    {!isOwner && isAdmin && <Tag color='blue'>管理员：他人文章</Tag>}
-                    {isOwner && <Tag color='purple'>我的文章</Tag>}
-                    <Tag color={isPublic ? 'success' : 'warning'}>{isPublic ? '公开' : '非公开'}</Tag>
-                    <Button type='primary' icon={<EditOutlined />} onClick={() => history.push(`/article/edit/${id}`)}>
-                        编辑
-                    </Button>
-                    <Button danger icon={<DeleteOutlined />} onClick={handleDelete}>
-                        删除
-                    </Button>
-                </Space>
-            )}
-        </div>
-        <div dangerouslySetInnerHTML={{ __html: articleMsg?.content }}></div>
-
-        {/* 上一篇 / 下一篇 导航 */}
-        {(articleMsg?.prevArticle || articleMsg?.nextArticle) && (
-            <div className={`article-nav${articleMsg?.prevArticle && articleMsg?.nextArticle ? ' has-both' : ''}`}>
-                {/* 上一篇：id更大/更新的文章 */}
-                {articleMsg?.prevArticle && (
-                    <Link to={`/${pageType}/article/${articleMsg.prevArticle.id}`} className='nav-item nav-prev'>
-                        <span className='nav-label'>← 上一篇</span>
-                        <span className='nav-title'>{articleMsg.prevArticle.title}</span>
-                    </Link>
-                )}
-                {/* 下一篇：id更小/更旧的文章 */}
-                {articleMsg?.nextArticle && (
-                    <Link to={`/${pageType}/article/${articleMsg.nextArticle.id}`} className='nav-item nav-next'>
-                        <span className='nav-label'>下一篇 →</span>
-                        <span className='nav-title'>{articleMsg.nextArticle.title}</span>
-                    </Link>
-                )}
-            </div>
-        )}
-
-        <div className='footer'>
-            <span>
-                <span>作者：</span>
-                <span>{articleMsg?.submiter}</span>
-                {isAdmin && !isOwner && <Tag color='blue' style={{ marginLeft: 8 }}>他人文章</Tag>}
-                {isOwner && <Tag color='purple' style={{ marginLeft: 8 }}>我的文章</Tag>}
-            </span>
-            <span>
-                <span>发布时间：</span>
-                <span>{articleMsg?.submitTime}</span>
-            </span>
-            {articleMsg?.modifier && (
-                <span>
-                    <span>修改人：</span>
-                    <span>{articleMsg.modifier}</span>
-                </span>
-            )}
-            {articleMsg?.updateTime && (
-                <span>
-                    <span>修改时间：</span>
-                    <span>{articleMsg.updateTime}</span>
-                </span>
-            )}
-        </div>
+          )}
+        </AsyncBoundary>
+      </PageContainer>
+      <BackTop />
     </div>
+  );
 }
-
-export default withRouter(Index);
-

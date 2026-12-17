@@ -1,314 +1,204 @@
-import React, { useState, useEffect } from 'react';
-import {
-    Form,
-    Input,
-    Button,
-    message,
-    Card,
-    Typography,
-    Space,
-    Tag,
-    Switch,
-    Alert
-} from 'antd';
-import { addArticle_request } from 'api/request';
-import BreadCrumb from 'components/BreadCrumb';
+import React, { useEffect, useState } from 'react';
+import { Form, Input, Button, message, Card, Typography, Space, Tag, Switch, Select } from 'antd';
 import { useHistory } from 'react-router-dom';
-import {
-    EditOutlined,
-    SendOutlined,
-    ClearOutlined,
-    CodeOutlined,
-    HeartOutlined,
-} from '@ant-design/icons';
+import { EditOutlined, SendOutlined, ClearOutlined, CodeOutlined, HeartOutlined } from '@ant-design/icons';
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
 import '@wangeditor/editor/dist/css/style.css';
-import { isLogin, getUserInfo } from 'utils/auth';
+import { addArticle } from 'api/article';
+import { ARTICLE_TYPE_OPTIONS, articlePath } from 'constants/article';
+import BreadCrumb from 'components/BreadCrumb';
+import PageContainer from 'components/Common/PageContainer';
 import './index.scss';
 
 const { TextArea } = Input;
 const { Title } = Typography;
 
-// 类型配置
-const TYPE_OPTIONS = [
-    { value: '1', label: '技术', icon: <CodeOutlined />, color: '#6366f1', slug: 'tech' },
-    { value: '2', label: '生活', icon: <HeartOutlined />, color: '#10b981', slug: 'live' },
+const TYPE_ICONS = {
+  tech: <CodeOutlined />,
+  live: <HeartOutlined />
+};
+
+const TYPE_COLORS = {
+  tech: '#6366f1',
+  live: '#10b981'
+};
+
+const pathList = [
+  { name: '首页', path: '/' },
+  { name: '写文章', path: '/write' }
 ];
 
-let pathList = [
-    { name: '首页', path: '/' },
-    { name: '写文章', path: '/write' },
-];
-
-// 编辑器工具栏配置
 const toolbarConfig = {
-    toolbarKeys: [
-        'headerSelect',
-        'bold',
-        'italic',
-        'underline',
-        'through',
-        '|',
-        'color',
-        'bgColor',
-        '|',
-        'bulletedList',
-        'numberedList',
-        '|',
-        'justifyLeft',
-        'justifyCenter',
-        'justifyRight',
-        '|',
-        'insertTable',
-        'insertLink',
-        '|',
-        'undo',
-        'redo',
-        '|',
-        'fullScreen'
-    ]
+  toolbarKeys: [
+    'headerSelect', 'bold', 'italic', 'underline', 'through', '|',
+    'color', 'bgColor', '|', 'bulletedList', 'numberedList', '|',
+    'justifyLeft', 'justifyCenter', 'justifyRight', '|',
+    'insertTable', 'insertLink', '|', 'undo', 'redo', '|', 'fullScreen'
+  ]
 };
 
-// 编辑器内容配置
-const editorConfig = {
-    placeholder: '开始撰写你的文章...',
-};
+const editorConfig = { placeholder: '开始撰写你的文章...' };
 
-const Index = () => {
+export default function AddArticle () {
+  const [form] = Form.useForm();
+  const [submitting, setSubmitting] = useState(false);
+  const [selectedType, setSelectedType] = useState('tech');
+  const [htmlContent, setHtmlContent] = useState('');
+  const [isPublic, setIsPublic] = useState(true);
+  const [editor, setEditor] = useState(null);
+  const history = useHistory();
 
-    const [form] = Form.useForm();
-    const [submitting, setSubmitting] = useState(false);
-    const [selectedType, setSelectedType] = useState('1');
-    const [htmlContent, setHtmlContent] = useState('');
-    const [isPublic, setIsPublic] = useState(true);
-    const [login, setLogin] = useState(true);
-    const history = useHistory();
+  useEffect(() => () => {
+    if (editor) {
+      editor.destroy();
+      setEditor(null);
+    }
+  }, [editor]);
 
-    // 编辑器实例引用
-    const [editor, setEditor] = useState(null);
-
-    useEffect(() => {
-        if (!isLogin()) {
-            setLogin(false);
-            message.warning('请先登录');
-            history.replace('/login');
-        }
-    }, [form, history]);
-
-    // 组件销毁时销毁编辑器
-    useEffect(() => {
-        return () => {
-            if (editor) {
-                editor.destroy();
-                setEditor(null);
-            }
-        };
-    }, [editor]);
-
-    // 提交文章
-    const handleFinish = async (values) => {
-        if (!htmlContent || htmlContent === '<p><br></p>') {
-            message.warning('请输入正文内容');
-            return;
-        }
-
-        setSubmitting(true);
-
-        try {
-            const { description, ...rest } = values;
-            const res = await addArticle_request({
-                ...rest,
-                content: htmlContent,
-                desc: description,
-                type: selectedType,
-                submitTime: new Date().toLocaleDateString().replace(/\//g, '-'),
-                is_public: isPublic ? 1 : 0,
-            });
-
-            if (res?.meta?.code === 0) {
-                message.success('文章发布成功！');
-                // 获取新文章 ID 和类型对应的 slug
-                const articleId = res.data?.id;
-                const typeSlug = TYPE_OPTIONS.find(t => t.value === selectedType)?.slug || 'tech';
-                if (articleId) {
-                    history.push(`/${typeSlug}/article/${articleId}`);
-                } else {
-                    form.resetFields();
-                    setHtmlContent('');
-                    setSelectedType('1');
-                    if (editor) editor.clear();
-                }
-            } else {
-                message.error('发布失败，请重试');
-            }
-        } catch {
-            message.error('网络错误，请检查连接');
-        } finally {
-            setSubmitting(false);
-        }
-    };
-
-    const handleReset = () => {
-        form.resetFields();
-        setHtmlContent('');
-        setSelectedType('1');
-        setIsPublic(true);
-        if (editor) editor.clear();
-    };
-
-    if (!login) {
-        return (
-            <div className='article-add-page'>
-                <Alert
-                    message='请先登录'
-                    description='发布文章需要先登录账号'
-                    type='warning'
-                    showIcon
-                    action={
-                        <Button type='primary' onClick={() => history.push('/login')}>
-                            去登录
-                        </Button>
-                    }
-                />
-            </div>
-        );
+  const handleFinish = async (values) => {
+    if (!htmlContent || htmlContent === '<p><br></p>') {
+      message.warning('请输入正文内容');
+      return;
     }
 
-    return (
-        <div className='article-add-page'>
-            <BreadCrumb pathList={pathList} />
+    setSubmitting(true);
+    try {
+      const res = await addArticle({
+        title: values.title,
+        desc: values.description,
+        content: htmlContent,
+        type: selectedType,
+        tags: values.tags || [],
+        is_public: isPublic ? 1 : 0
+      });
+      message.success('文章发布成功');
+      history.push(articlePath({ id: res.data.id, type: selectedType }));
+    } catch (err) {
+      message.error(err.message || '发布失败');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-            {/* 页面标题 */}
-            <div className='add-header'>
-                <EditOutlined className='header-icon' />
-                <Title level={3} className='header-title'>撰写新文章</Title>
-                <p className='header-sub'>填写下方表单内容，发布你的新文章</p>
-            </div>
+  const handleReset = () => {
+    form.resetFields();
+    setHtmlContent('');
+    setSelectedType('tech');
+    setIsPublic(true);
+    if (editor) editor.clear();
+  };
 
-            {/* 表单主体 */}
-            <Form
-                form={form}
-                layout='vertical'
-                className='add-form'
-                onFinish={handleFinish}
-                requiredMark={false}
-            >
-                <Card className='form-card' bordered={false}>
-                    {/* 文章标题 */}
-                    <Form.Item
-                        name='title'
-                        label='文章标题'
-                        rules={[
-                            { required: true, message: '请输入标题' },
-                            { max: 200, message: '标题不超过 200 字符' }
-                        ]}
-                    >
-                        <Input size='large' placeholder='请输入文章标题...' showCount maxLength={200} />
-                    </Form.Item>
+  return (
+    <div className='pb-page'>
+      <PageContainer>
+        <BreadCrumb pathList={pathList} />
 
-                    {/* 文章类型（卡片式） */}
-                    <Form.Item label='文章类型' required>
-                        <div className='type-select-group'>
-                            {TYPE_OPTIONS.map(opt => (
-                                <div
-                                    key={opt.value}
-                                    className={`type-option ${selectedType === opt.value ? 'type-option--active' : ''}`}
-                                    onClick={() => setSelectedType(opt.value)}
-                                    style={{ '--accent-color': opt.color }}
-                                >
-                                    <span className='type-option-icon'>{opt.icon}</span>
-                                    <span className='type-option-label'>{opt.label}</span>
-                                </div>
-                            ))}
-                        </div>
-                        <input type='hidden' name='type' value={selectedType} />
-                    </Form.Item>
-
-                    {/* 第三行：描述 */}
-                    <Form.Item
-                        name='description'
-                        label='文章描述'
-                        rules={[{ max: 500, message: '描述不超过 500 字符' }]}
-                    >
-                        <TextArea
-                            rows={2}
-                            placeholder='简要描述这篇文章的内容...'
-                            showCount
-                            maxLength={500}
-                        />
-                    </Form.Item>
-
-                    {/* 第四行：富文本正文 */}
-                    <Form.Item
-                        label='正文内容'
-                        required
-                        style={{ marginBottom: 8 }}
-                    >
-                        <div className='rich-editor-wrapper'>
-                            <Toolbar
-                                editor={editor}
-                                defaultConfig={toolbarConfig}
-                                mode="default"
-                                className='rich-toolbar'
-                            />
-                            <Editor
-                                defaultConfig={editorConfig}
-                                value={htmlContent}
-                                onCreated={setEditor}
-                                onChange={(editor) => setHtmlContent(editor.getHtml())}
-                                mode="default"
-                                className='rich-editor'
-                            />
-                        </div>
-                        <span className='content-hint'>支持富文本格式：标题、加粗、列表、表格、链接等</span>
-                    </Form.Item>
-
-                    {/* 公开/非公开设置 */}
-                    <Form.Item
-                        label='公开状态'
-                        style={{ marginBottom: 16 }}
-                    >
-                        <div className='public-switch-row'>
-                            <Switch
-                                checked={isPublic}
-                                onChange={setIsPublic}
-                                checkedChildren='公开'
-                                unCheckedChildren='非公开'
-                            />
-                            <span className='public-switch-tip'>
-                                {isPublic ? '所有人都可以看到这篇文章' : '仅自己可以看到这篇文章'}
-                            </span>
-                        </div>
-                    </Form.Item>
-
-                    {/* 操作按钮 */}
-                    <div className='form-actions'>
-                        <Space size={16}>
-                            <Button
-                                type='primary'
-                                icon={<SendOutlined />}
-                                htmlType='submit'
-                                loading={submitting}
-                                className='btn-submit'
-                                size='large'
-                            >
-                                发布文章
-                            </Button>
-                            <Button
-                                icon={<ClearOutlined />}
-                                onClick={handleReset}
-                                size='large'
-                                className='btn-reset'
-                            >
-                                重置清空
-                            </Button>
-                        </Space>
-                        <Tag color='#6366f1' className='action-tip'><EditOutlined /> 富文本编辑</Tag>
-                    </div>
-                </Card>
-            </Form>
+        <div className='add-header'>
+          <EditOutlined className='header-icon' />
+          <Title level={3} className='header-title'>撰写新文章</Title>
+          <p className='header-sub'>填写下方表单内容，发布你的新文章</p>
         </div>
-    );
-};
 
-export default Index;
+        <Form form={form} layout='vertical' className='add-form' onFinish={handleFinish} requiredMark={false}>
+          <Card className='form-card' bordered={false}>
+            <Form.Item
+              name='title'
+              label='文章标题'
+              rules={[
+                { required: true, message: '请输入标题' },
+                { max: 200, message: '标题不超过 200 字符' }
+              ]}
+            >
+              <Input size='large' placeholder='请输入文章标题...' showCount maxLength={200} />
+            </Form.Item>
+
+            <Form.Item label='文章类型' required>
+              <div className='type-select-group'>
+                {ARTICLE_TYPE_OPTIONS.map(opt => (
+                  <div
+                    key={opt.value}
+                    className={`type-option ${selectedType === opt.value ? 'type-option--active' : ''}`}
+                    onClick={() => setSelectedType(opt.value)}
+                    style={{ '--accent-color': TYPE_COLORS[opt.value] }}
+                    role='button'
+                    tabIndex={0}
+                    onKeyDown={e => { if (e.key === 'Enter') setSelectedType(opt.value); }}
+                  >
+                    <span className='type-option-icon'>{TYPE_ICONS[opt.value]}</span>
+                    <span className='type-option-label'>{opt.label}</span>
+                  </div>
+                ))}
+              </div>
+            </Form.Item>
+
+            <Form.Item
+              name='tags'
+              label='标签（最多 5 个）'
+              rules={[{
+                validator: (_, value) => (
+                  !value || value.length <= 5
+                    ? Promise.resolve()
+                    : Promise.reject(new Error('最多 5 个标签'))
+                )
+              }]}
+            >
+              <Select mode='tags' placeholder='输入后回车添加，例如 React、性能优化' maxTagCount={5} tokenSeparators={[',', '，']} />
+            </Form.Item>
+
+            <Form.Item name='description' label='文章描述' rules={[{ max: 500, message: '描述不超过 500 字符' }]}>
+              <TextArea rows={2} placeholder='简要描述这篇文章的内容...' showCount maxLength={500} />
+            </Form.Item>
+
+            <Form.Item label='正文内容' required style={{ marginBottom: 8 }}>
+              <div className='rich-editor-wrapper'>
+                <Toolbar editor={editor} defaultConfig={toolbarConfig} mode='default' className='rich-toolbar' />
+                <Editor
+                  defaultConfig={editorConfig}
+                  value={htmlContent}
+                  onCreated={setEditor}
+                  onChange={ed => setHtmlContent(ed.getHtml())}
+                  mode='default'
+                  className='rich-editor'
+                />
+              </div>
+              <span className='content-hint'>支持富文本格式：标题、加粗、列表、表格、链接等</span>
+            </Form.Item>
+
+            <Form.Item label='公开状态' style={{ marginBottom: 16 }}>
+              <div className='public-switch-row'>
+                <Switch
+                  checked={isPublic}
+                  onChange={setIsPublic}
+                  checkedChildren='公开'
+                  unCheckedChildren='非公开'
+                />
+                <span className='public-switch-tip'>
+                  {isPublic ? '所有人都可以看到这篇文章' : '仅自己可以看到这篇文章'}
+                </span>
+              </div>
+            </Form.Item>
+
+            <div className='form-actions'>
+              <Space size={16}>
+                <Button
+                  type='primary'
+                  icon={<SendOutlined />}
+                  htmlType='submit'
+                  loading={submitting}
+                  className='btn-submit'
+                  size='large'
+                >
+                  发布文章
+                </Button>
+                <Button icon={<ClearOutlined />} onClick={handleReset} size='large' className='btn-reset'>
+                  重置清空
+                </Button>
+              </Space>
+              <Tag color='#6366f1' className='action-tip'><EditOutlined /> 富文本编辑</Tag>
+            </div>
+          </Card>
+        </Form>
+      </PageContainer>
+    </div>
+  );
+}

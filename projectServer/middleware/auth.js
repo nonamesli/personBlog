@@ -4,39 +4,73 @@ const { findUserByUsername } = require('../mysql/sql');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'myproject_jwt_secret_key';
 
-// 验证 token 中间件
+function parseToken (req) {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return null;
+  try {
+    return jwt.verify(token, JWT_SECRET);
+  } catch (e) {
+    return null;
+  }
+}
+
+// 必需登录：无 token/失效统一 401，并回查数据库拿最新昵称与角色
 function authMiddleware (req, res, next) {
-    const token = req.headers.authorization?.split(' ')[1];
-
-    if (!token) {
-        return res.status(401).send({ data: null, meta: { code: 401, msg: '请先登录' } });
+  const decoded = parseToken(req);
+  if (!decoded) {
+    return res.status(401).send({ data: null, meta: { code: 401, msg: '请先登录' } });
+  }
+  connection.query(findUserByUsername, [decoded.username], function (err, results) {
+    if (err || results.length === 0) {
+      req.user = decoded;
+    } else {
+      const user = results[0];
+      req.user = {
+        userId: user.id,
+        username: user.username,
+        nickname: user.nickname,
+        role: user.role
+      };
     }
-
-    try {
-        const decoded = jwt.verify(token, JWT_SECRET);
-        // 从数据库获取最新用户信息，确保 nickname 等字段始终存在
-        connection.query(findUserByUsername, [decoded.username], function (err, results) {
-            if (err || results.length === 0) {
-                req.user = decoded;
-            } else {
-                const user = results[0];
-                req.user = {
-                    userId: user.id,
-                    username: user.username,
-                    nickname: user.nickname,
-                    role: user.role
-                };
-            }
-            next();
-        });
-    } catch (err) {
-        return res.status(401).send({ data: null, meta: { code: 401, msg: '登录已过期，请重新登录' } });
-    }
+    next();
+  });
 }
 
-// 生成 token
+// 可选登录：解析成功挂 req.user，失败/无 token 不报错
+function optionalAuth (req, res, next) {
+  const decoded = parseToken(req);
+  if (!decoded) {
+    req.user = null;
+    return next();
+  }
+  connection.query(findUserByUsername, [decoded.username], function (err, results) {
+    if (err || results.length === 0) {
+      req.user = decoded;
+    } else {
+      const user = results[0];
+      req.user = {
+        userId: user.id,
+        username: user.username,
+        nickname: user.nickname,
+        role: user.role
+      };
+    }
+    next();
+  });
+}
+
+function requireAdmin (req, res, next) {
+  if (!req.user) {
+    return res.status(401).send({ data: null, meta: { code: 401, msg: '请先登录' } });
+  }
+  if (req.user.role !== 'admin') {
+    return res.status(403).send({ data: null, meta: { code: 403, msg: '仅管理员可操作' } });
+  }
+  next();
+}
+
 function generateToken (payload) {
-    return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: '7d' });
 }
 
-module.exports = { authMiddleware, generateToken, JWT_SECRET };
+module.exports = { authMiddleware, optionalAuth, requireAdmin, generateToken, JWT_SECRET };
