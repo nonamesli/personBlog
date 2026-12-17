@@ -1,0 +1,71 @@
+// AntD 4 无 runtime theme token，这里做浅层样式覆盖，避免 #root .ant-layout 深层耦合
+.ant-tabs-tab {
+  font-weight: 600;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--primary) !important;
+}
+
+.ant-tabs-ink-bar {
+  background: linear-gradient(90deg, var(--primary), var(--violet));
+}
+
+.ant-pagination-item-active {
+  border-color: var(--primary);
+
+  a {
+    color: var(--primary);
+  }
+}
+
+.ant-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+
+  &:hover,
+  &:focus {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+  }
+}
+
+.ant-empty-description {
+  color: var(--text-3);
+}
+
+.ant-form-item-label > label {
+  color: var(--text-2);
+  font-weight: 500;
+}
+
+.ant-drawer-content {
+  border-radius: 0;
+}
+
+.ant-message-notice-content {
+  border-radius: 10px;
+  box-shadow: var(--shadow-2);
+}
+
+.ant-alert {
+  border-radius: var(--radius-md);
+}
+
+.ant-tag {
+  border-radius: 999px;
+}
+
+.ant-spin-container::after {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+// 打印：隐藏交互组件
+@media print {
+  .ant-drawer,
+  .ant-back-top,
+  .ant-modal-root,
+  .ant-message {
+    display: none !important;
+  }
+}

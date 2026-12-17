@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Modal, Form, Input, message } from 'antd';
-import { changePassword_request } from 'api/request';
+import { changePassword } from 'api/auth';
 import { clearAuth } from 'utils/auth';
 import './index.scss';
 
@@ -12,22 +12,18 @@ const ChangePasswordModal = ({ visible, onCancel }) => {
         try {
             const values = await form.validateFields();
             setSubmitting(true);
-            const res = await changePassword_request({
+            const res = await changePassword({
                 oldPassword: values.oldPassword,
                 newPassword: values.newPassword
             });
-            if (res?.meta?.code === 0) {
-                message.success(res.meta.msg || '密码修改成功，请重新登录');
-                form.resetFields();
-                onCancel();
-                clearAuth();
-                window.location.href = '/login';
-            } else {
-                message.error(res?.meta?.msg || '密码修改失败');
-            }
+            message.success(res?.meta?.msg || '密码修改成功，请重新登录');
+            form.resetFields();
+            onCancel();
+            clearAuth();
+            window.location.href = '/login';
         } catch (err) {
             if (err?.errorFields) return;
-            message.error('网络错误');
+            message.error(err?.message || '密码修改失败');
         } finally {
             setSubmitting(false);
         }

@@ -58,6 +58,11 @@ module.exports = {
       utils: path.resolve(__dirname, '../src/utils'),
       api: path.resolve(__dirname, '../src/api'),
       images: path.resolve(__dirname, '../src/images'),
+      layout: path.resolve(__dirname, '../src/components/Layout'),
+      hooks: path.resolve(__dirname, '../src/hooks'),
+      constants: path.resolve(__dirname, '../src/constants'),
+      context: path.resolve(__dirname, '../src/context'),
+      styles: path.resolve(__dirname, '../src/styles'),
     },
   },
   plugins: [
