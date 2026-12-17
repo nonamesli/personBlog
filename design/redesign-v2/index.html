@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>整站改版原型 · 青春的脚步的博客</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        .hub-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 64px 0 56px;
+            background:
+                radial-gradient(900px 380px at 90% -20%, rgba(139, 92, 246, 0.18), transparent 65%),
+                radial-gradient(700px 320px at 5% 0%, rgba(99, 102, 241, 0.14), transparent 60%),
+                #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hub-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%);
+        }
+
+        .hub-hero .container {
+            position: relative;
+        }
+
+        .hub-title {
+            margin: 18px 0 14px;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            color: var(--text-1);
+        }
+
+        .hub-title .grad {
+            background: linear-gradient(120deg, var(--primary), var(--violet) 55%, var(--pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hub-sub {
+            max-width: 680px;
+            font-size: 15px;
+            line-height: 1.95;
+            color: var(--text-3);
+        }
+
+        .hub-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .hub-meta .tag {
+            height: 28px;
+            padding: 0 12px;
+            border-radius: 999px;
+            background: #fff;
+        }
+
+        .hub-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .page-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 20px;
+            padding: 44px 0 8px;
+        }
+
+        .page-card {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+            transition: all 0.22s ease;
+        }
+
+        .page-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-100);
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.13);
+        }
+
+        .page-card--wide {
+            grid-column: span 3;
+        }
+
+        .page-thumb {
+            position: relative;
+            height: 168px;
+            padding: 14px;
+            overflow: hidden;
+            background: linear-gradient(160deg, #f4f5fb, #eceefb);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .wire {
+            height: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(17, 24, 39, 0.07);
+            font-family: var(--font-mono);
+            font-size: 8px;
+            color: #b6bccd;
+            overflow: hidden;
+        }
+
+        .wire-bar {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding-bottom: 7px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #eef0f6;
+        }
+
+        .wire-bar i {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #dfe3ee;
+        }
+
+        .wire-bar span {
+            margin-left: auto;
+            width: 34px;
+            height: 5px;
+            border-radius: 3px;
+            background: #eef0f6;
+        }
+
+        .wire-hero {
+            height: 44px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            background: linear-gradient(120deg, #e7e9ff, #f3e8ff);
+        }
+
+        .wire-row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+
+        .wire-row i {
+            flex: 1;
+            height: 10px;
+            border-radius: 3px;
+            background: #f1f2f8;
+        }
+
+        .wire-row i.big {
+            flex: 2;
+            height: 26px;
+        }
+
+        .wire-list {
+            height: 11px;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            background: #f1f2f8;
+        }
+
+        .wire-list.short {
+            width: 62%;
+        }
+
+        .wire-side {
+            display: flex;
+            gap: 6px;
+        }
+
+        .wire-side .main {
+            flex: 3;
+        }
+
+        .wire-side .aside {
+            flex: 1;
+            height: 100%;
+            border-radius: 4px;
+            background: #f5f6fb;
+        }
+
+        .page-thumb__label {
+            position: absolute;
+            left: 14px;
+            bottom: 12px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(17, 24, 39, 0.78);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(4px);
+        }
+
+        .page-card__body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 20px 22px 22px;
+        }
+
+        .page-card__no {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            color: var(--primary);
+        }
+
+        .page-card__body h3 {
+            margin: 6px 0 8px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .page-card__body p {
+            font-size: 12.5px;
+            line-height: 1.8;
+            color: var(--text-3);
+        }
+
+        .page-card__list {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .page-card__list li {
+            display: flex;
+            gap: 6px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--text-4);
+        }
+
+        .page-card__list li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 50%;
+            background: var(--primary-100);
+            flex-shrink: 0;
+        }
+
+        .page-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .page-card:hover .page-card__link .icon {
+            transform: translateX(3px);
+        }
+
+        .page-card__link .icon {
+            transition: transform 0.18s ease;
+        }
+
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .spec-card {
+            padding: 20px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+        }
+
+        .spec-card h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: 12px;
+        }
+
+        .swatches {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(17, 24, 39, 0.06);
+        }
+
+        .spec-note {
+            margin-top: 10px;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            line-height: 1.7;
+            color: var(--text-4);
+        }
+
+        .comp-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .comp-list span {
+            padding: 3px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: var(--bg-soft);
+            font-size: 11.5px;
+            color: var(--text-3);
+        }
+
+        .usage li {
+            display: flex;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 12px;
+            line-height: 1.75;
+            color: var(--text-3);
+        }
+
+        .usage li b {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--primary-700);
+            background: var(--primary-50);
+            border-radius: 4px;
+            padding: 1px 6px;
+            height: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .note-band {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 22px 24px;
+            margin-top: 36px;
+            border: 1px dashed var(--primary-100);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(120deg, #f7f7ff, #fff);
+        }
+
+        .note-band .icon-wrap {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: #fff;
+            border: 1px solid var(--primary-100);
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .note-band h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .note-band p {
+            margin-top: 5px;
+            font-size: 12.5px;
+            line-height: 1.85;
+            color: var(--text-3);
+        }
+
+        @media (max-width: 1000px) {
+            .page-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page-card,
+            .page-card--wide {
+                grid-column: span 1;
+            }
+
+            .spec-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .hub-hero {
+                padding: 40px 0;
+            }
+
+            .hub-title {
+                font-size: 30px;
+            }
+
+            .page-grid,
+            .spec-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">青</span>
+                <span class="brand-text">
+                    <span class="brand-name">青春的脚步</span>
+                    <span class="brand-sub">PROTOTYPE</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html" class="active">原型首页</a>
+                <a href="home.html">博客首页</a>
+                <a href="articles.html">文章列表</a>
+                <a href="article-detail.html">文章详情</a>
+                <a href="guestbook.html">留言板</a>
+                <a href="resume.html">个人简历</a>
+            </nav>
+            <div class="header-actions">
+                <a href="home.html" class="btn btn--primary btn--sm">开始浏览</a>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <svg class="icon"><use href="#i-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hub-hero">
+            <div class="container">
+                <span class="hero-eyebrow" style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--primary-100);border-radius:999px;background:#fff;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;color:var(--primary-700)">
+                    <i class="badge-dot"></i> PROTOTYPE v1 · 2026-12
+                </span>
+                <h1 class="hub-title">整站改版高保真原型<br /><span class="grad">五个页面，一套设计系统</span></h1>
+                <p class="hub-sub">
+                    基于 personBlog 现有 React 17 + Ant Design 4 前端与 Express / MySQL 接口能力重绘。
+                    不改业务逻辑的前提下补齐信息架构、内容模块与状态表达；涉及新接口与新功能的部分已在方案文档中单独标注。
+                </p>
+                <div class="hub-meta">
+                    <span class="tag tag--primary">5 个页面</span>
+                    <span class="tag">28 个内容模块</span>
+                    <span class="tag">24 处原型标注</span>
+                    <span class="tag">4 类关键状态</span>
+                    <span class="tag">桌面 / 平板 / 手机</span>
+                </div>
+                <div class="hub-actions">
+                    <a href="home.html" class="btn btn--primary btn--lg">
+                        从博客首页开始
+                        <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg>
+                    </a>
+                    <a href="整站优化方案.md" class="btn btn--ghost btn--lg">
+                        <svg class="icon icon--sm"><use href="#i-file"></use></svg>
+                        查看优化方案文档
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="page-grid">
+                <a class="page-card page-card--wide" href="home.html">
+                    <div class="page-thumb">
+                        <div class="wire">
+                            <div class="wire-bar"><i></i><i></i><i></i><span></span></div>
+                            <div class="wire-hero"></div>
+                            <div class="wire-row"><i class="big"></i><i class="big"></i></div>
+                            <div class="wire-row"><i></i><i></i><i></i></div>
+                            <div class="wire-row"><i></i><i></i><i></i></div>
+                        </div>
+                        <span class="page-thumb__label">/ 首页</span>
+                    </div>
+                    <div class="page-card__body">
+                        <span class="page-card__no">PAGE 01</span>
+                        <h3>博客首页</h3>
+                        <p>从「Hero + 三个栏目 + 5 条标题」扩展为可导流的门户页。</p>
+                        <ul class="page-card__list">
+                            <li>Hero 增加信任信息与作者名片</li>
+                            <li>新增精选长文区（1 大 + 2 小）</li>
+                            <li>栏目卡补充篇数与最新一篇</li>
+                            <li>新增侧栏：关于我 / 热榜 / 标签 / 订阅</li>
+                            <li>新增 AI 助手与留言 CTA 区</li>
+                        </ul>
+                        <span class="page-card__link">打开原型 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="page-card page-card--wide" href="articles.html">
+                    <div class="page-thumb">
+                        <div class="wire">
+                            <div class="wire-bar"><i></i><i></i><i></i><span></span></div>
+                            <div class="wire-row" style="margin-bottom:8px"><i style="height:22px"></i></div>
+                            <div class="wire-side">
+                                <div class="main">
+                                    <div class="wire-list"></div>
+                                    <div class="wire-list"></div>
+                                    <div class="wire-list short"></div>
+                                    <div class="wire-list" style="margin-top:10px"></div>
+                                    <div class="wire-list"></div>
+                                </div>
+                                <div class="aside"></div>
+                            </div>
+                        </div>
+                        <span class="page-thumb__label">/ 文章列表</span>
+                    </div>
+                    <div class="page-card__body">
+                        <span class="page-card__no">PAGE 02</span>
+                        <h3>文章列表（技术 / 生活）</h3>
+                        <p>同一模板承载两个栏目，补齐筛选、排序、置顶与三态反馈。</p>
+                        <ul class="page-card__list">
+                            <li>栏目头 + 统计（篇数 / 标签 / 阅读）</li>
+                            <li>Tab 切换、标签筛选、排序</li>
+                            <li>置顶卡与更完整的文章卡结构</li>
+                            <li>骨架屏 / 空数据 / 加载失败可切换演示</li>
+                            <li>移动端改为滚动加载 + 到底提示</li>
+                        </ul>
+                        <span class="page-card__link">打开原型 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="page-card" href="article-detail.html">
+                    <div class="page-thumb">
+                        <div class="wire">
+                            <div class="wire-bar"><i></i><i></i><i></i><span></span></div>
+                            <div class="wire-row"><i class="big" style="height:34px"></i></div>
+                            <div class="wire-side" style="height:56px">
+                                <div class="main">
+                                    <div class="wire-list"></div>
+                                    <div class="wire-list"></div>
+                                    <div class="wire-list short"></div>
+                                </div>
+                                <div class="aside"></div>
+                            </div>
+                        </div>
+                        <span class="page-thumb__label">/ 文章详情</span>
+                    </div>
+                    <div class="page-card__body">
+                        <span class="page-card__no">PAGE 03</span>
+                        <h3>文章详情</h3>
+                        <p>补齐阅读上下文：目录、代码、相关推荐与权限状态。</p>
+                        <ul class="page-card__list">
+                            <li>粘性目录 + 阅读进度条</li>
+                            <li>代码块（语言标签 / 复制）与数据表格</li>
+                            <li>文末作者卡、相关文章</li>
+                            <li>非公开锁定与 404 态可演示</li>
+                        </ul>
+                        <span class="page-card__link">打开原型 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="page-card" href="guestbook.html">
+                    <div class="page-thumb">
+                        <div class="wire">
+                            <div class="wire-bar"><i></i><i></i><i></i><span></span></div>
+                            <div class="wire-row"><i class="big" style="height:30px"></i></div>
+                            <div class="wire-list"></div>
+                            <div class="wire-list"></div>
+                            <div class="wire-list short"></div>
+                            <div class="wire-list" style="margin-top:8px"></div>
+                            <div class="wire-list short"></div>
+                        </div>
+                        <span class="page-thumb__label">/ 留言板</span>
+                    </div>
+                    <div class="page-card__body">
+                        <span class="page-card__no">PAGE 04</span>
+                        <h3>留言板</h3>
+                        <p>从「只有一个 Giscus iframe」变为有引导、有留言墙的页面。</p>
+                        <ul class="page-card__list">
+                            <li>自定义留言表单（校验 / 字数 / 审核）</li>
+                            <li>置顶留言与留言墙（点赞 / 回复）</li>
+                            <li>留言须知、FAQ、直接联系方式</li>
+                            <li>Giscus 保留为登录评论通道</li>
+                        </ul>
+                        <span class="page-card__link">打开原型 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="page-card" href="resume.html">
+                    <div class="page-thumb">
+                        <div class="wire">
+                            <div class="wire-bar"><i></i><i></i><i></i><span></span></div>
+                            <div class="wire-row"><i style="height:26px;flex:.6"></i><i class="big" style="height:26px"></i></div>
+                            <div class="wire-list"></div>
+                            <div class="wire-list short"></div>
+                            <div class="wire-list" style="margin-top:8px"></div>
+                            <div class="wire-list"></div>
+                        </div>
+                        <span class="page-thumb__label">/ 个人简历</span>
+                    </div>
+                    <div class="page-card__body">
+                        <span class="page-card__no">PAGE 05</span>
+                        <h3>个人简历</h3>
+                        <p>把长文简历重排为可扫读的六段式，增加导航与打印。</p>
+                        <ul class="page-card__list">
+                            <li>头部画像 + 联系方式 + 关键数字</li>
+                            <li>核心能力概览（30 秒抓重点）</li>
+                            <li>工作经历时间线与贡献卡片</li>
+                            <li>锚点导航、打印 / PDF 样式</li>
+                        </ul>
+                        <span class="page-card__link">打开原型 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <section class="container section" style="padding-top:32px">
+            <div class="section-head">
+                <div class="section-head__main">
+                    <span class="kicker">Design System</span>
+                    <h2 class="section-title">原型遵循的设计约定</h2>
+                    <p class="section-desc">沿用站点现有品牌色与 Ant Design 组件习惯，避免开发阶段再换算一套视觉语言。</p>
+                </div>
+            </div>
+            <div class="spec-grid">
+                <div class="spec-card">
+                    <h4>品牌色</h4>
+                    <div class="swatches">
+                        <span class="swatch" style="background:#6366f1"></span>
+                        <span class="swatch" style="background:#4f46e5"></span>
+                        <span class="swatch" style="background:#8b5cf6"></span>
+                        <span class="swatch" style="background:#ec4899"></span>
+                        <span class="swatch" style="background:#10b981"></span>
+                    </div>
+                    <p class="spec-note">主色 #6366F1（沿用现站）<br />生活栏目 #10B981 · 强调渐变 indigo→violet</p>
+                </div>
+                <div class="spec-card">
+                    <h4>文字与中性色</h4>
+                    <div class="swatches">
+                        <span class="swatch" style="background:#111827"></span>
+                        <span class="swatch" style="background:#374151"></span>
+                        <span class="swatch" style="background:#6b7280"></span>
+                        <span class="swatch" style="background:#9ca3af"></span>
+                        <span class="swatch" style="background:#e9ebf2"></span>
+                        <span class="swatch" style="background:#f6f7fb"></span>
+                    </div>
+                    <p class="spec-note">正文 14px / 1.7 · 长文 15.5px / 1.95<br />标题 800 字重，负字距 -0.02em</p>
+                </div>
+                <div class="spec-card">
+                    <h4>复用组件</h4>
+                    <div class="comp-list">
+                        <span>Card</span><span>List</span><span>Tag</span><span>Tabs</span>
+                        <span>Pagination</span><span>Empty</span><span>Skeleton</span><span>Alert</span>
+                        <span>Form</span><span>Modal</span><span>Drawer</span><span>BackTop</span>
+                        <span>Avatar</span><span>Divider</span><span>Timeline</span>
+                    </div>
+                    <p class="spec-note">新增自定义组件：ArticleCard、Widget、TOC、MessageCard、SectionTitle</p>
+                </div>
+                <div class="spec-card">
+                    <h4>栅格与断点</h4>
+                    <div class="comp-list">
+                        <span>容器 1180</span><span>正文 760</span><span>侧栏 308</span>
+                        <span>≥1080</span><span>960</span><span>768</span><span>560</span>
+                    </div>
+                    <p class="spec-note">两栏布局在 960px 以下折叠为单栏；<br />侧栏 sticky 顶部偏移 64 + 20px</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container section" style="padding-top:0">
+            <div class="spec-grid" style="grid-template-columns:1.15fr 1fr 1fr">
+                <div class="spec-card">
+                    <h4>原型交互说明</h4>
+                    <ul class="usage">
+                        <li><b>标注</b>点击左下角「原型标注」，页面上会出现编号虚线框，悬停查看模块说明。</li>
+                        <li><b>状态</b>列表页与详情页顶部有状态切换条，可直接查看加载中 / 空数据 / 失败 / 权限态。</li>
+                        <li><b>AI</b>右下角可打开 AI 助手，预置问题可点击，演示对话与检索型回答。</li>
+                        <li><b>表单</b>留言板可直接提交，含必填校验、字数统计与提交后状态。</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>数据说明</h4>
+                    <ul class="usage">
+                        <li><b>真实</b>简历内容取自 utils/resumeSchema.js 默认数据，作者信息与接口字段一致。</li>
+                        <li><b>拟真</b>文章、留言、阅读量为演示数据，结构与 article 表字段对应。</li>
+                        <li><b>建议</b>标注为「建议」的能力（订阅、留言接口、PDF、标签字段）需后端配合。</li>
+                    </ul>
+                </div>
+                <div class="spec-card">
+                    <h4>响应式</h4>
+                    <ul class="usage">
+                        <li><b>桌面</b>≥1080px 两栏 + 完整导航与搜索入口。</li>
+                        <li><b>平板</b>960px 以下收起主导航，改为抽屉菜单，两栏折叠。</li>
+                        <li><b>手机</b>768px 以下文章卡单列、目录折叠为顶部标签、分页换为加载更多。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="note-band">
+                <span class="icon-wrap"><svg class="icon"><use href="#i-info"></use></svg></span>
+                <div>
+                    <h4>先看文档，再看原型</h4>
+                    <p>
+                        每个页面的「现状问题 → 信息架构 → 模块清单 → 状态与异常 → 接口影响」都写在
+                        <a href="整站优化方案.md" style="color:var(--primary);font-weight:600">整站优化方案.md</a>
+                        中，可直接作为架构设计与开发任务拆分的输入。原型中所有建议新增的接口均已标注，不会与现有功能混淆。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-mark">青</span>
+                        <span class="brand-text">
+                            <span class="brand-name">青春的脚步</span>
+                            <span class="brand-sub">PROTOTYPE</span>
+                        </span>
+                    </div>
+                    <p class="footer-desc">
+                        personBlog 整站改版原型 · 用于需求评审、架构设计与开发走查。
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>页面</h4>
+                    <a href="home.html">博客首页</a>
+                    <a href="articles.html">文章列表</a>
+                    <a href="article-detail.html">文章详情</a>
+                    <a href="guestbook.html">留言板</a>
+                    <a href="resume.html">个人简历</a>
+                </div>
+                <div class="footer-col">
+                    <h4>说明</h4>
+                    <a href="整站优化方案.md">优化方案文档</a>
+                    <span>原型版本 v1 · 2026-12-17</span>
+                </div>
+                <div class="footer-col">
+                    <h4>范围</h4>
+                    <span>不改动现有 API 契约</span>
+                    <span>新接口均标注为建议</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 青春的脚步的博客 · 原型稿</span>
+                <span>仅供评审使用</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="anno-toggle" type="button">
+        <svg class="icon icon--sm"><use href="#i-info"></use></svg><span>原型标注</span>
+    </button>
+    <button class="backtop" type="button" aria-label="回到顶部">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+    </button>
+
+    <div class="drawer-mask"></div>
+    <aside class="drawer">
+        <div class="drawer__head">
+            <span class="brand">
+                <span class="brand-mark">青</span>
+                <span class="brand-text"><span class="brand-name">原型导航</span></span>
+            </span>
+            <button class="btn btn--text drawer__close" aria-label="关闭菜单">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <nav>
+            <a href="index.html" class="active">原型首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="home.html">博客首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html">文章列表 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="article-detail.html">文章详情 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="guestbook.html">留言板 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="resume.html">个人简历 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+        </nav>
+        <div class="drawer__foot">
+            <a href="整站优化方案.md" class="btn btn--ghost">优化方案文档</a>
+        </div>
+    </aside>
+
+    <script src="assets/prototype.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>留言板 · 青春的脚步的博客</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* ============ 留言板专属样式 ============ */
+        .gb-body {
+            padding: 36px 0 16px;
+        }
+
+        .compose {
+            padding: 26px 28px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-2);
+        }
+
+        .compose__head {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .compose__head h2 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-1);
+        }
+
+        .compose__head p {
+            margin-top: 4px;
+            font-size: 12.5px;
+            color: var(--text-4);
+        }
+
+        .compose__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+        }
+
+        .compose__body {
+            margin-top: 4px;
+        }
+
+        .compose__toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .emoji-row {
+            display: flex;
+            gap: 4px;
+        }
+
+        .emoji-row button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #fff;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .emoji-row button:hover {
+            border-color: var(--primary-100);
+            background: var(--primary-50);
+            transform: translateY(-1px);
+        }
+
+        .compose__submit {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .compose__submit small {
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .msg-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 30px 0 6px;
+        }
+
+        .msg-toolbar__left {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .msg-toolbar__left h2 {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-1);
+        }
+
+        .msg-toolbar__left span {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .msg-sort {
+            display: flex;
+            gap: 4px;
+            padding: 3px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-soft);
+        }
+
+        .msg-sort button {
+            height: 26px;
+            padding: 0 12px;
+            border: none;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--text-3);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .msg-sort button.active {
+            background: #fff;
+            color: var(--primary-700);
+            font-weight: 600;
+            box-shadow: var(--shadow-1);
+        }
+
+        .msg-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .msg-card {
+            display: flex;
+            gap: 14px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-1);
+            transition: all 0.18s ease;
+        }
+
+        .msg-card:hover {
+            border-color: var(--primary-100);
+            box-shadow: var(--shadow-2);
+        }
+
+        .msg-card--pinned {
+            border-color: var(--primary-100);
+            background: linear-gradient(180deg, #fbfbff, #fff 40%);
+        }
+
+        .msg-card__side {
+            flex-shrink: 0;
+        }
+
+        .msg-card__side .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            font-size: 15px;
+        }
+
+        .msg-card__body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .msg-card__head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .msg-card__head strong {
+            font-size: 13.5px;
+            color: var(--text-1);
+        }
+
+        .msg-card__time {
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .msg-card__text {
+            margin: 9px 0 12px;
+            font-size: 13.5px;
+            line-height: 1.9;
+            color: var(--text-2);
+            overflow-wrap: anywhere;
+        }
+
+        .msg-card__text a {
+            color: var(--primary);
+            border-bottom: 1px dashed var(--primary-100);
+        }
+
+        .msg-card__actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .msg-card__actions .btn {
+            height: 26px;
+            padding: 0 8px;
+            font-size: 12px;
+        }
+
+        .msg-card__actions .is-liked {
+            color: var(--pink);
+        }
+
+        .msg-reply {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: var(--bg-soft);
+            border-left: 2px solid var(--primary-100);
+            font-size: 12.5px;
+            line-height: 1.85;
+            color: var(--text-3);
+        }
+
+        .msg-reply b {
+            color: var(--primary-700);
+        }
+
+        .msg-list__empty {
+            margin-top: 14px;
+        }
+
+        .load-more-btn {
+            display: flex;
+            justify-content: center;
+            padding: 22px 0 8px;
+        }
+
+        .rules li {
+            display: flex;
+            gap: 9px;
+            padding: 8px 0;
+            font-size: 12.5px;
+            line-height: 1.8;
+            color: var(--text-3);
+        }
+
+        .rules li .no {
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            border-radius: 5px;
+            background: var(--primary-50);
+            color: var(--primary-700);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        .faq-item {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-2);
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary .icon {
+            color: var(--text-4);
+            transition: transform 0.2s;
+        }
+
+        .faq-item[open] summary .icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-item p {
+            margin-top: 6px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--text-4);
+        }
+
+        .contact-card .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 0;
+            font-size: 12.5px;
+            color: var(--text-3);
+        }
+
+        .contact-card .contact-row .icon {
+            color: var(--primary);
+        }
+
+        @media (max-width: 900px) {
+            .compose__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .compose {
+                padding: 20px;
+            }
+
+            .compose__grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .msg-card {
+                padding: 18px;
+                gap: 10px;
+            }
+
+            .msg-card__side .avatar {
+                width: 34px;
+                height: 34px;
+                border-radius: 11px;
+                font-size: 13px;
+            }
+
+            .compose__submit {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .compose__submit .btn {
+                width: 100%;
+            }
+
+            .emoji-row {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="home.html">
+                <span class="brand-mark">青</span>
+                <span class="brand-text">
+                    <span class="brand-name">青春的脚步</span>
+                    <span class="brand-sub">FRONTEND NOTES</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="home.html">首页</a>
+                <a href="articles.html">技术</a>
+                <a href="articles.html?cat=life">生活</a>
+                <a href="guestbook.html" class="active">留言</a>
+                <a href="resume.html">个人简历</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-trigger" data-demo="原型演示：全站搜索">
+                    <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+                    搜索文章
+                    <kbd>⌘K</kbd>
+                </button>
+                <a href="#" class="btn btn--ghost btn--sm" data-demo="原型演示：写文章页">写文章</a>
+                <button class="user-chip" data-demo="原型演示：用户菜单">
+                    <span class="avatar">青</span>
+                    <span>李正东</span>
+                    <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                </button>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <svg class="icon"><use href="#i-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero" data-anno="15" data-tip="留言板头部补充定位文案与三个统计（留言数 / 访客数 / 最近回复），让页面在打开 Giscus 之前就有内容感。">
+            <div class="container page-hero__inner">
+                <nav class="breadcrumb" aria-label="面包屑">
+                    <a href="home.html">首页</a>
+                    <span class="sep">/</span>
+                    <span class="current">留言板</span>
+                </nav>
+                <h1 class="page-hero__title">路过就留个脚印</h1>
+                <p class="page-hero__desc">
+                    无论你是从搜索里偶然点进来，还是追着某篇文章过来的，都欢迎说两句话。
+                    技术问题我会尽量给出可执行的答案；约稿、内推、合作可以直接留邮箱。友善交流，拒绝广告。
+                </p>
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat__num">126<em>条</em></span>
+                        <span class="stat__label">累计留言</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">38<em>位</em></span>
+                        <span class="stat__label">参与访客</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num" style="font-size:15px;line-height:1.9">2 小时前</span>
+                        <span class="stat__label">最近一条留言</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num" style="font-size:15px;line-height:1.9">工作日 24h 内</span>
+                        <span class="stat__label">平均回复时间</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container gb-body">
+            <div class="layout-2col">
+                <div>
+                    <!-- 留言表单 -->
+                    <section class="compose" data-anno="16" data-tip="现有实现直接嵌入 Giscus iframe，页面无法承载引导文案与自定义表单。原型给出「自定义留言墙」方案：需要新增 messages 表与接口（建议），Giscus 可保留为登录评论通道。">
+                        <div class="compose__head">
+                            <span class="avatar avatar--md">青</span>
+                            <div>
+                                <h2>写下你想说的</h2>
+                                <p>支持 Markdown 语法；带 * 的为必填项。提交后需审核，通过后会出现在下方留言墙。</p>
+                            </div>
+                        </div>
+
+                        <form data-message-form novalidate>
+                            <div class="compose__grid">
+                                <label class="field" style="margin-bottom:0">
+                                    <span class="field__label">昵称 <span class="req">*</span></span>
+                                    <input class="input" name="nickname" type="text" placeholder="怎么称呼你？" autocomplete="nickname" />
+                                    <span class="field__error">
+                                        <svg class="icon icon--sm"><use href="#i-alert"></use></svg>
+                                        请填写昵称（1–20 个字符）
+                                    </span>
+                                </label>
+                                <label class="field" style="margin-bottom:0">
+                                    <span class="field__label">邮箱 <span class="field__hint">不会公开，仅用于回复通知</span></span>
+                                    <input class="input" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                                    <span class="field__error">
+                                        <svg class="icon icon--sm"><use href="#i-alert"></use></svg>
+                                        邮箱格式不正确
+                                    </span>
+                                </label>
+                                <label class="field" style="margin-bottom:0">
+                                    <span class="field__label">网站 <span class="field__hint">选填</span></span>
+                                    <input class="input" name="website" type="text" placeholder="https://" />
+                                    <span class="field__error">
+                                        <svg class="icon icon--sm"><use href="#i-alert"></use></svg>
+                                        请输入完整的网址
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="compose__body">
+                                <label class="field" style="margin-bottom:0">
+                                    <span class="field__label">
+                                        留言内容 <span class="req">*</span>
+                                        <span class="counter" data-counter>0 / 300</span>
+                                    </span>
+                                    <textarea class="textarea" name="content" maxlength="400"
+                                        placeholder="例如：React 18 那篇里 useTransition 的例子，我在 React 17 项目里怎么降级？"></textarea>
+                                    <span class="field__error">
+                                        <svg class="icon icon--sm"><use href="#i-alert"></use></svg>
+                                        请填写留言内容，且不超过 300 字
+                                    </span>
+                                </label>
+                            </div>
+
+                            <div class="compose__toolbar">
+                                <div class="emoji-row" aria-label="插入表情">
+                                    <button type="button" data-demo="原型演示：插入表情">👏</button>
+                                    <button type="button" data-demo="原型演示：插入表情">👍</button>
+                                    <button type="button" data-demo="原型演示：插入表情">🤔</button>
+                                    <button type="button" data-demo="原型演示：插入表情">🚀</button>
+                                    <button type="button" data-demo="原型演示：插入表情">☕</button>
+                                </div>
+                                <span class="field__hint">为避免垃圾信息，同一 IP 每小时最多 5 条</span>
+                            </div>
+
+                            <div class="compose__submit">
+                                <small>
+                                    提交即表示同意 <a href="#" style="color:var(--primary)" data-demo="原型演示：留言规范">留言规范</a>。
+                                    审核通常在 24 小时内完成。
+                                </small>
+                                <button class="btn btn--primary" type="submit">
+                                    提交留言 <svg class="icon icon--sm"><use href="#i-send"></use></svg>
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- 留言列表 -->
+                    <div class="msg-toolbar" data-anno="17" data-tip="留言墙支持「最新 / 最热」排序与置顶留言；每条支持点赞与回复，替代 Giscus 里难以定制的内容结构。">
+                        <div class="msg-toolbar__left">
+                            <h2>留言墙</h2>
+                            <span>共 126 条 · 已展示 6 条</span>
+                        </div>
+                        <div class="msg-sort">
+                            <button class="active" data-msg-sort="new">最新</button>
+                            <button data-msg-sort="hot">最热</button>
+                        </div>
+                    </div>
+
+                    <div class="msg-list" data-message-list>
+                        <article class="msg-card msg-card--pinned">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#4f46e5,#8b5cf6)">青</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>李正东</strong>
+                                    <span class="tag tag--primary">博主</span>
+                                    <span class="tag tag--warning"><svg class="icon icon--sm"><use href="#i-pin-fill"></use></svg> 置顶</span>
+                                    <span class="msg-card__time">2026-12-01 · 置顶说明</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    留言前可以看一下：技术问题请尽量带上「框架版本 + 复现步骤 + 你期望的结果」，
+                                    这样我更容易给出具体答案。想约面试或合作，请直接发邮件，留言区不常看邮箱。
+                                    另外，本站评论区基于 GitHub Discussions，登录后你的头像会同步过来。
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="24">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>24</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复置顶留言">回复</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="msg-card">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)">Z</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>zhangyu</strong>
+                                    <span class="tag">访客</span>
+                                    <span class="msg-card__time">2 小时前 · 来自杭州</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    React 18 那篇的 useTransition 例子我跑通了，把公司一个 800 行的审批列表也改了一遍，
+                                    筛选延迟从 280ms 降到 40ms 左右。谢谢！想再问一下虚拟滚动和 Table 固定列一起用会有坑吗？
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="12">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>12</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复该留言">回复</button>
+                                </div>
+                                <div class="msg-reply">
+                                    <b>博主回复：</b>固定列用的是 sticky，虚拟滚动容器如果有 transform 会让 sticky 失效。
+                                    可以只在横向滚动容器上做 sticky，纵向虚拟化，实测没问题。
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="msg-card">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316)">L</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>林小满</strong>
+                                    <span class="tag">访客</span>
+                                    <span class="msg-card__time">昨天 20:16 · 来自武汉</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    在光谷做前端两年，最近在准备跳槽，把简历页认真看了一遍——工作经历写得很实在，
+                                    项目描述不是那种「负责XX模块开发」的空话。想问下你当时从外包转到甲方的节奏是怎样的？
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="9">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>9</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复该留言">回复</button>
+                                </div>
+                                <div class="msg-reply">
+                                    <b>博主回复：</b>核心是把「做过什么」换成「解决了什么问题、指标怎么变」。简历里每个项目我都补了可量化的结果，
+                                    面试时就有话可讲。详细的可以看《写博客第三年》那篇。
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="msg-card">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">C</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>chen_react</strong>
+                                    <span class="tag">访客</span>
+                                    <span class="msg-card__time">2026-12-10 09:42 · 来自深圳</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    Webpack 那篇的 cache 配置能贴一下完整版吗？我按文章里的改完，二次构建确实从 60s 降到 15s，
+                                    但改了 css 之后热更新会全量刷新，不确定是不是 splitChunks 的问题。
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="7">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>7</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复该留言">回复</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="msg-card">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#8b5cf6,#d946ef)">Y</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>yuki</strong>
+                                    <span class="tag">访客</span>
+                                    <span class="msg-card__time">2026-12-08 22:31 · 来自上海</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    东湖那篇看得很舒服，照片也好。去年秋天去过一次武汉，在湖边坐了一下午。
+                                    想问下你一般从哪段开始骑？下次去想把这条线路走一遍。
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="15">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>15</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复该留言">回复</button>
+                                </div>
+                                <div class="msg-reply">
+                                    <b>博主回复：</b>推荐从梨园广场进绿道，往磨山方向骑，避开周末上午的人流。全程 40 公里左右，
+                                    中途在落雁岛补水，日落前回到起点刚好。
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="msg-card">
+                            <div class="msg-card__side"><span class="avatar" style="background:linear-gradient(135deg,#64748b,#94a3b8)">H</span></div>
+                            <div class="msg-card__body">
+                                <div class="msg-card__head">
+                                    <strong>hunter_li</strong>
+                                    <span class="tag">访客</span>
+                                    <span class="msg-card__time">2026-12-05 15:07 · 来自北京</span>
+                                </div>
+                                <p class="msg-card__text">
+                                    看到简历页有腾讯云内容安全的经历，我们团队正在招前端（To B 方向，Base 北京 / 可远程），
+                                    方便的话可以邮件聊一下吗？我的邮箱已填在表单里。
+                                </p>
+                                <div class="msg-card__actions">
+                                    <button class="btn btn--text btn--sm" data-like="5">
+                                        <svg class="icon icon--sm"><use href="#i-thumb"></use></svg> <span>5</span>
+                                    </button>
+                                    <button class="btn btn--text btn--sm" data-demo="原型演示：回复该留言">回复</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="load-more-btn">
+                        <button class="btn" data-demo="原型演示：分页加载更多留言（建议接口支持 pageNum / pageSize）">
+                            加载更多留言 <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 侧栏 -->
+                <aside class="side-sticky">
+                    <div class="widget">
+                        <div class="widget__title">留言须知 <small>RULES</small></div>
+                        <ul class="rules">
+                            <li><span class="no">1</span><span>技术问题请附上框架版本、复现步骤和期望结果。</span></li>
+                            <li><span class="no">2</span><span>可以留链接，但明显引流与广告会被删除。</span></li>
+                            <li><span class="no">3</span><span>邮箱仅用于回复通知，不会公开展示。</span></li>
+                            <li><span class="no">4</span><span>请勿粘贴他人隐私、公司内部资料或未公开代码。</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="widget">
+                        <div class="widget__title">常见问题 <small>FAQ</small></div>
+                        <details class="faq-item" open>
+                            <summary>留言为什么没有立刻显示？ <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg></summary>
+                            <p>新访客的前几条留言会进入人工审核，通过后自动展示。登录 GitHub 账号的留言通常直接可见。</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>可以转载文章吗？ <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg></summary>
+                            <p>可以，本站文章采用 CC BY-NC-SA 4.0 协议，请保留作者与原文链接，不用于商业用途。</p>
+                        </details>
+                        <details class="faq-item">
+                            <summary>接受内推或远程合作吗？ <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg></summary>
+                            <p>接受。当前关注武汉本地与远程的前端 / 全栈机会，可以直接发邮件到 18372620459@163.com。</p>
+                        </details>
+                    </div>
+
+                    <div class="widget contact-card">
+                        <div class="widget__title">直接联系 <small>CONTACT</small></div>
+                        <div class="contact-row"><svg class="icon icon--sm"><use href="#i-mail"></use></svg> 18372620459@163.com</div>
+                        <div class="contact-row"><svg class="icon icon--sm"><use href="#i-github"></use></svg> github.com/nonamesli</div>
+                        <div class="contact-row"><svg class="icon icon--sm"><use href="#i-pin"></use></svg> 湖北 · 武汉（可远程）</div>
+                        <a href="resume.html" class="btn btn--ghost btn--sm" style="width:100%;margin-top:12px">查看完整简历</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-mark">青</span>
+                        <span class="brand-text">
+                            <span class="brand-name">青春的脚步</span>
+                            <span class="brand-sub">FRONTEND NOTES</span>
+                        </span>
+                    </div>
+                    <p class="footer-desc">一个前端工程师的长期笔记。写代码、读点书、偶尔骑很远的路。</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub" data-demo="原型演示：GitHub"><svg class="icon icon--sm"><use href="#i-github"></use></svg></a>
+                        <a href="#" aria-label="邮件" data-demo="原型演示：邮件"><svg class="icon icon--sm"><use href="#i-mail"></use></svg></a>
+                        <a href="#" aria-label="RSS" data-demo="原型演示：RSS"><svg class="icon icon--sm"><use href="#i-rss"></use></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>浏览</h4>
+                    <a href="home.html">首页</a>
+                    <a href="articles.html">技术札记</a>
+                    <a href="articles.html?cat=life">生活随笔</a>
+                    <a href="guestbook.html">留言板</a>
+                    <a href="resume.html">个人简历</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="resume.html">作者介绍</a>
+                    <a href="#" data-demo="原型演示：文章归档（建议新增）">文章归档</a>
+                    <a href="#" data-demo="原型演示：RSS（建议新增）">RSS 订阅</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系</h4>
+                    <span>邮箱：18372620459@163.com</span>
+                    <span>现居：湖北 · 武汉</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 青春的脚步的博客</span>
+                <span>留言内容经审核后展示</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="anno-toggle" type="button">
+        <svg class="icon icon--sm"><use href="#i-info"></use></svg><span>原型标注</span>
+    </button>
+    <button class="backtop" type="button" aria-label="回到顶部">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+    </button>
+    <button class="ai-fab" type="button" aria-expanded="false">
+        <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> AI 助手
+    </button>
+    <div class="ai-panel" role="dialog" aria-label="AI 助手">
+        <div class="ai-panel__head">
+            <svg class="icon icon--lg"><use href="#i-sparkles"></use></svg>
+            <div>
+                <strong>博客 AI 助手</strong>
+                <p>基于站内 48 篇文章回答</p>
+            </div>
+            <button class="ai-panel__close" aria-label="关闭">
+                <svg class="icon icon--sm"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="ai-panel__body">
+            <div class="ai-msg ai-msg--bot">留言前可以先问问我，很多问题在文章里已经有答案。</div>
+            <div class="ai-suggest">
+                <button>博客主要写什么？</button>
+                <button>推荐几篇入门文章？</button>
+                <button>作者现在可以约面试吗？</button>
+            </div>
+        </div>
+        <div class="ai-panel__foot">
+            <input class="input" placeholder="问点什么…" aria-label="输入问题" />
+            <button class="btn btn--primary btn--sm">发送</button>
+        </div>
+    </div>
+
+    <div class="drawer-mask"></div>
+    <aside class="drawer">
+        <div class="drawer__head">
+            <span class="brand">
+                <span class="brand-mark">青</span>
+                <span class="brand-text"><span class="brand-name">青春的脚步</span></span>
+            </span>
+            <button class="btn btn--text drawer__close" aria-label="关闭菜单">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <nav>
+            <a href="home.html">首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html">技术札记 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html?cat=life">生活随笔 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="guestbook.html" class="active">留言板 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="resume.html">个人简历 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+        </nav>
+        <div class="drawer__foot">
+            <a href="#" class="btn btn--primary">写文章</a>
+            <a href="#" class="btn btn--ghost">登录 / 注册</a>
+        </div>
+    </aside>
+
+    <script src="assets/prototype.js"></script>
+</body>
+
+</html>

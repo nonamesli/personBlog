@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>首页 · 青春的脚步的博客</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* ============ 首页专属样式 ============ */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 56px 0 64px;
+            background:
+                radial-gradient(1000px 420px at 85% -10%, rgba(139, 92, 246, 0.16), transparent 70%),
+                radial-gradient(720px 380px at 8% 10%, rgba(99, 102, 241, 0.12), transparent 65%),
+                #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(ellipse at 30% 30%, rgba(0, 0, 0, 0.7), transparent 72%);
+            pointer-events: none;
+        }
+
+        .hero__inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) 372px;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px 5px 8px;
+            border: 1px solid var(--primary-100);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.7);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            letter-spacing: 0.1em;
+            color: var(--primary-700);
+        }
+
+        .hero__eyebrow .badge-dot {
+            width: 6px;
+            height: 6px;
+        }
+
+        .hero h1 {
+            margin: 22px 0 18px;
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.16;
+            letter-spacing: -0.03em;
+            color: var(--text-1);
+        }
+
+        .hero h1 .grad {
+            background: linear-gradient(120deg, var(--primary) 10%, var(--violet) 55%, var(--pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero__sub {
+            max-width: 520px;
+            font-size: 15.5px;
+            line-height: 1.95;
+            color: var(--text-3);
+        }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero__meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 20px;
+            margin-top: 26px;
+            font-size: 12.5px;
+            color: var(--text-4);
+        }
+
+        .hero__meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 右侧名片 */
+        .profile-card {
+            position: relative;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 0 24px 60px rgba(43, 38, 122, 0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto;
+            height: 82px;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            background: linear-gradient(120deg, rgba(99, 102, 241, 0.14), rgba(236, 72, 153, 0.1));
+        }
+
+        .profile-card__top {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-card__name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .profile-card__role {
+            margin-top: 3px;
+            font-size: 12.5px;
+            color: var(--text-3);
+        }
+
+        .profile-card__status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: #047857;
+        }
+
+        .profile-card__stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 20px 0 16px;
+            padding: 16px 0;
+            border-top: 1px dashed var(--border);
+            border-bottom: 1px dashed var(--border);
+            text-align: center;
+        }
+
+        .profile-card__stats b {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            color: var(--text-1);
+            line-height: 1.2;
+        }
+
+        .profile-card__stats small {
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .profile-card__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .profile-card__foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+        }
+
+        .profile-card__social {
+            display: flex;
+            gap: 8px;
+        }
+
+        .profile-card__social a {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-3);
+            transition: all 0.16s ease;
+        }
+
+        .profile-card__social a:hover {
+            color: var(--primary);
+            border-color: var(--primary-100);
+            background: var(--primary-50);
+        }
+
+        /* 精选区 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1.32fr 1fr;
+            gap: 22px;
+        }
+
+        .feature-main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 366px;
+            padding: 30px;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            color: #fff;
+            background: linear-gradient(150deg, #312e81, #4f46e5 42%, #7c3aed 78%, #c026d3);
+            box-shadow: 0 20px 44px rgba(79, 70, 229, 0.28);
+        }
+
+        .feature-main::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.24), transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: auto, 40px 40px, 40px 40px;
+            mask-image: linear-gradient(to bottom, #000, transparent 78%);
+            opacity: 0.6;
+        }
+
+        .feature-main__code {
+            position: absolute;
+            top: 26px;
+            right: 30px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+        }
+
+        .feature-main>*:not(.feature-main__code) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-main .tag {
+            align-self: flex-start;
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.32);
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(4px);
+        }
+
+        .feature-main h3 {
+            margin-top: 16px;
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-main p {
+            margin-top: 12px;
+            font-size: 13.5px;
+            line-height: 1.85;
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 92%;
+        }
+
+        .feature-main__meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .feature-main__meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feature-main:hover h3 {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 6px;
+        }
+
+        .feature-side {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .feature-mini {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr);
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-1);
+            transition: all 0.2s ease;
+        }
+
+        .feature-mini:hover {
+            border-color: var(--primary-100);
+            box-shadow: var(--shadow-3);
+            transform: translateY(-2px);
+        }
+
+        .feature-mini .thumb {
+            height: 100%;
+            min-height: 104px;
+        }
+
+        .feature-mini .thumb__glyph {
+            font-size: 13px;
+        }
+
+        .feature-mini__body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .feature-mini__cat {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.14em;
+            color: var(--primary);
+        }
+
+        .feature-mini h4 {
+            margin: 7px 0 8px;
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.55;
+            color: var(--text-1);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .feature-mini p {
+            font-size: 12.5px;
+            line-height: 1.7;
+            color: var(--text-4);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .feature-mini__meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        /* 栏目 */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .cat-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 26px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+            transition: all 0.22s ease;
+        }
+
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--cat-soft, var(--primary-50));
+            transition: transform 0.3s ease;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--cat-border, var(--primary-100));
+            box-shadow: 0 16px 36px rgba(17, 24, 39, 0.09);
+        }
+
+        .cat-card:hover::after {
+            transform: scale(1.25);
+        }
+
+        .cat-card__icon {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            margin-bottom: 18px;
+            border-radius: 13px;
+            background: var(--cat-soft, var(--primary-50));
+            color: var(--cat-color, var(--primary));
+            border: 1px solid var(--cat-border, var(--primary-100));
+        }
+
+        .cat-card__head {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .cat-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-1);
+        }
+
+        .cat-card__count {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .cat-card p {
+            position: relative;
+            z-index: 1;
+            margin: 10px 0 20px;
+            font-size: 13px;
+            line-height: 1.85;
+            color: var(--text-3);
+        }
+
+        .cat-card__latest {
+            position: relative;
+            z-index: 1;
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+            font-size: 12.5px;
+            color: var(--text-4);
+        }
+
+        .cat-card__latest b {
+            display: block;
+            margin-top: 4px;
+            font-weight: 600;
+            color: var(--text-2);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cat-card__go {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--cat-color, var(--primary));
+        }
+
+        .cat-card:hover .cat-card__go .icon {
+            transform: translateX(3px);
+            transition: transform 0.2s;
+        }
+
+        /* 最新文章行 */
+        .latest-list {
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+        }
+
+        .latest-row {
+            display: grid;
+            grid-template-columns: 84px minmax(0, 1fr) 92px;
+            gap: 18px;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f2f3f8;
+            transition: background 0.18s ease;
+        }
+
+        .latest-row:last-child {
+            border-bottom: none;
+        }
+
+        .latest-row:hover {
+            background: #fafaff;
+        }
+
+        .latest-row__date {
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-4);
+            line-height: 1.5;
+        }
+
+        .latest-row__date b {
+            display: block;
+            font-size: 15px;
+            color: var(--text-2);
+        }
+
+        .latest-row h4 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 15.5px;
+            font-weight: 650;
+            color: var(--text-1);
+            line-height: 1.5;
+            transition: color 0.16s ease;
+        }
+
+        .latest-row:hover h4 {
+            color: var(--primary-600);
+        }
+
+        .latest-row p {
+            margin-top: 5px;
+            font-size: 12.5px;
+            color: var(--text-4);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .latest-row__side {
+            text-align: right;
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .latest-row__side span {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        /* 关于我小卡 */
+        .about-mini {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+        }
+
+        .about-mini__body {
+            min-width: 0;
+        }
+
+        .about-mini__body strong {
+            display: block;
+            font-size: 14.5px;
+            color: var(--text-1);
+        }
+
+        .about-mini__body span {
+            font-size: 12px;
+            color: var(--text-4);
+        }
+
+        .about-mini__desc {
+            margin-top: 14px;
+            font-size: 12.5px;
+            line-height: 1.85;
+            color: var(--text-3);
+        }
+
+        .subscribe-card {
+            position: relative;
+            overflow: hidden;
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(150deg, #1e1b4b, #312e81 55%, #4c1d95);
+            color: #fff;
+            box-shadow: 0 16px 34px rgba(49, 46, 129, 0.24);
+        }
+
+        .subscribe-card::after {
+            content: '';
+            position: absolute;
+            right: -40px;
+            bottom: -50px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.45), transparent 68%);
+        }
+
+        .subscribe-card h4 {
+            position: relative;
+            z-index: 1;
+            font-size: 15.5px;
+            font-weight: 700;
+        }
+
+        .subscribe-card p {
+            position: relative;
+            z-index: 1;
+            margin: 8px 0 14px;
+            font-size: 12.5px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .subscribe-card form {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 8px;
+        }
+
+        .subscribe-card .input {
+            height: 36px;
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .subscribe-card .input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .subscribe-card .btn {
+            height: 36px;
+            border-color: rgba(255, 255, 255, 0.24);
+            background: #fff;
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        /* 底部 CTA */
+        .ai-band {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 32px;
+            align-items: center;
+            padding: 36px 40px;
+            border-radius: var(--radius-xl);
+            background:
+                radial-gradient(600px 240px at 100% 0%, rgba(236, 72, 153, 0.28), transparent 60%),
+                linear-gradient(120deg, #312e81, #4f46e5 60%, #7c3aed);
+            color: #fff;
+            box-shadow: 0 24px 56px rgba(79, 70, 229, 0.26);
+        }
+
+        .ai-band h3 {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .ai-band p {
+            margin-top: 10px;
+            font-size: 13.5px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 560px;
+        }
+
+        .ai-band__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .ai-band .btn--white {
+            background: #fff;
+            border-color: #fff;
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        .ai-band .btn--outline {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.34);
+            color: #fff;
+        }
+
+        .ai-band__card {
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px);
+            font-size: 12.5px;
+            line-height: 1.8;
+        }
+
+        .ai-band__card strong {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+        }
+
+        .ai-band__card .q {
+            padding: 7px 10px;
+            margin-top: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 1080px) {
+            .hero__inner {
+                grid-template-columns: minmax(0, 1fr) 330px;
+                gap: 32px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .feature-mini {
+                grid-template-columns: 84px minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 960px) {
+            .hero__inner {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero {
+                padding: 40px 0 48px;
+            }
+
+            .profile-card {
+                max-width: 460px;
+            }
+
+            .feature-grid,
+            .cat-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .feature-side {
+                grid-template-rows: none;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .ai-band {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 28px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .feature-side {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .latest-row {
+                grid-template-columns: 62px minmax(0, 1fr);
+                gap: 12px;
+                padding: 16px 18px;
+            }
+
+            .latest-row__side {
+                display: none;
+            }
+
+            .feature-main {
+                min-height: 320px;
+                padding: 22px;
+            }
+
+            .feature-main h3 {
+                font-size: 21px;
+            }
+
+            .feature-main p {
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="home.html">
+                <span class="brand-mark">青</span>
+                <span class="brand-text">
+                    <span class="brand-name">青春的脚步</span>
+                    <span class="brand-sub">FRONTEND NOTES</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="home.html" class="active">首页</a>
+                <a href="articles.html">技术</a>
+                <a href="articles.html?cat=life">生活</a>
+                <a href="guestbook.html">留言</a>
+                <a href="resume.html">个人简历</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-trigger" data-demo="原型演示：全站搜索弹层，快捷键 ⌘K / Ctrl+K">
+                    <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+                    搜索文章
+                    <kbd>⌘K</kbd>
+                </button>
+                <a href="#" class="btn btn--ghost btn--sm" data-demo="原型演示：跳转写文章页（已有 /write）">写文章</a>
+                <button class="user-chip" data-demo="原型演示：登录后下拉菜单含「修改密码 / 退出登录」">
+                    <span class="avatar">青</span>
+                    <span>李正东</span>
+                    <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                </button>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <svg class="icon"><use href="#i-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" data-anno="01" data-tip="Hero：保留品牌渐变，新增「最近更新 / 文章数 / 字数」信任信息与右侧名片，替代原页面只有标题和两个按钮的空白区。">
+            <div class="container hero__inner">
+                <div>
+                    <span class="hero__eyebrow">
+                        <i class="badge-dot"></i>
+                        WEEKLY UPDATED · 本周已更新 2 篇
+                    </span>
+                    <h1>把踩过的坑，<br />写成<span class="grad">看得懂的笔记</span></h1>
+                    <p class="hero__sub">
+                        我是李正东，一名写了 9 年前端代码的工程师。这里记录 React 与工程化的实践经验、后台系统的设计取舍，
+                        也记录读书、骑行和那些让生活变得具体的瞬间。
+                    </p>
+                    <div class="hero__actions">
+                        <a href="articles.html" class="btn btn--primary btn--lg">
+                            开始阅读
+                            <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg>
+                        </a>
+                        <a href="resume.html" class="btn btn--ghost btn--lg">查看简历</a>
+                        <button class="btn btn--ghost btn--lg" data-demo="原型演示：打开右下角 AI 助手">
+                            <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                            AI 助手
+                        </button>
+                    </div>
+                    <div class="hero__meta">
+                        <span><svg class="icon icon--sm"><use href="#i-calendar"></use></svg> 最近更新 2026-12-12</span>
+                        <span><svg class="icon icon--sm"><use href="#i-file"></use></svg> 48 篇文章 · 12.6 万字</span>
+                        <span><svg class="icon icon--sm"><use href="#i-message"></use></svg> 126 条读者留言</span>
+                    </div>
+                </div>
+
+                <aside class="profile-card" aria-label="作者名片">
+                    <div class="profile-card__top">
+                        <span class="avatar avatar--lg">青</span>
+                        <div>
+                            <div class="profile-card__name">李正东 <span class="tag tag--primary">博主</span></div>
+                            <div class="profile-card__role">前端工程师 · 腾讯云 / 滴滴背景</div>
+                            <div class="profile-card__status"><i class="badge-dot"></i> 在职 · 关注远程与武汉机会</div>
+                        </div>
+                    </div>
+                    <div class="profile-card__stats">
+                        <div><b>9</b><small>年前端经验</small></div>
+                        <div><b>48</b><small>篇原创文章</small></div>
+                        <div><b>3</b><small>年持续写作</small></div>
+                    </div>
+                    <div class="profile-card__tags">
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Webpack</span>
+                        <span class="tag">Ant Design</span>
+                        <span class="tag">Node.js</span>
+                    </div>
+                    <div class="profile-card__foot">
+                        <div class="profile-card__social">
+                            <a href="#" aria-label="GitHub" data-demo="原型演示：跳转 GitHub"><svg class="icon icon--sm"><use href="#i-github"></use></svg></a>
+                            <a href="#" aria-label="邮件" data-demo="原型演示：mailto:18372620459@163.com"><svg class="icon icon--sm"><use href="#i-mail"></use></svg></a>
+                            <a href="#" aria-label="RSS 订阅" data-demo="原型演示：RSS 订阅（建议新增）"><svg class="icon icon--sm"><use href="#i-rss"></use></svg></a>
+                        </div>
+                        <a href="resume.html" class="section-link" style="font-size:12.5px">
+                            完整简历
+                            <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 精选文章 -->
+        <section class="section container" data-anno="02" data-tip="新增「精选长文」区：1 大 + 2 小，解决首页只有标题列表、没有内容门面的问题。数据来源可用现有 getLatestArticles 取前 3 篇，或新增 is_featured 字段（建议）。">
+            <div class="section-head">
+                <div class="section-head__main">
+                    <span class="kicker">Featured</span>
+                    <h2 class="section-title">值得花十分钟读的三篇</h2>
+                    <p class="section-desc">从真实项目里长出来的内容：有具体数字、有失败记录，也有可复用的做法。</p>
+                </div>
+                <a href="articles.html" class="section-link">
+                    全部文章 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg>
+                </a>
+            </div>
+
+            <div class="feature-grid">
+                <a href="article-detail.html" class="feature-main">
+                    <span class="feature-main__code">REACT · 18 · CONCURRENT</span>
+                    <span class="tag">技术 · 深度长文</span>
+                    <h3>React 18 并发渲染实战：把 1200 行表格从卡顿救回来</h3>
+                    <p>
+                        一次真实的性能治理：列表滚动掉帧、输入框延迟 300ms、切换 Tab 白屏。从 useTransition 到虚拟滚动，
+                        记录每一步的测量数据与最终取舍。
+                    </p>
+                    <div class="feature-main__meta">
+                        <span><svg class="icon icon--sm"><use href="#i-calendar"></use></svg> 2026-12-12</span>
+                        <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 约 14 分钟</span>
+                        <span><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 1,284 次阅读</span>
+                    </div>
+                </a>
+
+                <div class="feature-side">
+                    <a href="article-detail.html" class="feature-mini">
+                        <div class="thumb thumb--design">
+                            <span class="thumb__glyph">BUILD</span>
+                        </div>
+                        <div class="feature-mini__body">
+                            <span class="feature-mini__cat">ENGINEERING</span>
+                            <h4>Webpack 5 构建提效实录：92s → 19s 的 7 个动作</h4>
+                            <p>缓存、并行、分包与 sourcemap，逐项量化收益。</p>
+                            <div class="feature-mini__meta">
+                                <span>2026-12-05</span>
+                                <span>9 分钟</span>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="article-detail.html" class="feature-mini">
+                        <div class="thumb thumb--life">
+                            <span class="thumb__glyph">42KM</span>
+                        </div>
+                        <div class="feature-mini__body">
+                            <span class="feature-mini__cat">LIFE</span>
+                            <h4>东湖骑行 42 公里：一次没有导航的出走</h4>
+                            <p>从磨山到落雁岛，风、坡道和一段被记住的对话。</p>
+                            <div class="feature-mini__meta">
+                                <span>2026-11-18</span>
+                                <span>6 分钟</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 栏目 -->
+        <section class="section section--tight container" data-anno="03" data-tip="栏目卡补充「文章数量 + 最新一篇标题 + 进入入口」，让用户未点击前就能判断栏目内容；数量可复用 getArticleList 返回的 total。">
+            <div class="section-head">
+                <div class="section-head__main">
+                    <span class="kicker">Explore</span>
+                    <h2 class="section-title">三个去处</h2>
+                </div>
+            </div>
+            <div class="cat-grid">
+                <a class="cat-card" href="articles.html" style="--cat-color:#4f46e5;--cat-soft:#eef2ff;--cat-border:#e0e7ff">
+                    <span class="cat-card__icon"><svg class="icon icon--lg"><use href="#i-code"></use></svg></span>
+                    <div class="cat-card__head">
+                        <h3>技术札记</h3>
+                        <span class="cat-card__count">32 POSTS</span>
+                    </div>
+                    <p>React、工程化、后台系统与服务端。写给三个月后重新看代码的自己。</p>
+                    <div class="cat-card__latest">
+                        最新一篇 · 2026-12-12
+                        <b>React 18 并发渲染实战：把 1200 行表格从卡顿救回来</b>
+                    </div>
+                    <span class="cat-card__go">进入栏目 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                </a>
+
+                <a class="cat-card" href="articles.html?cat=life" style="--cat-color:#047857;--cat-soft:#ecfdf5;--cat-border:#a7f3d0">
+                    <span class="cat-card__icon"><svg class="icon icon--lg"><use href="#i-heart"></use></svg></span>
+                    <div class="cat-card__head">
+                        <h3>生活随笔</h3>
+                        <span class="cat-card__count">16 POSTS</span>
+                    </div>
+                    <p>读书、骑行、做饭和年度总结。代码之外，也需要一些不追求效率的时间。</p>
+                    <div class="cat-card__latest">
+                        最新一篇 · 2026-11-18
+                        <b>东湖骑行 42 公里：一次没有导航的出走</b>
+                    </div>
+                    <span class="cat-card__go">进入栏目 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                </a>
+
+                <a class="cat-card" href="guestbook.html" style="--cat-color:#b45309;--cat-soft:#fffbeb;--cat-border:#fde68a">
+                    <span class="cat-card__icon"><svg class="icon icon--lg"><use href="#i-message"></use></svg></span>
+                    <div class="cat-card__head">
+                        <h3>留言板</h3>
+                        <span class="cat-card__count">126 MESSAGES</span>
+                    </div>
+                    <p>路过就留个脚印。技术问题、约稿、或者只是打个招呼，我都会看。</p>
+                    <div class="cat-card__latest">
+                        最近一条 · 2 小时前
+                        <b>「并发那篇的 useTransition 例子我跑通了，谢谢！」</b>
+                    </div>
+                    <span class="cat-card__go">去留言 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 最新文章 + 侧栏 -->
+        <section class="section section--tight container">
+            <div class="layout-2col">
+                <div data-anno="04" data-tip="最新文章：由 5 条纯文本行升级为「日期块 + 标题 + 摘要 + 阅读时长」结构，保留原有 getLatestArticles 接口即可实现。">
+                    <div class="section-head">
+                        <div class="section-head__main">
+                            <span class="kicker">Latest</span>
+                            <h2 class="section-title">最近在写什么</h2>
+                        </div>
+                        <a href="articles.html" class="section-link">查看全部 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></a>
+                    </div>
+
+                    <div class="latest-list">
+                        <a class="latest-row" href="article-detail.html">
+                            <div class="latest-row__date"><b>12/12</b>2026</div>
+                            <div>
+                                <h4>React 18 并发渲染实战：把 1200 行表格从卡顿救回来 <span class="tag tag--primary">技术</span></h4>
+                                <p>useTransition、虚拟滚动与 memo 的真实收益对比，附性能面板截图与代码片段。</p>
+                            </div>
+                            <div class="latest-row__side">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 14 分钟</span>
+                                <span style="margin-top:4px"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 1,284</span>
+                            </div>
+                        </a>
+                        <a class="latest-row" href="article-detail.html">
+                            <div class="latest-row__date"><b>12/05</b>2026</div>
+                            <div>
+                                <h4>Webpack 5 构建提效实录：92s → 19s 的 7 个动作 <span class="tag tag--primary">技术</span></h4>
+                                <p>从 filesystem cache 到 thread-loader，每一项改动前后都有冷启动数据。</p>
+                            </div>
+                            <div class="latest-row__side">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 9 分钟</span>
+                                <span style="margin-top:4px"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 962</span>
+                            </div>
+                        </a>
+                        <a class="latest-row" href="article-detail.html">
+                            <div class="latest-row__date"><b>11/26</b>2026</div>
+                            <div>
+                                <h4>用 Ant Design 表单撑起一个后台：三张表、四十个字段的取舍 <span class="tag tag--primary">技术</span></h4>
+                                <p>动态字段、联动校验与错误定位，form 实例到底该放在哪一层。</p>
+                            </div>
+                            <div class="latest-row__side">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 11 分钟</span>
+                                <span style="margin-top:4px"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 741</span>
+                            </div>
+                        </a>
+                        <a class="latest-row" href="article-detail.html">
+                            <div class="latest-row__date"><b>11/18</b>2026</div>
+                            <div>
+                                <h4>东湖骑行 42 公里：一次没有导航的出走 <span class="tag tag--success">生活</span></h4>
+                                <p>手机没电之后，我重新认识了这条走了七年的湖岸线。</p>
+                            </div>
+                            <div class="latest-row__side">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 6 分钟</span>
+                                <span style="margin-top:4px"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 538</span>
+                            </div>
+                        </a>
+                        <a class="latest-row" href="article-detail.html">
+                            <div class="latest-row__date"><b>11/09</b>2026</div>
+                            <div>
+                                <h4>读《被讨厌的勇气》：把课题分离用在工作里 <span class="tag tag--success">生活</span></h4>
+                                <p>当评审被否、需求反复时，哪些情绪其实不属于我。</p>
+                            </div>
+                            <div class="latest-row__side">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 7 分钟</span>
+                                <span style="margin-top:4px"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 486</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <aside data-anno="05" data-tip="新增首页侧栏：关于我、热门文章 Top5、标签云、订阅卡。前三项可由现有接口聚合，订阅需新增接口（标注为建议）。">
+                    <div class="widget">
+                        <div class="widget__title">关于我 <small>ABOUT</small></div>
+                        <div class="about-mini">
+                            <span class="avatar avatar--md">青</span>
+                            <div class="about-mini__body">
+                                <strong>李正东</strong>
+                                <span>前端工程师 · 武汉</span>
+                            </div>
+                        </div>
+                        <p class="about-mini__desc">
+                            9 年前端，做过法务诉讼系统、滴滴奖金平台、腾讯课堂与内容安全运营平台。
+                            喜欢把复杂业务拆成能维护的组件，也喜欢在周末骑车。
+                        </p>
+                        <a href="resume.html" class="btn btn--ghost btn--sm" style="margin-top:14px;width:100%">
+                            看完整简历
+                        </a>
+                    </div>
+
+                    <div class="widget">
+                        <div class="widget__title">热门文章 <small>TOP 5</small></div>
+                        <div class="rank-list">
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">01</span>
+                                <div>
+                                    <div class="rank-item__title">React 18 并发渲染实战：把 1200 行表格从卡顿救回来</div>
+                                    <div class="rank-item__meta">1,284 阅读 · 技术</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">02</span>
+                                <div>
+                                    <div class="rank-item__title">Webpack 5 构建提效实录：92s → 19s 的 7 个动作</div>
+                                    <div class="rank-item__meta">962 阅读 · 技术</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">03</span>
+                                <div>
+                                    <div class="rank-item__title">MySQL 8.0 迁移避坑：字符集、认证插件与慢查询</div>
+                                    <div class="rank-item__meta">886 阅读 · 技术</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">04</span>
+                                <div>
+                                    <div class="rank-item__title">用 Ant Design 表单撑起一个后台：三张表、四十个字段的取舍</div>
+                                    <div class="rank-item__meta">741 阅读 · 技术</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">05</span>
+                                <div>
+                                    <div class="rank-item__title">东湖骑行 42 公里：一次没有导航的出走</div>
+                                    <div class="rank-item__meta">538 阅读 · 生活</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <div class="widget__title">标签 <small>TAGS</small></div>
+                        <div class="tag-cloud">
+                            <span class="tag">React</span>
+                            <span class="tag">性能优化</span>
+                            <span class="tag">Webpack</span>
+                            <span class="tag">Ant Design</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">读书笔记</span>
+                            <span class="tag">骑行</span>
+                            <span class="tag">职业成长</span>
+                        </div>
+                    </div>
+
+                    <div class="subscribe-card">
+                        <h4>每月一封，只写有用的</h4>
+                        <p>把当月最值得看的 2–3 篇整理成一封邮件，不发广告，随时退订。</p>
+                        <form data-demo="原型演示：订阅接口建议新增 POST /api/subscribe">
+                            <input class="input" type="email" placeholder="you@example.com" aria-label="邮箱" />
+                            <button class="btn" type="submit">订阅</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- AI / 留言 CTA -->
+        <section class="container" style="padding-bottom:8px">
+            <div class="ai-band" data-anno="06" data-tip="把 AI 助手从 Hero 的一个按钮变成独立入口区：左侧说明能力边界，右侧给 2 条示例问句，降低首次使用门槛。">
+                <div>
+                    <h3>有具体问题？先问问博客 AI</h3>
+                    <p>
+                        它读过站内全部文章，可以帮你找「哪篇讲过 Webpack 分包」、解释文中的代码，
+                        也能告诉你作者的技术栈和可约时间。回答不满意，再去留言板找本人。
+                    </p>
+                    <div class="ai-band__actions">
+                        <button class="btn btn--white" data-demo="原型演示：打开右下角 AI 对话面板">
+                            <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                            开始对话
+                        </button>
+                        <a href="guestbook.html" class="btn btn--outline">去留言板</a>
+                    </div>
+                </div>
+                <div class="ai-band__card">
+                    <strong><svg class="icon icon--sm"><use href="#i-message"></use></svg> 你可以这样问</strong>
+                    <div class="q">「Webpack 那篇提到的 cache 配置能贴一下吗？」</div>
+                    <div class="q">「作者做过哪些 To B 后台项目？」</div>
+                    <div style="margin-top:10px;font-size:11.5px;color:rgba(255,255,255,.6)">
+                        基于站内文章检索回答，涉及隐私与约面请走邮件。
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-mark">青</span>
+                        <span class="brand-text">
+                            <span class="brand-name">青春的脚步</span>
+                            <span class="brand-sub">FRONTEND NOTES</span>
+                        </span>
+                    </div>
+                    <p class="footer-desc">
+                        一个前端工程师的长期笔记。写代码、读点书、偶尔骑很远的路。
+                        如果这里的内容帮到你，欢迎留言告诉我。
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub" data-demo="原型演示：GitHub"><svg class="icon icon--sm"><use href="#i-github"></use></svg></a>
+                        <a href="#" aria-label="邮件" data-demo="原型演示：邮件"><svg class="icon icon--sm"><use href="#i-mail"></use></svg></a>
+                        <a href="#" aria-label="RSS" data-demo="原型演示：RSS"><svg class="icon icon--sm"><use href="#i-rss"></use></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>浏览</h4>
+                    <a href="home.html">首页</a>
+                    <a href="articles.html">技术札记</a>
+                    <a href="articles.html?cat=life">生活随笔</a>
+                    <a href="guestbook.html">留言板</a>
+                    <a href="resume.html">个人简历</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="resume.html">作者介绍</a>
+                    <a href="#" data-demo="原型演示：文章归档页（建议新增）">文章归档</a>
+                    <a href="#" data-demo="原型演示：RSS 订阅（建议新增）">RSS 订阅</a>
+                    <a href="#" data-demo="原型演示：站点地图">站点地图</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系</h4>
+                    <span>邮箱：18372620459@163.com</span>
+                    <span>现居：湖北 · 武汉</span>
+                    <span>合作：远程 / 武汉</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 青春的脚步的博客 · 用 React 与好奇心搭起来</span>
+                <span>鄂ICP备 00000000 号 · 本站文章采用 CC BY-NC-SA 4.0 协议</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="anno-toggle" type="button">
+        <svg class="icon icon--sm"><use href="#i-info"></use></svg><span>原型标注</span>
+    </button>
+    <button class="backtop" type="button" aria-label="回到顶部">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+    </button>
+    <button class="ai-fab" type="button" aria-expanded="false">
+        <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> AI 助手
+    </button>
+    <div class="ai-panel" role="dialog" aria-label="AI 助手">
+        <div class="ai-panel__head">
+            <svg class="icon icon--lg"><use href="#i-sparkles"></use></svg>
+            <div>
+                <strong>博客 AI 助手</strong>
+                <p>基于站内 48 篇文章回答</p>
+            </div>
+            <button class="ai-panel__close" aria-label="关闭">
+                <svg class="icon icon--sm"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="ai-panel__body">
+            <div class="ai-msg ai-msg--bot">你好，我是这个博客的 AI 助手。可以帮你找文章、解释代码，或者介绍作者的经历。</div>
+            <div class="ai-suggest">
+                <button>博客主要写什么？</button>
+                <button>推荐几篇入门文章？</button>
+                <button>作者现在可以约面试吗？</button>
+            </div>
+        </div>
+        <div class="ai-panel__foot">
+            <input class="input" placeholder="问点什么…" aria-label="输入问题" />
+            <button class="btn btn--primary btn--sm">发送</button>
+        </div>
+    </div>
+
+    <div class="drawer-mask"></div>
+    <aside class="drawer">
+        <div class="drawer__head">
+            <span class="brand">
+                <span class="brand-mark">青</span>
+                <span class="brand-text"><span class="brand-name">青春的脚步</span></span>
+            </span>
+            <button class="btn btn--text drawer__close" aria-label="关闭菜单">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <nav>
+            <a href="home.html" class="active">首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html">技术札记 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html?cat=life">生活随笔 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="guestbook.html">留言板 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="resume.html">个人简历 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+        </nav>
+        <div class="drawer__foot">
+            <a href="#" class="btn btn--primary">写文章</a>
+            <a href="#" class="btn btn--ghost">登录 / 注册</a>
+        </div>
+    </aside>
+
+    <script src="assets/prototype.js"></script>
+</body>
+
+</html>

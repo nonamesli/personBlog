@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>技术札记 · 青春的脚步的博客</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* ============ 列表页专属样式 ============ */
+        .list-body {
+            padding: 36px 0 24px;
+        }
+
+        .list-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 16px 0;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12.5px;
+            color: var(--text-4);
+            margin-right: 2px;
+        }
+
+        .chip {
+            height: 30px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--text-3);
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .chip:hover {
+            color: var(--primary);
+            border-color: var(--primary-100);
+        }
+
+        .chip.active {
+            color: var(--primary-700);
+            border-color: var(--primary-100);
+            background: var(--primary-50);
+            font-weight: 600;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        .select-wrap .select {
+            height: 32px;
+            padding: 0 30px 0 12px;
+            font-size: 12.5px;
+            color: var(--text-2);
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .select-wrap .icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-4);
+            pointer-events: none;
+        }
+
+        /* 状态演示条 */
+        .state-demo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            border: 1px dashed #c7d2fe;
+            border-radius: var(--radius-md);
+            background: #fbfbff;
+            font-size: 12px;
+            color: var(--text-4);
+        }
+
+        .state-demo b {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            color: var(--primary-700);
+        }
+
+        .state-demo button {
+            height: 26px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--text-3);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .state-demo button.active {
+            color: #fff;
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .article-card--pinned {
+            border-color: var(--primary-100);
+            background: linear-gradient(180deg, #fbfbff, #fff 30%);
+        }
+
+        .pin-flag {
+            color: var(--primary-700);
+            gap: 5px;
+            border-color: var(--primary-100);
+            background: var(--primary-50);
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.08em;
+        }
+
+        .article-card__head .cat {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .article-card__head .cat--life {
+            color: var(--success);
+        }
+
+        .article-card__read {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--text-4);
+        }
+
+        .article-card__read .more {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* 侧栏 */
+        .side-sticky {
+            position: sticky;
+            top: calc(var(--header-h) + 20px);
+        }
+
+        .write-cta {
+            padding: 22px;
+            border: 1px dashed var(--primary-100);
+            border-radius: var(--radius-lg);
+            background: linear-gradient(160deg, #f7f7ff, #fff);
+            text-align: center;
+        }
+
+        .write-cta .icon-wrap {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 12px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid var(--primary-100);
+            color: var(--primary);
+        }
+
+        .write-cta h4 {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .write-cta p {
+            margin: 6px 0 14px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--text-4);
+        }
+
+        /* 状态块 */
+        .list-loading,
+        .list-empty,
+        .list-error {
+            display: none;
+        }
+
+        body[data-list-state="loading"] .list-normal,
+        body[data-list-state="loading"] .pagination,
+        body[data-list-state="loading"] .load-more {
+            display: none;
+        }
+
+        body[data-list-state="loading"] .list-loading {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        body[data-list-state="empty"] .list-normal,
+        body[data-list-state="empty"] .pagination,
+        body[data-list-state="empty"] .load-more {
+            display: none;
+        }
+
+        body[data-list-state="empty"] .list-empty {
+            display: flex;
+        }
+
+        body[data-list-state="error"] .list-normal,
+        body[data-list-state="error"] .pagination,
+        body[data-list-state="error"] .load-more {
+            display: none;
+        }
+
+        body[data-list-state="error"] .list-error {
+            display: block;
+        }
+
+        .load-more {
+            display: none;
+            padding: 22px 0 8px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-4);
+        }
+
+        @media (max-width: 768px) {
+            .list-body {
+                padding-top: 24px;
+            }
+
+            .list-toolbar {
+                align-items: flex-start;
+            }
+
+            .toolbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .load-more {
+                display: block;
+            }
+
+            .pagination {
+                display: none;
+            }
+
+            .state-demo {
+                font-size: 11.5px;
+            }
+
+            .side-sticky {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="home.html">
+                <span class="brand-mark">青</span>
+                <span class="brand-text">
+                    <span class="brand-name">青春的脚步</span>
+                    <span class="brand-sub">FRONTEND NOTES</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="home.html">首页</a>
+                <a href="articles.html" class="active">技术</a>
+                <a href="articles.html?cat=life">生活</a>
+                <a href="guestbook.html">留言</a>
+                <a href="resume.html">个人简历</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-trigger" data-demo="原型演示：全站搜索，支持按标题与摘要检索（建议接口加 keyword 参数）">
+                    <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+                    搜索文章
+                    <kbd>⌘K</kbd>
+                </button>
+                <a href="#" class="btn btn--ghost btn--sm" data-demo="原型演示：写文章页">写文章</a>
+                <button class="user-chip" data-demo="原型演示：用户菜单">
+                    <span class="avatar">青</span>
+                    <span>李正东</span>
+                    <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                </button>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <svg class="icon"><use href="#i-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 栏目头 -->
+        <section class="page-hero" data-anno="07" data-tip="栏目头从一句描述升级为「标题 + 栏目定位 + 最近更新 + 篇数 + 标签数 + 累计阅读」，保留原 description 文案作为副标题。">
+            <div class="container page-hero__inner">
+                <nav class="breadcrumb" aria-label="面包屑">
+                    <a href="home.html">首页</a>
+                    <span class="sep">/</span>
+                    <span class="current">技术札记</span>
+                </nav>
+                <h1 class="page-hero__title">技术札记</h1>
+                <p class="page-hero__desc">
+                    记录前端开发、工具链与后端协作中的实践与思考。从 React 到 Node.js，从 Webpack 到数据库优化，
+                    每一篇都尽量交代背景、数据和取舍过程，而不只是贴一段能跑的代码。
+                </p>
+                <div class="stat-row">
+                    <div class="stat">
+                        <span class="stat__num" data-visible-count>8</span>
+                        <span class="stat__label">当前筛选结果</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">32<em>篇</em></span>
+                        <span class="stat__label">栏目总文章</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">9<em>个</em></span>
+                        <span class="stat__label">主题标签</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">2.4<em>万</em></span>
+                        <span class="stat__label">累计阅读</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num" style="font-size:14px;line-height:1.9">2026-12-12</span>
+                        <span class="stat__label">最近更新</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container list-body">
+            <!-- 栏目切换 -->
+            <div class="tabs" role="tablist" data-anno="08" data-tip="技术 / 生活使用同一套列表组件，通过 tab 切换 type；对应现有 /tech（type=1）与 /live（type=2）路由。">
+                <button class="tab active" data-cat="all" role="tab">全部文章 <span class="count">48</span></button>
+                <button class="tab" data-cat="tech" role="tab">技术札记 <span class="count">32</span></button>
+                <button class="tab" data-cat="life" role="tab">生活随笔 <span class="count">16</span></button>
+            </div>
+
+            <!-- 工具栏 -->
+            <div class="list-toolbar" data-anno="09" data-tip="新增标签筛选与排序，默认「最新发布」。标签筛选建议后续给 article 表加 tags 字段；当前可按标题关键词做前端粗筛。">
+                <div class="filter-group">
+                    <span class="filter-label">标签</span>
+                    <button class="chip active" data-filter="all">全部</button>
+                    <button class="chip" data-filter="React">React</button>
+                    <button class="chip" data-filter="工程化">工程化</button>
+                    <button class="chip" data-filter="性能优化">性能优化</button>
+                    <button class="chip" data-filter="数据库">数据库</button>
+                </div>
+                <div class="toolbar-right">
+                    <span class="filter-label">排序</span>
+                    <div class="select-wrap">
+                        <select class="select" data-sort aria-label="排序方式">
+                            <option value="new">最新发布</option>
+                            <option value="old">最早发布</option>
+                            <option value="views">阅读最多</option>
+                        </select>
+                        <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 状态演示（原型专用） -->
+            <div class="state-demo">
+                <b>状态演示</b>
+                <button class="active" data-state-btn="normal">正常</button>
+                <button data-state-btn="loading">加载中</button>
+                <button data-state-btn="empty">空数据</button>
+                <button data-state-btn="error">加载失败</button>
+                <span>点击可切换列表状态，用于和开发对齐</span>
+            </div>
+
+            <div class="layout-2col">
+                <div>
+                    <!-- 正常列表 -->
+                    <div class="article-list list-normal" data-article-list>
+                        <a class="article-card article-card--pinned" href="article-detail.html" data-cat="tech"
+                            data-tags="React,性能优化" data-date="2026-12-12" data-views="1284">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="pin-flag tag"><svg class="icon icon--sm"><use href="#i-pin-fill"></use></svg> 置顶</span>
+                                <span>2026-12-12</span>
+                                <span>·</span>
+                                <span>约 14 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">React 18 并发渲染实战：把 1200 行表格从卡顿救回来</h2>
+                            <p class="article-card__desc">
+                                列表滚动掉帧、输入框延迟 300ms、切换 Tab 白屏——一次完整的性能治理记录。
+                                从 Profiler 定位、useTransition 拆分渲染，到虚拟滚动与 memo 的收益对比，每一步都有前后数据。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 1,284</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 12 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--primary">React</span>
+                                    <span class="tag">性能优化</span>
+                                </div>
+                            </div>
+                            <div class="article-card__read">
+                                <span><svg class="icon icon--sm"><use href="#i-clock"></use></svg> 3 分钟可读完核心结论</span>
+                                <span class="more">阅读全文 <svg class="icon icon--sm"><use href="#i-arrow-right"></use></svg></span>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="tech" data-tags="工程化,性能优化"
+                            data-date="2026-12-05" data-views="962">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat">技术</span>
+                                <span>2026-12-05</span>
+                                <span>·</span>
+                                <span>约 9 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">Webpack 5 构建提效实录：92s → 19s 的 7 个动作</h2>
+                            <p class="article-card__desc">
+                                filesystem cache、thread-loader、splitChunks 与 sourcemap 调整，逐项量化冷启动与热更新耗时。
+                                附一份可以直接抄的配置差异清单，以及两个「看似有用但实际更慢」的反例。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 962</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 8 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--primary">工程化</span>
+                                    <span class="tag">性能优化</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="tech" data-tags="React,Ant Design"
+                            data-date="2026-11-26" data-views="741">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat">技术</span>
+                                <span>2026-11-26</span>
+                                <span>·</span>
+                                <span>约 11 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">用 Ant Design 表单撑起一个后台：三张表、四十个字段的取舍</h2>
+                            <p class="article-card__desc">
+                                动态字段、跨行联动校验、错误定位与提交态管理。讨论 form 实例该放在页面层还是容器层，
+                                以及为什么最后没有引入 Formik / React Hook Form。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 741</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 5 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--primary">React</span>
+                                    <span class="tag">Ant Design</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="tech" data-tags="数据库,工程化"
+                            data-date="2026-10-30" data-views="886">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat">技术</span>
+                                <span>2026-10-30</span>
+                                <span>·</span>
+                                <span>约 10 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">MySQL 8.0 迁移避坑：字符集、认证插件与慢查询</h2>
+                            <p class="article-card__desc">
+                                从 5.7 升级到 8.0 时踩到的四个坑：caching_sha2_password 认证失败、utf8mb4 排序规则差异、
+                                ONLY_FULL_GROUP_BY 报错，以及一条突然变慢的联表查询。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 886</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 9 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--primary">数据库</span>
+                                    <span class="tag">工程化</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="life" data-tags="生活随笔"
+                            data-date="2026-11-18" data-views="538">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat cat--life">生活</span>
+                                <span>2026-11-18</span>
+                                <span>·</span>
+                                <span>约 6 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">东湖骑行 42 公里：一次没有导航的出走</h2>
+                            <p class="article-card__desc">
+                                手机在磨山脚下没电，于是我第一次凭记忆骑完了整条湖岸线。记录沿途的坡道、风声，
+                                以及在一棵树下停下来之后想明白的一件事。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 538</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 6 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--success">生活随笔</span>
+                                    <span class="tag">骑行</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="life" data-tags="生活随笔"
+                            data-date="2026-11-09" data-views="486">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat cat--life">生活</span>
+                                <span>2026-11-09</span>
+                                <span>·</span>
+                                <span>约 7 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">读《被讨厌的勇气》：把课题分离用在工作里</h2>
+                            <p class="article-card__desc">
+                                评审被否、需求反复、线上告警——哪些是我的课题，哪些不是。一次失败的复盘，
+                                和三个让我在下班后不再反复回放对话的小练习。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 486</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 4 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--success">生活随笔</span>
+                                    <span class="tag">读书笔记</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="life" data-tags="生活随笔"
+                            data-date="2026-10-21" data-views="412">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat cat--life">生活</span>
+                                <span>2026-10-21</span>
+                                <span>·</span>
+                                <span>约 8 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">写博客第三年：48 篇文章之后的一些实话</h2>
+                            <p class="article-card__desc">
+                                写作没有让我变成技术大神，但确实改变了几件事：查资料的方式、复盘的习惯，
+                                以及面试时能拿出具体案例的底气。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 412</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 7 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--success">生活随笔</span>
+                                    <span class="tag">职业成长</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="article-card" href="article-detail.html" data-cat="tech" data-tags="工程化"
+                            data-date="2026-10-12" data-views="356">
+                            <span class="article-card__arrow"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                            <div class="article-card__head">
+                                <span class="cat">技术</span>
+                                <span>2026-10-12</span>
+                                <span>·</span>
+                                <span>约 7 分钟</span>
+                            </div>
+                            <h2 class="article-card__title">从 CodeCC 100 分说起：团队代码规范怎么真正落地</h2>
+                            <p class="article-card__desc">
+                                引入 ESLint、StyleLint、Prettier、Husky 只是开始。真正难的是让规则不被打断地执行，
+                                以及处理历史代码与新规则之间的冲突。
+                            </p>
+                            <div class="article-card__meta">
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-user"></use></svg> 青春的脚步</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-eye"></use></svg> 356</span>
+                                <span class="meta"><svg class="icon icon--sm"><use href="#i-message"></use></svg> 3 条评论</span>
+                                <div class="article-card__tags">
+                                    <span class="tag tag--primary">工程化</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- 加载中 -->
+                    <div class="list-loading" aria-hidden="true">
+                        <div class="sk-card">
+                            <div class="skeleton sk-line sk-line--title"></div>
+                            <div class="skeleton sk-line"></div>
+                            <div class="skeleton sk-line"></div>
+                            <div class="skeleton sk-line sk-line--short"></div>
+                        </div>
+                        <div class="sk-card">
+                            <div class="skeleton sk-line sk-line--title"></div>
+                            <div class="skeleton sk-line"></div>
+                            <div class="skeleton sk-line sk-line--short"></div>
+                        </div>
+                        <div class="sk-card">
+                            <div class="skeleton sk-line sk-line--title"></div>
+                            <div class="skeleton sk-line"></div>
+                            <div class="skeleton sk-line"></div>
+                        </div>
+                    </div>
+
+                    <!-- 空态 -->
+                    <div class="list-empty empty card" style="border-style:dashed">
+                        <div class="empty__art"><svg class="icon icon--lg"><use href="#i-file"></use></svg></div>
+                        <div class="empty__title">这个筛选条件下还没有文章</div>
+                        <p class="empty__desc">试试切换标签或查看全部文章。也可以写下你想看的第一篇。</p>
+                        <a href="articles.html" class="btn btn--primary btn--sm">查看全部文章</a>
+                    </div>
+
+                    <!-- 异常态 -->
+                    <div class="list-error">
+                        <div class="alert alert--error">
+                            <svg class="icon"><use href="#i-alert"></use></svg>
+                            <div>
+                                <strong>文章列表加载失败</strong>
+                                <div style="margin-top:4px;color:#b91c1c;opacity:.85">
+                                    网络请求超时（GET /api/getArticleList），已保留上次内容入口。
+                                </div>
+                            </div>
+                            <div class="alert__actions">
+                                <button class="btn btn--sm" data-demo="原型演示：重新请求列表（失败时展示错误文案，不白屏）">
+                                    <svg class="icon icon--sm"><use href="#i-refresh"></use></svg> 重试
+                                </button>
+                            </div>
+                        </div>
+                        <div class="empty">
+                            <div class="empty__art" style="background:#fef2f2;border-color:#fecaca;color:#ef4444">
+                                <svg class="icon icon--lg"><use href="#i-alert"></use></svg>
+                            </div>
+                            <div class="empty__title">内容暂时没能加载出来</div>
+                            <p class="empty__desc">请检查网络后重试；如果持续失败，可以在留言板告诉我。</p>
+                        </div>
+                    </div>
+
+                    <!-- 分页 -->
+                    <nav class="pagination" aria-label="分页">
+                        <button class="page-item disabled" aria-label="上一页">
+                            <svg class="icon icon--sm"><use href="#i-arrow-left"></use></svg>
+                        </button>
+                        <button class="page-item active">1</button>
+                        <button class="page-item">2</button>
+                        <button class="page-item page-item--hide-sm">3</button>
+                        <button class="page-item page-item--hide-sm">4</button>
+                        <button class="page-item">下一页</button>
+                        <span class="page-total">第 1–8 篇 / 共 32 篇</span>
+                    </nav>
+
+                    <!-- 移动端加载更多 -->
+                    <div class="load-more">
+                        <span>— 已经到底了，共 32 篇 —</span>
+                    </div>
+                </div>
+
+                <!-- 侧栏 -->
+                <aside class="side-sticky">
+                    <div class="widget">
+                        <div class="widget__title">本栏目热榜 <small>POPULAR</small></div>
+                        <div class="rank-list">
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">01</span>
+                                <div>
+                                    <div class="rank-item__title">React 18 并发渲染实战：把 1200 行表格从卡顿救回来</div>
+                                    <div class="rank-item__meta">1,284 阅读</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">02</span>
+                                <div>
+                                    <div class="rank-item__title">Webpack 5 构建提效实录：92s → 19s 的 7 个动作</div>
+                                    <div class="rank-item__meta">962 阅读</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">03</span>
+                                <div>
+                                    <div class="rank-item__title">MySQL 8.0 迁移避坑：字符集、认证插件与慢查询</div>
+                                    <div class="rank-item__meta">886 阅读</div>
+                                </div>
+                            </a>
+                            <a class="rank-item" href="article-detail.html">
+                                <span class="rank-item__no">04</span>
+                                <div>
+                                    <div class="rank-item__title">用 Ant Design 表单撑起一个后台</div>
+                                    <div class="rank-item__meta">741 阅读</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="widget">
+                        <div class="widget__title">常用标签 <small>TAGS</small></div>
+                        <div class="tag-cloud">
+                            <span class="tag">React</span>
+                            <span class="tag">Hooks</span>
+                            <span class="tag">Webpack</span>
+                            <span class="tag">Ant Design</span>
+                            <span class="tag">性能优化</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">代码规范</span>
+                        </div>
+                    </div>
+
+                    <div class="write-cta">
+                        <span class="icon-wrap"><svg class="icon icon--lg"><use href="#i-edit"></use></svg></span>
+                        <h4>有想补充的实践？</h4>
+                        <p>登录后即可发布你的技术或生活文章，支持富文本与公开 / 非公开设置。</p>
+                        <a href="#" class="btn btn--primary btn--sm" data-demo="原型演示：进入写文章页（已有 /write）">写一篇文章</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-mark">青</span>
+                        <span class="brand-text">
+                            <span class="brand-name">青春的脚步</span>
+                            <span class="brand-sub">FRONTEND NOTES</span>
+                        </span>
+                    </div>
+                    <p class="footer-desc">一个前端工程师的长期笔记。写代码、读点书、偶尔骑很远的路。</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub" data-demo="原型演示：GitHub"><svg class="icon icon--sm"><use href="#i-github"></use></svg></a>
+                        <a href="#" aria-label="邮件" data-demo="原型演示：邮件"><svg class="icon icon--sm"><use href="#i-mail"></use></svg></a>
+                        <a href="#" aria-label="RSS" data-demo="原型演示：RSS"><svg class="icon icon--sm"><use href="#i-rss"></use></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>浏览</h4>
+                    <a href="home.html">首页</a>
+                    <a href="articles.html">技术札记</a>
+                    <a href="articles.html?cat=life">生活随笔</a>
+                    <a href="guestbook.html">留言板</a>
+                    <a href="resume.html">个人简历</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="resume.html">作者介绍</a>
+                    <a href="#" data-demo="原型演示：文章归档（建议新增）">文章归档</a>
+                    <a href="#" data-demo="原型演示：RSS（建议新增）">RSS 订阅</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系</h4>
+                    <span>邮箱：18372620459@163.com</span>
+                    <span>现居：湖北 · 武汉</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 青春的脚步的博客</span>
+                <span>文章采用 CC BY-NC-SA 4.0 协议</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="anno-toggle" type="button">
+        <svg class="icon icon--sm"><use href="#i-info"></use></svg><span>原型标注</span>
+    </button>
+    <button class="backtop" type="button" aria-label="回到顶部">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+    </button>
+    <button class="ai-fab" type="button" aria-expanded="false">
+        <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> AI 助手
+    </button>
+    <div class="ai-panel" role="dialog" aria-label="AI 助手">
+        <div class="ai-panel__head">
+            <svg class="icon icon--lg"><use href="#i-sparkles"></use></svg>
+            <div>
+                <strong>博客 AI 助手</strong>
+                <p>基于站内 48 篇文章回答</p>
+            </div>
+            <button class="ai-panel__close" aria-label="关闭">
+                <svg class="icon icon--sm"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="ai-panel__body">
+            <div class="ai-msg ai-msg--bot">想找哪方面的文章？我可以按主题帮你检索。</div>
+            <div class="ai-suggest">
+                <button>博客主要写什么？</button>
+                <button>推荐几篇入门文章？</button>
+                <button>作者现在可以约面试吗？</button>
+            </div>
+        </div>
+        <div class="ai-panel__foot">
+            <input class="input" placeholder="问点什么…" aria-label="输入问题" />
+            <button class="btn btn--primary btn--sm">发送</button>
+        </div>
+    </div>
+
+    <div class="drawer-mask"></div>
+    <aside class="drawer">
+        <div class="drawer__head">
+            <span class="brand">
+                <span class="brand-mark">青</span>
+                <span class="brand-text"><span class="brand-name">青春的脚步</span></span>
+            </span>
+            <button class="btn btn--text drawer__close" aria-label="关闭菜单">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <nav>
+            <a href="home.html">首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html" class="active">技术札记 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html?cat=life">生活随笔 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="guestbook.html">留言板 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="resume.html">个人简历 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+        </nav>
+        <div class="drawer__foot">
+            <a href="#" class="btn btn--primary">写文章</a>
+            <a href="#" class="btn btn--ghost">登录 / 注册</a>
+        </div>
+    </aside>
+
+    <script src="assets/prototype.js"></script>
+</body>
+
+</html>

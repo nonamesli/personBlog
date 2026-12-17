@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人简历 · 李正东 · 青春的脚步的博客</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <style>
+        /* ============ 简历页专属样式 ============ */
+        .resume-hero {
+            padding: 8px 0 40px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .resume-hero__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 22px 0 24px;
+        }
+
+        .resume-hero__actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 104px minmax(0, 1fr) 320px;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            display: grid;
+            place-items: center;
+            width: 104px;
+            height: 104px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6 60%, #ec4899);
+            color: #fff;
+            font-size: 38px;
+            font-weight: 800;
+            box-shadow: 0 16px 36px rgba(124, 58, 237, 0.28);
+        }
+
+        .profile-main h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: var(--text-1);
+        }
+
+        .profile-main__role {
+            margin-top: 6px;
+            font-size: 15px;
+            color: var(--primary-700);
+            font-weight: 500;
+        }
+
+        .profile-main__status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: #047857;
+        }
+
+        .contact-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .contact-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--bg-soft);
+            font-size: 12.5px;
+            color: var(--text-3);
+            transition: all 0.16s ease;
+        }
+
+        a.contact-chip:hover {
+            color: var(--primary-700);
+            border-color: var(--primary-100);
+            background: var(--primary-50);
+        }
+
+        .contact-chip .icon {
+            color: var(--primary);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--bg-soft);
+        }
+
+        .profile-stats div {
+            text-align: center;
+        }
+
+        .profile-stats b {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-1);
+            line-height: 1.25;
+        }
+
+        .profile-stats b em {
+            font-style: normal;
+            font-size: 11px;
+            color: var(--text-4);
+            margin-left: 2px;
+        }
+
+        .profile-stats span {
+            font-size: 11.5px;
+            color: var(--text-4);
+            line-height: 1.5;
+        }
+
+        .resume-body {
+            padding: 32px 0 16px;
+        }
+
+        .resume-section {
+            padding: 26px 28px;
+            margin-bottom: 18px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-1);
+            scroll-margin-top: calc(var(--header-h) + 20px);
+        }
+
+        .resume-section__head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .resume-section__no {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--primary-50);
+            border: 1px solid var(--primary-100);
+            color: var(--primary-700);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .resume-section__title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-1);
+        }
+
+        .resume-section__sub {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            letter-spacing: 0.12em;
+            color: var(--text-4);
+            text-transform: uppercase;
+        }
+
+        .intent-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px 24px;
+        }
+
+        .intent-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-soft);
+        }
+
+        .intent-item span {
+            font-size: 11.5px;
+            color: var(--text-4);
+        }
+
+        .intent-item b {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-1);
+        }
+
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .strength-item {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: linear-gradient(160deg, #fbfbff, #fff);
+        }
+
+        .strength-item .icon-wrap {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            background: var(--primary-50);
+            color: var(--primary);
+        }
+
+        .strength-item h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .strength-item p {
+            margin-top: 6px;
+            font-size: 12px;
+            line-height: 1.75;
+            color: var(--text-3);
+        }
+
+        /* 工作经历时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 26px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 12px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-100), #f1f2f7);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        }
+
+        .timeline-item__card {
+            padding: 20px 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .timeline-item__card:hover {
+            border-color: var(--primary-100);
+            box-shadow: var(--shadow-2);
+        }
+
+        .job-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .job-head__left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .job-head h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-1);
+        }
+
+        .job-position {
+            padding: 2px 9px;
+            border-radius: 6px;
+            background: var(--primary-50);
+            color: var(--primary-700);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .job-period {
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            color: var(--text-3);
+            white-space: nowrap;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--text-3);
+        }
+
+        .job-meta__row {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .job-meta__row .icon {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+
+        .job-meta__row strong {
+            font-weight: 600;
+            color: var(--text-2);
+            white-space: nowrap;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .job-block {
+            margin-top: 12px;
+        }
+
+        .job-block__label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+
+        .job-block__label .icon {
+            color: var(--primary);
+        }
+
+        .job-block ul {
+            padding-left: 18px;
+            list-style: disc;
+        }
+
+        .job-block li {
+            margin: 5px 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-3);
+        }
+
+        .job-block li::marker {
+            color: var(--primary-100);
+        }
+
+        /* 项目贡献 */
+        .contrib-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .contrib-item {
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-soft);
+            font-size: 12.5px;
+            line-height: 1.8;
+            color: var(--text-3);
+        }
+
+        .contrib-item .icon {
+            color: var(--warning);
+            margin-top: 3px;
+        }
+
+        /* 技能 */
+        .skill-group {
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .skill-group:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .skill-group__name {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-2);
+        }
+
+        .skill-group__name .count {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            font-weight: 400;
+            color: var(--text-4);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-tags .tag {
+            height: 25px;
+            padding: 0 10px;
+            border-radius: 7px;
+            background: #fff;
+        }
+
+        .skill-tags .tag--primary {
+            background: var(--primary-50);
+        }
+
+        /* 自我评价 */
+        .evaluation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .evaluation-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            line-height: 1.85;
+            color: var(--text-3);
+        }
+
+        .evaluation-item .check {
+            display: grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            border-radius: 50%;
+            background: var(--success-50);
+            color: var(--success);
+            flex-shrink: 0;
+        }
+
+        .quote-block {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-left: 3px solid var(--primary);
+            border-radius: 0 8px 8px 0;
+            background: var(--primary-50);
+            font-size: 13px;
+            line-height: 1.9;
+            color: var(--primary-700);
+        }
+
+        /* 侧栏 */
+        .resume-side {
+            position: sticky;
+            top: calc(var(--header-h) + 20px);
+        }
+
+        .side-nav a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            color: var(--text-3);
+            transition: all 0.16s ease;
+        }
+
+        .side-nav a:hover,
+        .side-nav a.active {
+            color: var(--primary-700);
+            background: var(--primary-50);
+            font-weight: 600;
+        }
+
+        .side-nav a span {
+            font-family: var(--font-mono);
+            font-size: 10.5px;
+            color: var(--text-4);
+        }
+
+        .status-card {
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(150deg, #1e1b4b, #4c1d95);
+            color: #fff;
+            box-shadow: 0 16px 34px rgba(49, 46, 129, 0.24);
+        }
+
+        .status-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .status-card p {
+            margin-top: 8px;
+            font-size: 12px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .status-card dl {
+            margin: 14px 0 0;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 12px;
+        }
+
+        .status-card dl div {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 0;
+        }
+
+        .status-card dt {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .status-card dd {
+            margin: 0;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .status-card .btn {
+            width: 100%;
+            margin-top: 14px;
+            background: #fff;
+            border-color: #fff;
+            color: var(--primary-700);
+            font-weight: 600;
+        }
+
+        .resume-meta {
+            margin-top: 14px;
+            font-size: 11.5px;
+            color: var(--text-4);
+            text-align: center;
+        }
+
+        @media (max-width: 1080px) {
+            .profile-row {
+                grid-template-columns: 96px minmax(0, 1fr);
+            }
+
+            .profile-stats {
+                grid-column: 1 / -1;
+            }
+
+            .profile-avatar {
+                width: 96px;
+                height: 96px;
+                border-radius: 26px;
+            }
+        }
+
+        @media (max-width: 960px) {
+            .strength-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .intent-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .resume-side {
+                position: static;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .profile-row {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 12px 16px;
+            }
+
+            .profile-avatar {
+                width: 76px;
+                height: 76px;
+                border-radius: 22px;
+                font-size: 28px;
+            }
+
+            .profile-main {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .profile-stats {
+                flex: 1 0 100%;
+                width: 100%;
+            }
+
+            .profile-main h1 {
+                font-size: 23px;
+            }
+
+            .profile-main__role {
+                font-size: 13.5px;
+            }
+
+            .resume-hero__top {
+                padding: 16px 0;
+            }
+
+            .resume-section {
+                padding: 20px;
+            }
+
+            .strength-grid,
+            .intent-grid,
+            .contrib-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .timeline-item::before {
+                left: -19px;
+            }
+
+            .job-head__left h3 {
+                font-size: 14.5px;
+            }
+
+            .job-period {
+                font-size: 10.5px;
+                padding: 2px 8px;
+            }
+
+            .skill-group {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+
+        @media print {
+
+            .site-header,
+            .site-footer,
+            .anno-toggle,
+            .backtop,
+            .ai-fab,
+            .ai-panel,
+            .resume-side,
+            .resume-hero__actions,
+            .drawer,
+            .drawer-mask {
+                display: none !important;
+            }
+
+            body {
+                background: #fff;
+            }
+
+            .resume-section,
+            .profile-stats {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .resume-hero {
+                border-bottom: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="home.html">
+                <span class="brand-mark">青</span>
+                <span class="brand-text">
+                    <span class="brand-name">青春的脚步</span>
+                    <span class="brand-sub">FRONTEND NOTES</span>
+                </span>
+            </a>
+            <nav class="main-nav">
+                <a href="home.html">首页</a>
+                <a href="articles.html">技术</a>
+                <a href="articles.html?cat=life">生活</a>
+                <a href="guestbook.html">留言</a>
+                <a href="resume.html" class="active">个人简历</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-trigger" data-demo="原型演示：全站搜索">
+                    <svg class="icon icon--sm"><use href="#i-search"></use></svg>
+                    搜索文章
+                    <kbd>⌘K</kbd>
+                </button>
+                <a href="#" class="btn btn--ghost btn--sm" data-demo="原型演示：写文章页">写文章</a>
+                <button class="user-chip" data-demo="原型演示：用户菜单">
+                    <span class="avatar">青</span>
+                    <span>李正东</span>
+                    <svg class="icon icon--sm"><use href="#i-chevron-down"></use></svg>
+                </button>
+                <button class="mobile-menu-btn" aria-label="打开菜单">
+                    <svg class="icon"><use href="#i-menu"></use></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="resume-hero" data-anno="18" data-tip="简历头部新增：在线状态、联系方式快捷入口、关键数字与三个动作（下载 PDF / 打印 / 编辑），替代原来只有头像 + 姓名的一行信息。">
+            <div class="container">
+                <div class="resume-hero__top">
+                    <nav class="breadcrumb" aria-label="面包屑">
+                        <a href="home.html">首页</a>
+                        <span class="sep">/</span>
+                        <span class="current">个人简历</span>
+                    </nav>
+                    <div class="resume-hero__actions">
+                        <button class="btn btn--sm" data-print>
+                            <svg class="icon icon--sm"><use href="#i-download"></use></svg> 下载 PDF
+                        </button>
+                        <button class="btn btn--sm" data-demo="原型演示：生成分享链接">
+                            <svg class="icon icon--sm"><use href="#i-share"></use></svg> 分享
+                        </button>
+                        <a href="#" class="btn btn--primary btn--sm" data-demo="原型演示：管理员进入简历编辑页（已有 /resume/edit）">
+                            <svg class="icon icon--sm"><use href="#i-edit"></use></svg> 编辑简历
+                        </a>
+                    </div>
+                </div>
+
+                <div class="profile-row">
+                    <div class="profile-avatar">李</div>
+                    <div class="profile-main">
+                        <h1>李正东 <span class="tag tag--primary">前端工程师</span></h1>
+                        <div class="profile-main__role">9 年前端经验 · 中后台 / 性能治理 / 工程化</div>
+                        <div class="profile-main__status"><i class="badge-dot"></i> 在职，考虑武汉本地或远程机会</div>
+                        <div class="contact-chips">
+                            <a class="contact-chip" href="tel:18372620459">
+                                <svg class="icon icon--sm"><use href="#i-phone"></use></svg> 18372620459
+                            </a>
+                            <a class="contact-chip" href="mailto:18372620459@163.com">
+                                <svg class="icon icon--sm"><use href="#i-mail"></use></svg> 18372620459@163.com
+                            </a>
+                            <span class="contact-chip">
+                                <svg class="icon icon--sm"><use href="#i-pin"></use></svg> 武汉 · 洪山区
+                            </span>
+                            <span class="contact-chip">
+                                <svg class="icon icon--sm"><use href="#i-calendar"></use></svg> 1994.07
+                            </span>
+                            <span class="contact-chip">
+                                <svg class="icon icon--sm"><use href="#i-github"></use></svg> nonamesli
+                            </span>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div><b>9<em>年</em></b><span>前端经验</span></div>
+                        <div><b>4<em>家</em></b><span>工作经历</span></div>
+                        <div><b>6<em>项</em></b><span>核心贡献</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container resume-body">
+            <div class="layout-2col">
+                <div>
+                    <!-- 求职意向 -->
+                    <section class="resume-section" id="intent" data-anno="19" data-tip="求职意向从 6 个纯文本字段改为卡片网格，新增「到岗时间」字段（建议在 resumeSchema 中补充 expectTime 字段，缺失时隐藏）。">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">01</span>
+                            <h2 class="resume-section__title">求职意向</h2>
+                            <span class="resume-section__sub">JOB INTENTION</span>
+                        </div>
+                        <div class="intent-grid">
+                            <div class="intent-item"><span>工作性质</span><b>全职</b></div>
+                            <div class="intent-item"><span>期望职位</span><b>前端工程师 / 前端负责人</b></div>
+                            <div class="intent-item"><span>期望城市</span><b>武汉 · 可远程</b></div>
+                            <div class="intent-item"><span>期望月薪</span><b>面议</b></div>
+                            <div class="intent-item"><span>工作经验</span><b>9 年</b></div>
+                            <div class="intent-item"><span>到岗时间</span><b>一个月内</b></div>
+                        </div>
+                    </section>
+
+                    <!-- 核心能力 -->
+                    <section class="resume-section" id="strength" data-anno="20" data-tip="新增「核心能力」概览，把工作经历与技能分组的共性提炼成 4 张卡，便于 HR 在 30 秒内抓住重点；内容由现有经历归纳，不新增数据结构。">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">02</span>
+                            <h2 class="resume-section__title">核心能力</h2>
+                            <span class="resume-section__sub">HIGHLIGHTS</span>
+                        </div>
+                        <div class="strength-grid">
+                            <div class="strength-item">
+                                <span class="icon-wrap"><svg class="icon"><use href="#i-code"></use></svg></span>
+                                <h4>中后台系统</h4>
+                                <p>从 0 到 1 搭建运营平台、流程平台与私有化系统，熟悉复杂表单、权限与流程编排。</p>
+                            </div>
+                            <div class="strength-item">
+                                <span class="icon-wrap"><svg class="icon"><use href="#i-clock"></use></svg></span>
+                                <h4>性能与体验</h4>
+                                <p>定位并治理大表格卡顿、首屏过慢等问题，习惯用数据验证优化收益。</p>
+                            </div>
+                            <div class="strength-item">
+                                <span class="icon-wrap"><svg class="icon"><use href="#i-folder"></use></svg></span>
+                                <h4>工程化建设</h4>
+                                <p>Webpack 构建提效、ESLint / Husky 规范落地、Docker 私有化交付全流程。</p>
+                            </div>
+                            <div class="strength-item">
+                                <span class="icon-wrap"><svg class="icon"><use href="#i-user"></use></svg></span>
+                                <h4>需求 owner</h4>
+                                <p>独立负责需求全流程：评审、排期、联调、发布与线上监控，能推动跨团队协作。</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 工作经历 -->
+                    <section class="resume-section" id="work" data-anno="21" data-tip="工作经历保留现有数据结构（company / position / period / tech / products / duties / projectDesc），改为时间线卡片，信息层级更清晰。">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">03</span>
+                            <h2 class="resume-section__title">工作经历</h2>
+                            <span class="resume-section__sub">EXPERIENCE · 2017—NOW</span>
+                        </div>
+
+                        <div class="timeline">
+                            <article class="timeline-item">
+                                <div class="timeline-item__card">
+                                    <div class="job-head">
+                                        <div class="job-head__left">
+                                            <h3>腾讯云科技有限公司 · 内容安全产品二部</h3>
+                                            <span class="job-position">前端开发工程师</span>
+                                        </div>
+                                        <span class="job-period">2023.08 — 2024.09</span>
+                                    </div>
+                                    <div class="job-meta">
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-folder"></use></svg>
+                                            <strong>产品：</strong>
+                                            <span>运营平台、洛书流程平台、私有化项目</span>
+                                        </div>
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-code"></use></svg>
+                                            <strong>技术栈：</strong>
+                                            <div class="job-tags">
+                                                <span class="tag">React</span><span class="tag">Redux</span>
+                                                <span class="tag">Ant Design</span><span class="tag">TDesign</span>
+                                                <span class="tag">Node.js</span><span class="tag">Go</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-edit"></use></svg> 工作描述</div>
+                                        <ul>
+                                            <li>独立负责洛书流程平台前端开发，支撑运营配置流程、数据源、插件与系统变量，审核效率显著提升。</li>
+                                            <li>负责运营平台业务分析模块的新功能开发与历史问题修复，覆盖文本、图片、音视频等多类型审核明细。</li>
+                                            <li>从 0 搭建私有化前端项目，使用 Docker 打包镜像与 Nginx 物料，交付部署人员完成客户侧部署。</li>
+                                            <li>引入 ESLint、StyleLint、Prettier、Husky 与 Volta，统一团队代码规范与 Node 版本。</li>
+                                            <li>使用 Go 完成简单接口开发，承担部分前后端联调与 CRUD 工作。</li>
+                                        </ul>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-book"></use></svg> 项目描述</div>
+                                        <ul>
+                                            <li>运营平台：面向客户与内部运营，统计各类审核明细数据，支持策略配置、账号关联送审与业务分析。</li>
+                                            <li>洛书平台：流程平台，支持大批量送审时 Excel 一键上传审核，并下载结果进行分析比对。</li>
+                                            <li>私有化项目：整合运营平台与云有功能为独立系统，输出可交付的镜像与物料包。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item">
+                                <div class="timeline-item__card">
+                                    <div class="job-head">
+                                        <div class="job-head__left">
+                                            <h3>腾讯云科技有限公司 · 教育产品部</h3>
+                                            <span class="job-position">前端开发工程师</span>
+                                        </div>
+                                        <span class="job-period">2022.08 — 2023.07</span>
+                                    </div>
+                                    <div class="job-meta">
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-folder"></use></svg>
+                                            <strong>产品：</strong>
+                                            <span>腾讯课堂（ke.qq.com）、H5 / PC Web / 小程序 / 证书服务</span>
+                                        </div>
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-code"></use></svg>
+                                            <strong>技术栈：</strong>
+                                            <div class="job-tags">
+                                                <span class="tag">React</span><span class="tag">Redux</span>
+                                                <span class="tag">Webpack</span><span class="tag">Ant Design</span>
+                                                <span class="tag">CSS Modules</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-edit"></use></svg> 工作描述</div>
+                                        <ul>
+                                            <li>作为需求 owner 负责需求全流程：评审、进度管理、风险预警与上线后监控。</li>
+                                            <li>负责机构管理后台功能开发，保证后台稳定性与运营易用性。</li>
+                                            <li>对接客户课程创建与数据展示问题，快速定位并给出可执行方案。</li>
+                                            <li>维护现有组件库并开发新组件，持续提升团队开发效率。</li>
+                                            <li>处理历史遗留问题与线上缺陷，保障系统稳定性与安全性。</li>
+                                        </ul>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-book"></use></svg> 项目描述</div>
+                                        <ul>
+                                            <li>腾讯课堂为教育产品部核心电商项目，覆盖移动端、客户端、PC Web 与小程序多平台。</li>
+                                            <li>支持机构在平台授课、发课、卖课，按合同约定完成收益分成与功能使用。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item">
+                                <div class="timeline-item__card">
+                                    <div class="job-head">
+                                        <div class="job-head__left">
+                                            <h3>科瑞国际人力资源有限公司</h3>
+                                            <span class="job-position">前端开发工程师</span>
+                                        </div>
+                                        <span class="job-period">2020.10 — 2022.08</span>
+                                    </div>
+                                    <div class="job-meta">
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-folder"></use></svg>
+                                            <strong>产品：</strong>
+                                            <span>滴滴奖金平台、滴滴沧海数据统计平台</span>
+                                        </div>
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-code"></use></svg>
+                                            <strong>技术栈：</strong>
+                                            <div class="job-tags">
+                                                <span class="tag">React</span><span class="tag">Axios</span>
+                                                <span class="tag">Webpack</span><span class="tag">Ant Design</span>
+                                                <span class="tag">ECharts</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-edit"></use></svg> 工作描述</div>
+                                        <ul>
+                                            <li>参与需求评审与测试用例评审，负责页面交互逻辑与视觉还原。</li>
+                                            <li>完成后台接口联调与缺陷修复，优化渲染次数过多等性能问题。</li>
+                                            <li>通过 Webpack 与 Git 优化打包体积与提交规范，及时排查线上问题。</li>
+                                        </ul>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-book"></use></svg> 项目描述</div>
+                                        <ul>
+                                            <li>滴滴奖金平台：奖金统计与发放系统，涵盖晋升评审、股权占用统计、成员评价与发放审批。</li>
+                                            <li>沧海数据统计平台：从看组织、看人才、看变动等维度统计人员数据，使用 ECharts 输出组织流动趋势。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="timeline-item">
+                                <div class="timeline-item__card">
+                                    <div class="job-head">
+                                        <div class="job-head__left">
+                                            <h3>杭州软通动力科技有限公司</h3>
+                                            <span class="job-position">前端开发工程师</span>
+                                        </div>
+                                        <span class="job-period">2017.03 — 2020.10</span>
+                                    </div>
+                                    <div class="job-meta">
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-folder"></use></svg>
+                                            <strong>产品：</strong>
+                                            <span>法务诉讼系统</span>
+                                        </div>
+                                        <div class="job-meta__row">
+                                            <svg class="icon icon--sm"><use href="#i-code"></use></svg>
+                                            <strong>技术栈：</strong>
+                                            <div class="job-tags">
+                                                <span class="tag">jQuery</span><span class="tag">Handlebars</span>
+                                                <span class="tag">Velocity</span><span class="tag">Webpack</span>
+                                                <span class="tag">AJAX</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-edit"></use></svg> 工作描述</div>
+                                        <ul>
+                                            <li>负责 Web 页面制作、交互效果与样式优化，配合后端完成接口联调。</li>
+                                            <li>参与案件标准化、铁炉堡、智能化结算与 OCR 等重点项目的模块开发。</li>
+                                            <li>持续优化现有功能，沉淀可复用的页面模板与交互组件。</li>
+                                        </ul>
+                                    </div>
+                                    <div class="job-block">
+                                        <div class="job-block__label"><svg class="icon icon--sm"><use href="#i-book"></use></svg> 项目描述</div>
+                                        <ul>
+                                            <li>诉讼系统包含立案流程（主诉 / 被诉）、诉讼费用统计与外部反馈三大模块。</li>
+                                            <li>立案流程覆盖立案、供应商管理、委托、裁判登记、委案结算、结案与归档全流程。</li>
+                                            <li>外部反馈模块接收外部系统传输的案件反馈，记录案件信息与用户评价。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- 项目贡献 -->
+                    <section class="resume-section" id="contrib" data-anno="22" data-tip="项目贡献由 6 条纯文本升级为双列卡片，保留原有 contributions 数组，无需改接口。">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">04</span>
+                            <h2 class="resume-section__title">项目贡献</h2>
+                            <span class="resume-section__sub">CONTRIBUTIONS</span>
+                        </div>
+                        <div class="contrib-grid">
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>负责滴滴奖金系统时重构不规范代码，优化地址栏参数传递方式，降低维护成本。</span>
+                            </div>
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>负责沧海系统时拆分代码、降低组件耦合，优化加载速度并统一表单处理方式。</span>
+                            </div>
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>在腾讯教育产品部作为需求 owner，把控进度与发布质量，前端未成为里程碑阻塞点。</span>
+                            </div>
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>在内容安全产品部引入 ESLint / Prettier / Husky，CodeCC 校验代码质量达到 100 分。</span>
+                            </div>
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>与后端协作开发流程平台，显著降低大批量数据审核的操作复杂度与耗时。</span>
+                            </div>
+                            <div class="contrib-item">
+                                <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg>
+                                <span>独立完成私有化前端项目，使用流水线生成 Docker 镜像与 Nginx 物料包交付售卖。</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 专业技能 -->
+                    <section class="resume-section" id="skills" data-anno="23" data-tip="技能沿用现有 skills 对象（分类 → 标签数组），增加分组计数与常用标签高亮；若后续需要熟练度条，需在 schema 中扩展 level 字段（建议）。">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">05</span>
+                            <h2 class="resume-section__title">专业技能</h2>
+                            <span class="resume-section__sub">SKILLS</span>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">基础 <span class="count">4</span></div>
+                            <div class="skill-tags">
+                                <span class="tag tag--primary">HTML5</span><span class="tag tag--primary">CSS3</span>
+                                <span class="tag tag--primary">JavaScript</span><span class="tag tag--primary">ES6+</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">框架 / 库 <span class="count">7</span></div>
+                            <div class="skill-tags">
+                                <span class="tag tag--primary">React</span><span class="tag tag--primary">Redux</span>
+                                <span class="tag">React Router</span><span class="tag">Hooks</span>
+                                <span class="tag">jQuery</span><span class="tag">Vue</span><span class="tag">Angular</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">UI 组件库 <span class="count">4</span></div>
+                            <div class="skill-tags">
+                                <span class="tag tag--primary">Ant Design</span><span class="tag">TDesign</span>
+                                <span class="tag">UXCore</span><span class="tag">iView</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">工程化 <span class="count">7</span></div>
+                            <div class="skill-tags">
+                                <span class="tag tag--primary">Webpack</span><span class="tag">Git</span>
+                                <span class="tag">SVN</span><span class="tag">RequireJS</span>
+                                <span class="tag">SeaJS</span><span class="tag">Volta</span><span class="tag">Husky</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">规范工具 <span class="count">4</span></div>
+                            <div class="skill-tags">
+                                <span class="tag">ESLint</span><span class="tag">StyleLint</span>
+                                <span class="tag">Prettier</span><span class="tag">CodeCC</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">服务端 / 工具 <span class="count">4</span></div>
+                            <div class="skill-tags">
+                                <span class="tag">Node.js</span><span class="tag">Go</span>
+                                <span class="tag">Docker</span><span class="tag">Nginx</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">数据可视化 <span class="count">1</span></div>
+                            <div class="skill-tags"><span class="tag">ECharts</span></div>
+                        </div>
+                        <div class="skill-group">
+                            <div class="skill-group__name">其他 <span class="count">7</span></div>
+                            <div class="skill-tags">
+                                <span class="tag">AJAX</span><span class="tag">Fetch</span>
+                                <span class="tag">Axios</span><span class="tag">JSONP</span>
+                                <span class="tag">CORS</span><span class="tag">CSS Modules</span><span class="tag">Sass</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 自我评价 -->
+                    <section class="resume-section" id="evaluation">
+                        <div class="resume-section__head">
+                            <span class="resume-section__no">06</span>
+                            <h2 class="resume-section__title">自我评价</h2>
+                            <span class="resume-section__sub">ABOUT ME</span>
+                        </div>
+                        <div class="evaluation-list">
+                            <div class="evaluation-item">
+                                <span class="check"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
+                                <span>性格开朗，对生活和工作保持积极乐观的态度，遇到问题倾向于先定位再表达。</span>
+                            </div>
+                            <div class="evaluation-item">
+                                <span class="check"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
+                                <span>沟通协作顺畅，习惯用文档与数据对齐认知，能推动跨团队事项落地。</span>
+                            </div>
+                            <div class="evaluation-item">
+                                <span class="check"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>
+                                <span>能承受一定工作压力，在明确优先级后可以稳定交付，不把问题留到上线后。</span>
+                            </div>
+                        </div>
+                        <div class="quote-block">
+                            「把复杂的事拆小，把做过的事写清楚。」——这也是这个博客存在的理由。
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 侧栏 -->
+                <aside class="resume-side" data-anno="24" data-tip="新增简历侧栏：锚点导航 + 求职状态卡 + 更新时间；PDF 下载与分享按钮为建议能力，当前可用浏览器打印替代。">
+                    <div class="widget">
+                        <div class="widget__title">简历导航 <small>CONTENTS</small></div>
+                        <nav class="side-nav">
+                            <a href="#intent" class="active">求职意向 <span>01</span></a>
+                            <a href="#strength">核心能力 <span>02</span></a>
+                            <a href="#work">工作经历 <span>03</span></a>
+                            <a href="#contrib">项目贡献 <span>04</span></a>
+                            <a href="#skills">专业技能 <span>05</span></a>
+                            <a href="#evaluation">自我评价 <span>06</span></a>
+                        </nav>
+                    </div>
+
+                    <div class="status-card" style="margin-top:20px">
+                        <h4><i class="badge-dot" style="background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.22)"></i> 正在看机会</h4>
+                        <p>优先考虑中后台、工程化方向的前端岗位；接受武汉本地或长期远程。</p>
+                        <dl>
+                            <div><dt>期望城市</dt><dd>武汉 / 远程</dd></div>
+                            <div><dt>到岗时间</dt><dd>一个月内</dd></div>
+                            <div><dt>简历更新</dt><dd>2026-12-10</dd></div>
+                        </dl>
+                        <a href="mailto:18372620459@163.com" class="btn btn--sm">发送邮件</a>
+                    </div>
+
+                    <div class="widget" style="margin-top:20px">
+                        <div class="widget__title">更多了解我 <small>MORE</small></div>
+                        <a href="articles.html" class="rank-item" style="padding:8px 6px">
+                            <span class="rank-item__no"><svg class="icon icon--sm"><use href="#i-code"></use></svg></span>
+                            <div>
+                                <div class="rank-item__title">技术札记 · 32 篇</div>
+                                <div class="rank-item__meta">React / 工程化 / 性能</div>
+                            </div>
+                        </a>
+                        <a href="articles.html?cat=life" class="rank-item" style="padding:8px 6px">
+                            <span class="rank-item__no"><svg class="icon icon--sm"><use href="#i-heart"></use></svg></span>
+                            <div>
+                                <div class="rank-item__title">生活随笔 · 16 篇</div>
+                                <div class="rank-item__meta">读书 / 骑行 / 年度总结</div>
+                            </div>
+                        </a>
+                        <a href="guestbook.html" class="rank-item" style="padding:8px 6px">
+                            <span class="rank-item__no"><svg class="icon icon--sm"><use href="#i-message"></use></svg></span>
+                            <div>
+                                <div class="rank-item__title">留言板 · 126 条</div>
+                                <div class="rank-item__meta">聊聊技术或工作机会</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <p class="resume-meta">简历数据来自 /api/getResume · 版本 v3</p>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-mark">青</span>
+                        <span class="brand-text">
+                            <span class="brand-name">青春的脚步</span>
+                            <span class="brand-sub">FRONTEND NOTES</span>
+                        </span>
+                    </div>
+                    <p class="footer-desc">一个前端工程师的长期笔记。写代码、读点书、偶尔骑很远的路。</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="GitHub" data-demo="原型演示：GitHub"><svg class="icon icon--sm"><use href="#i-github"></use></svg></a>
+                        <a href="#" aria-label="邮件" data-demo="原型演示：邮件"><svg class="icon icon--sm"><use href="#i-mail"></use></svg></a>
+                        <a href="#" aria-label="RSS" data-demo="原型演示：RSS"><svg class="icon icon--sm"><use href="#i-rss"></use></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>浏览</h4>
+                    <a href="home.html">首页</a>
+                    <a href="articles.html">技术札记</a>
+                    <a href="articles.html?cat=life">生活随笔</a>
+                    <a href="guestbook.html">留言板</a>
+                    <a href="resume.html">个人简历</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="resume.html">作者介绍</a>
+                    <a href="#" data-demo="原型演示：文章归档（建议新增）">文章归档</a>
+                    <a href="#" data-demo="原型演示：RSS（建议新增）">RSS 订阅</a>
+                </div>
+                <div class="footer-col">
+                    <h4>联系</h4>
+                    <span>邮箱：18372620459@163.com</span>
+                    <span>现居：湖北 · 武汉</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 青春的脚步的博客</span>
+                <span>简历信息以最新版本为准</span>
+            </div>
+        </div>
+    </footer>
+
+    <button class="anno-toggle" type="button">
+        <svg class="icon icon--sm"><use href="#i-info"></use></svg><span>原型标注</span>
+    </button>
+    <button class="backtop" type="button" aria-label="回到顶部">
+        <svg class="icon"><use href="#i-arrow-up"></use></svg>
+    </button>
+    <button class="ai-fab" type="button" aria-expanded="false">
+        <svg class="icon icon--sm"><use href="#i-sparkles"></use></svg> AI 助手
+    </button>
+    <div class="ai-panel" role="dialog" aria-label="AI 助手">
+        <div class="ai-panel__head">
+            <svg class="icon icon--lg"><use href="#i-sparkles"></use></svg>
+            <div>
+                <strong>博客 AI 助手</strong>
+                <p>也可以问我关于作者的经历</p>
+            </div>
+            <button class="ai-panel__close" aria-label="关闭">
+                <svg class="icon icon--sm"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="ai-panel__body">
+            <div class="ai-msg ai-msg--bot">这份简历的完整内容已在页面上，想快速了解可以问我。</div>
+            <div class="ai-suggest">
+                <button>作者现在可以约面试吗？</button>
+                <button>作者做过哪些 To B 项目？</button>
+                <button>推荐几篇入门文章？</button>
+            </div>
+        </div>
+        <div class="ai-panel__foot">
+            <input class="input" placeholder="问点什么…" aria-label="输入问题" />
+            <button class="btn btn--primary btn--sm">发送</button>
+        </div>
+    </div>
+
+    <div class="drawer-mask"></div>
+    <aside class="drawer">
+        <div class="drawer__head">
+            <span class="brand">
+                <span class="brand-mark">青</span>
+                <span class="brand-text"><span class="brand-name">青春的脚步</span></span>
+            </span>
+            <button class="btn btn--text drawer__close" aria-label="关闭菜单">
+                <svg class="icon"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <nav>
+            <a href="home.html">首页 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html">技术札记 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="articles.html?cat=life">生活随笔 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="guestbook.html">留言板 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+            <a href="resume.html" class="active">个人简历 <svg class="icon icon--sm"><use href="#i-chevron-right"></use></svg></a>
+        </nav>
+        <div class="drawer__foot">
+            <a href="#" class="btn btn--primary">写文章</a>
+            <a href="#" class="btn btn--ghost">登录 / 注册</a>
+        </div>
+    </aside>
+
+    <script src="assets/prototype.js"></script>
+</body>
+
+</html>
