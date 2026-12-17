@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板 · 青春的脚步</title>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/articles.css">
+    <link rel="stylesheet" href="assets/guestbook.css">
+</head>
+<body data-page="guestbook">
+<header id="site-header"></header>
+
+<main>
+    <section class="page-hero guest-hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">首页</a><span class="sep">/</span><span class="current">留言板</span>
+            </nav>
+            <div class="guest-hero-grid">
+                <div>
+                    <span class="section-eyebrow">TALK · GUESTBOOK</span>
+                    <h1>留言板</h1>
+                    <p class="page-desc">雁过留声，人过留名。无论你是路过还是常驻，都欢迎留下足迹：问题、建议、补充，或者只是说声你好。</p>
+                    <div class="guest-stats">
+                        <div class="gs"><strong>128<em>条</em></strong><span>累计留言</span></div>
+                        <div class="gs"><strong>96<em>条</em></strong><span>作者回复</span></div>
+                        <div class="gs"><strong>3,642<em>位</em></strong><span>访客参与</span></div>
+                        <div class="gs" style="justify-content:center;"><span class="tag tag-suggest" title="需新增 giscus 统计或访问统计接口">统计 · 建议新增</span></div>
+                    </div>
+                    <div class="guest-hero-actions">
+                        <a class="btn btn-primary" href="#comments">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-pen"></use></svg>写下留言
+                        </a>
+                        <button class="btn btn-ghost" type="button" id="copy-email">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>邮件联系
+                        </button>
+                    </div>
+                </div>
+                <div class="guest-glyph">
+                    <svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container guest-layout">
+        <div class="guest-main">
+            <div class="notice-card">
+                <div class="notice-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></div>
+                <div class="notice-body">
+                    <h3>留言前，先看三件小事</h3>
+                    <ul class="notice-list">
+                        <li>友善交流，对事不对人；不同意见同样欢迎。</li>
+                        <li>技术问题请尽量附上环境、报错和相关代码。</li>
+                        <li>广告与无关链接会被直接删除，不再另行通知。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <section class="comment-panel" id="comments">
+                <div class="comment-panel-head">
+                    <h2><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>全部留言 <span class="comment-count" id="comment-count">128</span></h2>
+                    <div class="comment-sort" id="comment-sort">
+                        <button type="button" class="is-active" data-sort="new">最新</button>
+                        <button type="button" data-sort="old">最早</button>
+                    </div>
+                </div>
+                <div class="giscus-note">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>
+                    <span>线上此处为 <b>Giscus 评论区</b>：使用 GitHub 账号登录后发言，数据保存在仓库 Discussions 中。当前为视觉还原与交互演示。</span>
+                </div>
+
+                <div class="comment-composer">
+                    <span class="avatar avatar-md">青</span>
+                    <div class="composer-main">
+                        <textarea id="comment-input" maxlength="500" placeholder="写下你的想法… 支持 Markdown，例如 `code`、**加粗**、[链接](url)"></textarea>
+                        <div class="composer-foot">
+                            <span class="md-hint">Markdown</span>
+                            <span class="login-hint"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>以 GitHub 账号发布</span>
+                            <span class="char-count"><span id="char-count">0</span>/500</span>
+                            <button class="btn btn-primary" type="button" id="submit-comment">发布留言</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comment-list" id="comment-list">
+                    <article class="gb-comment">
+                        <span class="gb-avatar a2">阿</span>
+                        <div class="gb-main">
+                            <div class="gb-head">
+                                <strong>阿吉</strong>
+                                <span class="badge">热门</span>
+                                <time>2 小时前</time>
+                            </div>
+                            <div class="gb-text">
+                                <p>Webpack 那篇的缓存配置照着改完，构建从 70 多秒降到 20 秒，回来还愿！顺便问一下，CI 里缓存 <code>.cache/webpack</code> 目录时，需要把 <code>cache.version</code> 写死吗？</p>
+                            </div>
+                            <div class="gb-actions">
+                                <button class="gb-action reacted" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>12</span></button>
+                                <button class="gb-action" type="button" data-reply>回复</button>
+                            </div>
+                            <div class="gb-replies">
+                                <div class="gb-reply">
+                                    <span class="r-avatar">青</span>
+                                    <div><strong>李正东</strong> <span>（作者）</span><br><span>不用写死，但建议和 lock 文件的 hash 关联，依赖升级时自动失效。CI 里只要 key 带上 lock 文件即可，我文章里有一版示例。</span></div>
+                                </div>
+                                <div class="gb-reply">
+                                    <span class="r-avatar a2">阿</span>
+                                    <div><strong>阿吉</strong><br><span>明白了，感谢回复！我去把 CI 配置也改一下。</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gb-comment">
+                        <span class="gb-avatar a3">M</span>
+                        <div class="gb-main">
+                            <div class="gb-head">
+                                <strong>Momo</strong>
+                                <time>昨天 21:36</time>
+                            </div>
+                            <div class="gb-text">
+                                <p>想问下 Ant Design 表单那篇有完整示例吗？我们后台现在有十几个筛选区，每个都长得差不多，想照着收敛一下，但不太确定 schema 应该怎么设计。</p>
+                            </div>
+                            <div class="gb-actions">
+                                <button class="gb-action" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>5</span></button>
+                                <button class="gb-action" type="button" data-reply>回复</button>
+                            </div>
+                            <div class="gb-replies">
+                                <div class="gb-reply">
+                                    <span class="r-avatar">青</span>
+                                    <div><strong>李正东</strong> <span>（作者）</span><br><span>完整 demo 还在整理，思路是先定义 field 的 type / label / defaultValue，再用一个渲染器分发。你如果方便，可以把脱敏后的字段结构发我，我帮你看看。</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gb-comment">
+                        <span class="gb-avatar a4">陈</span>
+                        <div class="gb-main">
+                            <div class="gb-head">
+                                <strong>陈默</strong>
+                                <time>3 天前</time>
+                            </div>
+                            <div class="gb-text">
+                                <p>东湖那篇看得很舒服，周末也准备去走一圈。比起技术文，这种记录反而更容易让人记住这个博客。希望能多写一点。</p>
+                            </div>
+                            <div class="gb-actions">
+                                <button class="gb-action" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>3</span></button>
+                                <button class="gb-action" type="button" data-reply>回复</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gb-comment">
+                        <span class="gb-avatar a5">小</span>
+                        <div class="gb-main">
+                            <div class="gb-head">
+                                <strong>小满</strong>
+                                <time>5 天前</time>
+                            </div>
+                            <div class="gb-text">
+                                <p>前辈好，我做了三年 React，最近在准备面试。看了你的简历，想请教一下：从业务前端往“能独立负责一个方向”走，最应该补的是工程化还是业务理解？</p>
+                            </div>
+                            <div class="gb-actions">
+                                <button class="gb-action" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>9</span></button>
+                                <button class="gb-action" type="button" data-reply>回复</button>
+                            </div>
+                            <div class="gb-replies">
+                                <div class="gb-reply">
+                                    <span class="r-avatar">青</span>
+                                    <div><strong>李正东</strong> <span>（作者）</span><br><span>先补业务理解。工程化决定你能不能把事做好，业务理解决定你知不知道该做什么。前者可以靠项目补，后者需要刻意练习。</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="gb-comment">
+                        <span class="gb-avatar a6">白</span>
+                        <div class="gb-main">
+                            <div class="gb-head">
+                                <strong>老白</strong>
+                                <span class="badge author">同行</span>
+                                <time>1 周前</time>
+                            </div>
+                            <div class="gb-text">
+                                <p>同样九年，同样待过外包和大厂。看到你写“把做过写成可复用”，很有共鸣。很多经验如果不写下来，过两年连自己都忘了当时怎么解决的。</p>
+                            </div>
+                            <div class="gb-actions">
+                                <button class="gb-action" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>15</span></button>
+                                <button class="gb-action" type="button" data-reply>回复</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="gb-skeleton" id="gb-skeleton" hidden>
+                    <div class="gb-skeleton-row">
+                        <div class="sk" style="width:38px;height:38px;border-radius:11px;"></div>
+                        <div style="flex:1;">
+                            <div class="sk sk-line" style="width:22%;"></div>
+                            <div class="sk sk-line" style="width:92%;"></div>
+                            <div class="sk sk-line" style="width:64%;margin-bottom:0;"></div>
+                        </div>
+                    </div>
+                    <div class="gb-skeleton-row">
+                        <div class="sk" style="width:38px;height:38px;border-radius:11px;"></div>
+                        <div style="flex:1;">
+                            <div class="sk sk-line" style="width:30%;"></div>
+                            <div class="sk sk-line" style="width:86%;"></div>
+                            <div class="sk sk-line" style="width:48%;margin-bottom:0;"></div>
+                        </div>
+                    </div>
+                    <div class="gb-skeleton-row">
+                        <div class="sk" style="width:38px;height:38px;border-radius:11px;"></div>
+                        <div style="flex:1;">
+                            <div class="sk sk-line" style="width:18%;"></div>
+                            <div class="sk sk-line" style="width:78%;margin-bottom:0;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="state-box" id="gb-empty" hidden>
+                    <div class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></div>
+                    <h3>还没有人留言，来抢个沙发？</h3>
+                    <p>第一句话总是最难的，但这里真的不会有人笑你。说说你最近在做什么，或者想看我写什么。</p>
+                    <button class="btn btn-primary btn-sm" type="button" id="empty-write">写下第一条留言</button>
+                </div>
+
+                <div class="state-box is-error" id="gb-error" hidden>
+                    <div class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></div>
+                    <h3>留言加载失败</h3>
+                    <p>Giscus 服务暂时无法连接。可能是网络问题，也可能是 GitHub 登录状态失效。稍后重试即可。</p>
+                    <button class="btn btn-primary btn-sm" type="button" id="gb-retry">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>重新加载
+                    </button>
+                </div>
+
+                <div class="comment-more-wrap" id="gb-more">
+                    <button class="load-more-btn" type="button" id="load-more">加载更多留言（123 条）</button>
+                </div>
+            </section>
+
+            <div class="faq-card">
+                <h3><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>常见问题</h3>
+                <details class="faq-item" open>
+                    <summary>文章可以转载吗？<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></summary>
+                    <p>可以。请注明作者与原文链接，且不要用于商业用途；如需商用或整站转载，请先通过邮件联系。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>留言一般多久回复？<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></summary>
+                    <p>每条留言都会看。技术问题通常会在 24 小时内回复；需要查资料或写示例的，可能会晚一两天。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>可以加微信交流吗？<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></summary>
+                    <p>暂时不公开私人微信。留言板或邮件都能找到我，也方便把问题和答案留给后来的人。</p>
+                </details>
+                <details class="faq-item">
+                    <summary>博客的代码会开源吗？<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></summary>
+                    <p>前端与后端代码已经在 GitHub 上整理，后续会补充数据库脚本和部署说明。可以先去留言板催更。</p>
+                </details>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="side-card about-card">
+                <div class="avatar avatar-lg">青</div>
+                <h4>李正东</h4>
+                <span class="role">前端工程师 · 武汉</span>
+                <p>白天写代码，晚上写记录。留言我都会看，也尽量回复。比起“点赞”，更喜欢具体的讨论。</p>
+                <div class="about-links">
+                    <a href="resume.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg>简历</a>
+                    <a href="index.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-home"></use></svg>首页</a>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title">
+                    <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"></use></svg>留言统计</h4>
+                    <span class="tag tag-suggest" title="需新增统计接口">建议新增</span>
+                </div>
+                <div class="guest-side-stats">
+                    <div class="gs-box"><strong>6</strong><span>本周新增</span></div>
+                    <div class="gs-box"><strong>12h</strong><span>平均回复</span></div>
+                    <div class="gs-box"><strong>72%</strong><span>收到回复</span></div>
+                    <div class="gs-box"><strong>5</strong><span>常聊话题</span></div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title"><h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-tag"></use></svg>常聊话题</h4></div>
+                <div class="topic-tags">
+                    <a href="articles.html?type=tech">React</a>
+                    <a href="articles.html?type=tech">Webpack</a>
+                    <a href="articles.html?type=tech">职业发展</a>
+                    <a href="articles.html?type=life">武汉生活</a>
+                    <a href="articles.html?type=life">读书</a>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title"><h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>其他联系方式</h4></div>
+                <div class="contact-list">
+                    <button class="contact-row" type="button" data-copy="18372620459@163.com">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>
+                        <span>18372620459@163.com</span>
+                        <span class="copy">复制</span>
+                    </button>
+                    <a class="contact-row" href="#">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>
+                        <span>GitHub · nonamesli</span>
+                        <span class="copy">打开</span>
+                    </a>
+                    <button class="contact-row" type="button" data-copy="18372620459">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-phone"></use></svg>
+                        <span>18372620459</span>
+                        <span class="copy">复制</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+    var list = document.getElementById('comment-list');
+    var input = document.getElementById('comment-input');
+    var charCount = document.getElementById('char-count');
+    var countEl = document.getElementById('comment-count');
+    var skeleton = document.getElementById('gb-skeleton');
+    var empty = document.getElementById('gb-empty');
+    var error = document.getElementById('gb-error');
+    var more = document.getElementById('gb-more');
+
+    input.addEventListener('input', function () {
+        charCount.textContent = input.value.length;
+    });
+
+    function bindActions(root) {
+        root.querySelectorAll('[data-react]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var span = btn.querySelector('span');
+                var n = parseInt(span.textContent, 10) || 0;
+                var on = btn.classList.toggle('reacted');
+                span.textContent = n + (on ? 1 : -1);
+            });
+        });
+        root.querySelectorAll('[data-reply]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                input.focus();
+                input.value = '@' + btn.closest('.gb-comment').querySelector('.gb-head strong').textContent + ' ';
+                input.dispatchEvent(new Event('input'));
+                window.toast('已填入回复对象，继续输入内容即可');
+            });
+        });
+    }
+    bindActions(list);
+
+    function appendComment(text) {
+        var el = document.createElement('article');
+        el.className = 'gb-comment';
+        el.innerHTML =
+            '<span class="gb-avatar a5">你</span>' +
+            '<div class="gb-main">' +
+                '<div class="gb-head"><strong>我</strong><span class="badge">刚刚</span><time>刚刚</time></div>' +
+                '<div class="gb-text"><p></p></div>' +
+                '<div class="gb-actions">' +
+                    '<button class="gb-action" type="button" data-react><svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg><span>0</span></button>' +
+                    '<button class="gb-action" type="button" data-reply>回复</button>' +
+                '</div>' +
+            '</div>';
+        el.querySelector('.gb-text p').textContent = text;
+        list.prepend(el);
+        bindActions(el);
+        var n = parseInt(countEl.textContent, 10) || 0;
+        countEl.textContent = n + 1;
+    }
+
+    document.getElementById('submit-comment').addEventListener('click', function () {
+        var text = input.value.trim();
+        if (!text) {
+            window.toast('先写点什么再发布吧', false);
+            input.focus();
+            return;
+        }
+        if (empty.hidden === false) empty.hidden = true;
+        appendComment(text);
+        input.value = '';
+        charCount.textContent = '0';
+        window.toast('留言已发布（原型演示，未写入数据库）');
+    });
+
+    document.getElementById('empty-write').addEventListener('click', function () {
+        input.focus();
+    });
+    document.getElementById('load-more').addEventListener('click', function () {
+        window.toast('原型演示：线上由 Giscus 分页加载');
+    });
+
+    document.getElementById('comment-sort').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-sort]');
+        if (!btn) return;
+        this.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        var comments = Array.prototype.slice.call(list.querySelectorAll('.gb-comment'));
+        comments.reverse().forEach(function (c) { list.appendChild(c); });
+        window.toast(btn.getAttribute('data-sort') === 'new' ? '已按最新排序' : '已按最早排序');
+    });
+
+    document.getElementById('copy-email').addEventListener('click', function () {
+        window.copyText('18372620459@163.com', '邮箱已复制');
+    });
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            window.copyText(btn.getAttribute('data-copy'), '已复制');
+        });
+    });
+
+    function setState(state) {
+        var normal = state === 'normal';
+        list.hidden = !normal;
+        more.hidden = !normal;
+        skeleton.hidden = state !== 'loading';
+        empty.hidden = state !== 'empty';
+        error.hidden = state !== 'error';
+        if (state === 'loading') {
+            setTimeout(function () {
+                if (!skeleton.hidden) setState('normal');
+            }, 1500);
+        }
+    }
+    document.getElementById('gb-retry').addEventListener('click', function () {
+        setState('loading');
+    });
+
+    window.PROTO = {
+        states: [
+            { key: 'normal', label: '正常' },
+            { key: 'loading', label: '加载中' },
+            { key: 'empty', label: '空数据' },
+            { key: 'error', label: '加载失败' }
+        ],
+        set: setState
+    };
+})();
+</script>
+</body>
+</html>

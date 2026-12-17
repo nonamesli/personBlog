@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 · 李正东 · 青春的脚步</title>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/articles.css">
+    <link rel="stylesheet" href="assets/resume.css">
+</head>
+<body data-page="resume">
+<header id="site-header"></header>
+
+<main>
+    <section class="resume-hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">首页</a><span class="sep">/</span><span class="current">个人简历</span>
+            </nav>
+
+            <div class="resume-profile">
+                <div class="resume-avatar-wrap">
+                    <div class="resume-avatar">青</div>
+                </div>
+                <div class="resume-id">
+                    <h1>
+                        李正东
+                        <span class="status-pill"><span class="dot-live"></span>在职 · 看机会</span>
+                        <span class="tag tag-suggest" title="求职状态字段需新增">状态 · 建议新增</span>
+                    </h1>
+                    <div class="job-title">前端工程师 <em>· 9 年工作经验 · 武汉</em></div>
+                    <div class="meta-line">
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-phone"></use></svg>18372620459</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>18372620459@163.com</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-location"></use></svg>武汉 · 洪山区</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>1994.07</span>
+                    </div>
+                </div>
+                <div class="resume-actions">
+                    <button class="btn btn-primary" type="button" id="print-btn">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-print"></use></svg>打印 / 保存 PDF
+                    </button>
+                    <button class="btn btn-ghost" type="button" id="copy-mail">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"></use></svg>复制邮箱
+                    </button>
+                </div>
+            </div>
+
+            <div class="resume-stats">
+                <div class="rs"><strong>9<em>年</em></strong><span>前端开发经验</span></div>
+                <div class="rs"><strong>4<em>段</em></strong><span>完整工作经历</span></div>
+                <div class="rs"><strong>6<em>项</em></strong><span>可量化项目贡献</span></div>
+                <div class="rs"><strong>38<em>项</em></strong><span>技术栈与工具</span></div>
+            </div>
+
+            <div class="admin-note">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+                <span>管理员可见：简历内容与 JSON Schema 均可在后台在线编辑</span>
+                <span class="spacer"></span>
+                <button class="btn btn-soft btn-sm" type="button" onclick="location.href='#'">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-pen"></use></svg>编辑简历
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container resume-layout" id="resume-layout">
+        <nav class="resume-nav" id="resume-nav">
+            <span class="nav-label">CONTENTS</span>
+            <a href="#intent" class="is-active"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>求职意向<span>01</span></a>
+            <a href="#experience"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg>工作经历<span>04</span></a>
+            <a href="#contributions"><svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>项目贡献<span>06</span></a>
+            <a href="#skills"><svg class="icon" aria-hidden="true"><use href="#i-tool"></use></svg>专业技能<span>08</span></a>
+            <a href="#evaluation"><svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg>自我评价<span>03</span></a>
+            <a href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>联系我<span>→</span></a>
+        </nav>
+
+        <div class="resume-main">
+            <div class="resume-error-note" id="resume-error" hidden>
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"></use></svg>
+                <span>简历数据加载失败，当前展示的是本地默认内容，不影响阅读。</span>
+                <span class="spacer"></span>
+                <button type="button" id="resume-retry">重新加载</button>
+            </div>
+
+            <section class="resume-section" id="intent">
+                <div class="rs-head">
+                    <span class="rs-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+                    <h2>求职意向</h2>
+                    <span class="rs-sub">Job Intention</span>
+                </div>
+                <div class="intent-grid">
+                    <div class="intent-cell"><span>工作性质</span><strong>全职</strong></div>
+                    <div class="intent-cell"><span>期望职业</span><strong>前端工程师 / 前端负责人</strong></div>
+                    <div class="intent-cell"><span>期望城市</span><strong>武汉</strong></div>
+                    <div class="intent-cell"><span>期望月薪</span><strong>面议</strong></div>
+                    <div class="intent-cell"><span>工作经验</span><strong>9 年</strong></div>
+                    <div class="intent-cell"><span>户口 / 籍贯</span><strong>湖北省十堰市</strong></div>
+                </div>
+                <div class="intent-quote">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-quote"></use></svg>
+                    <span>希望加入一个愿意把产品做久的团队。比起“做过多少项目”，我更在意能否对结果负责、把经验沉淀成团队可复用的东西。</span>
+                </div>
+            </section>
+
+            <section class="resume-section" id="experience">
+                <div class="rs-head">
+                    <span class="rs-icon"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+                    <h2>工作经历</h2>
+                    <span class="rs-sub">Work Experience</span>
+                    <span class="spacer"></span>
+                    <span class="tag tag-plain">按时间倒序</span>
+                </div>
+
+                <div class="exp-list">
+                    <div class="exp-item">
+                        <div class="exp-side"><span class="exp-dot"></span></div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <div>
+                                    <div class="exp-company">腾讯云科技有限公司 · 内容安全产品二部</div>
+                                    <span class="exp-position">前端开发工程师</span>
+                                </div>
+                                <span class="exp-period">2023.08 - 2024.09</span>
+                            </div>
+                            <div class="exp-products">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"></use></svg>
+                                <span>产品：运营平台、洛书流程平台、私有化项目</span>
+                            </div>
+                            <div class="exp-tech">
+                                <span class="tag">React</span><span class="tag">Redux</span><span class="tag">Ant Design</span>
+                                <span class="tag">TDesign</span><span class="tag">Node.js</span><span class="tag">Sass</span><span class="tag">Go</span>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>工作描述</div>
+                                <ul class="exp-ul">
+                                    <li>负责整个洛书平台的开发，保证运营同学能够顺利使用审核流程，提高工作效率</li>
+                                    <li>负责运营平台业务分析模块的新功能开发，对历史问题进行修复</li>
+                                    <li>搭建私有化前端项目，根据设计稿与视觉稿完成整个私有化需求</li>
+                                    <li>引入 ESLint、StyleLint、Prettier、Husky 等工具规范代码，引入 Volta 管理 Node 版本</li>
+                                    <li>使用 Go 语言进行接口开发，完成简单的 CRUD 操作</li>
+                                </ul>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>项目描述</div>
+                                <ul class="exp-ul">
+                                    <li>运营平台：供客户和内部运营使用，统计文本、图片、音频、长音频、视频、直播视频审核明细数据，支持策略配置、账号关联策略送审、业务分析查看数据详情</li>
+                                    <li>洛书平台：流程平台，配置流程、数据源、插件、系统变量等模块，支持大批量送审时上传 Excel 一键审核，并下载 Excel 进行分析对比</li>
+                                    <li class="extra">私有化项目：将运营平台和云有空功能整合为单独系统，使用 Docker 打包生成相关物料包，交付部署人员进行客户部署</li>
+                                </ul>
+                                <button class="exp-expand" type="button" data-expand>展开项目描述（+1）<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-side"><span class="exp-dot"></span></div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <div>
+                                    <div class="exp-company">腾讯云科技有限公司 · 教育产品部</div>
+                                    <span class="exp-position">前端开发工程师</span>
+                                </div>
+                                <span class="exp-period">2022.08 - 2023.07</span>
+                            </div>
+                            <div class="exp-products">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"></use></svg>
+                                <span>产品：腾讯课堂（ke.qq.com）、H5 / PC Web / 小程序 / 证书服务</span>
+                            </div>
+                            <div class="exp-tech">
+                                <span class="tag">React</span><span class="tag">Redux</span><span class="tag">Webpack</span>
+                                <span class="tag">Ant Design</span><span class="tag">TDesign</span><span class="tag">Node.js</span><span class="tag">CSS Modules</span>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>工作描述</div>
+                                <ul class="exp-ul">
+                                    <li>参与需求评审，与产品经理、开发和测试团队一起评估新功能需求</li>
+                                    <li>作为需求 owner，全面负责需求的进度管理和质量控制，定期更新进度并评估项目风险</li>
+                                    <li>负责机构管理后台的功能开发，确保后台系统的稳定性和用户友好性</li>
+                                    <li>处理客户关于课程创建和数据展示的问题，快速定位并解决问题</li>
+                                    <li>协调并管理产品的发布流程，确保功能按计划上线，上线后进行系统监控</li>
+                                    <li>负责现有组件的维护和新组件开发，持续优化组件库以提升开发效率</li>
+                                    <li>负责历史遗留问题的修复，确保系统的稳定性和安全性</li>
+                                </ul>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>项目描述</div>
+                                <ul class="exp-ul">
+                                    <li>腾讯课堂是腾讯教育产品部的主要电商项目，分为移动端、客户端、PC Web 端、小程序多个平台</li>
+                                    <li>支持各公司在平台进行授课、发课、卖课等操作，方便学校及培训机构推广</li>
+                                    <li class="extra">平台按照合同约定进行收益分成及相关功能使用</li>
+                                </ul>
+                                <button class="exp-expand" type="button" data-expand>展开项目描述（+1）<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-side"><span class="exp-dot"></span></div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <div>
+                                    <div class="exp-company">科瑞国际人力资源有限公司</div>
+                                    <span class="exp-position">前端开发工程师</span>
+                                </div>
+                                <span class="exp-period">2020.10 - 2022.08</span>
+                            </div>
+                            <div class="exp-products">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"></use></svg>
+                                <span>产品：滴滴奖金平台、滴滴沧海数据统计平台</span>
+                            </div>
+                            <div class="exp-tech">
+                                <span class="tag">React</span><span class="tag">Axios</span><span class="tag">Webpack</span>
+                                <span class="tag">Ant Design</span><span class="tag">ECharts</span><span class="tag">Git</span>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>工作描述</div>
+                                <ul class="exp-ul">
+                                    <li>参与需求评审会议的讨论与测试用例评审</li>
+                                    <li>完成页面交互逻辑与样式还原</li>
+                                    <li>与后台同学完成接口联调、Bug 修复</li>
+                                    <li>优化代码逻辑，解决页面渲染次数过多等问题</li>
+                                    <li>通过 Webpack、Git 等优化 JS 压缩包并提交代码</li>
+                                    <li>对线上问题及时排查，维护老项目的正常运转</li>
+                                </ul>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>项目描述</div>
+                                <ul class="exp-ul">
+                                    <li>滴滴奖金平台：发放奖金的统计平台，涵盖滴滴晋升平台、股权占用统计平台，支持项目统计、负责人评审、成员评价、奖金发放及高层股权占用审批查看</li>
+                                    <li>沧海数据统计平台：对滴滴人员进行统计，分为看组织、看人才、看变动等模块，使用 ECharts 绘制各类图表，输出组织数据流动走向</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-side"><span class="exp-dot"></span></div>
+                        <div class="exp-card">
+                            <div class="exp-card-head">
+                                <div>
+                                    <div class="exp-company">杭州软通动力科技有限公司</div>
+                                    <span class="exp-position">前端开发工程师</span>
+                                </div>
+                                <span class="exp-period">2017.03 - 2020.10</span>
+                            </div>
+                            <div class="exp-products">
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"></use></svg>
+                                <span>产品：法务诉讼系统</span>
+                            </div>
+                            <div class="exp-tech">
+                                <span class="tag">jQuery</span><span class="tag">Velocity</span><span class="tag">Handlebars</span>
+                                <span class="tag">AJAX</span><span class="tag">Webpack</span><span class="tag">UXCode</span>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>工作描述</div>
+                                <ul class="exp-ul">
+                                    <li>负责公司项目中 Web 页面制作，实现页面交互效果、交互逻辑与样式优化</li>
+                                    <li>与后端开发团队合作进行接口联调，确保前后端数据正确交互</li>
+                                    <li>对现有功能进行持续性的优化和迭代</li>
+                                </ul>
+                            </div>
+                            <div class="exp-block">
+                                <div class="exp-block-title"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>项目描述</div>
+                                <ul class="exp-ul">
+                                    <li>诉讼系统共分为立案流程（主诉 / 被诉）、诉讼费用统计、外部反馈三大模块</li>
+                                    <li>立案流程模块记录阿里诉讼从立案到归档的全过程，包含立案、供应商管理、委托供应商、裁判登记、委案结算、结案、归档等模块</li>
+                                    <li class="extra">诉讼费用统计模块包含委案结算、法院结算、结算单管理等模块</li>
+                                    <li class="extra">外部反馈模块接收外部系统传输的案件反馈信息，对案件信息和用户评价做记录</li>
+                                    <li class="extra">先后参与案件标准化项目（整体主流程开发）、铁炉堡项目（新增模块兼容老模块 + 外部反馈）、智能化结算项目（诉讼费用统计模块）、OCR 项目（扫描件自动填充立案登记）</li>
+                                </ul>
+                                <button class="exp-expand" type="button" data-expand>展开项目描述（+3）<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resume-section" id="contributions">
+                <div class="rs-head">
+                    <span class="rs-icon"><svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg></span>
+                    <h2>项目贡献</h2>
+                    <span class="rs-sub">Selected Contributions</span>
+                    <span class="spacer"></span>
+                    <span class="tag tag-plain">6 项</span>
+                </div>
+                <div class="contribution-grid">
+                    <div class="contribution-item">
+                        <span class="contrib-no">01</span>
+                        <p>在负责滴滴奖金系统时，对页面中不规范的代码进行重构，对地址栏携带的参数进行优化。</p>
+                    </div>
+                    <div class="contribution-item">
+                        <span class="contrib-no">02</span>
+                        <p>在负责沧海系统时，拆分代码降低组件耦合度，优化系统加载速度，统一表单处理；开发进度可控，前端不成为里程碑阻塞点。</p>
+                    </div>
+                    <div class="contribution-item">
+                        <span class="contrib-no">03</span>
+                        <p>在腾讯教育产品部，作为需求 owner 把控整个需求进度，对需求发布及产品交付负责。</p>
+                    </div>
+                    <div class="contribution-item">
+                        <span class="contrib-no">04</span>
+                        <p>在内容安全产品部，引入 ESLint、Prettier、Husky 等工具严格校验代码规范，CodeCC 校验代码质量达到 100 分。</p>
+                    </div>
+                    <div class="contribution-item">
+                        <span class="contrib-no">05</span>
+                        <p>与后台同学一起开发流程平台，显著降低大批量数据审核的操作复杂度，提高运营同学工作效率。</p>
+                    </div>
+                    <div class="contribution-item">
+                        <span class="contrib-no">06</span>
+                        <p>独立完成前端私有化项目，使用流水线生成 Docker 镜像，打包 Nginx 与项目物料包，交付产品经理进行售卖。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resume-section" id="skills">
+                <div class="rs-head">
+                    <span class="rs-icon"><svg class="icon" aria-hidden="true"><use href="#i-tool"></use></svg></span>
+                    <h2>专业技能</h2>
+                    <span class="rs-sub">Skills</span>
+                    <span class="spacer"></span>
+                    <span class="tag tag-plain">38 项</span>
+                </div>
+                <div class="skill-groups">
+                    <div class="skill-group">
+                        <span class="skill-cat">基础</span>
+                        <div class="skill-tags">
+                            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">ES6+</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">框架 / 库</span>
+                        <div class="skill-tags">
+                            <span class="tag">React</span><span class="tag">Redux</span><span class="tag">React Router</span>
+                            <span class="tag">Hooks</span><span class="tag">jQuery</span><span class="tag">Vue</span><span class="tag">Angular</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">UI 组件库</span>
+                        <div class="skill-tags">
+                            <span class="tag">Ant Design</span><span class="tag">TDesign</span><span class="tag">UXCore</span><span class="tag">iView</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">工程化</span>
+                        <div class="skill-tags">
+                            <span class="tag">Webpack</span><span class="tag">Git</span><span class="tag">SVN</span>
+                            <span class="tag">RequireJS</span><span class="tag">SeaJS</span><span class="tag">Volta</span><span class="tag">Husky</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">规范工具</span>
+                        <div class="skill-tags">
+                            <span class="tag">ESLint</span><span class="tag">StyleLint</span><span class="tag">Prettier</span><span class="tag">CodeCC</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">服务端 / 工具</span>
+                        <div class="skill-tags">
+                            <span class="tag">Node.js</span><span class="tag">Go</span><span class="tag">Docker</span><span class="tag">Nginx</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">数据可视化</span>
+                        <div class="skill-tags"><span class="tag">ECharts</span></div>
+                    </div>
+                    <div class="skill-group">
+                        <span class="skill-cat">其他</span>
+                        <div class="skill-tags">
+                            <span class="tag">AJAX</span><span class="tag">Fetch</span><span class="tag">Axios</span>
+                            <span class="tag">JSONP</span><span class="tag">CORS</span><span class="tag">CSS Modules</span><span class="tag">Sass</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="skill-note">说明：以上按技术类别整理，不代表熟练度排序；每一项都有对应项目经历，可在面试中展开。</p>
+            </section>
+
+            <section class="resume-section" id="evaluation">
+                <div class="rs-head">
+                    <span class="rs-icon"><svg class="icon" aria-hidden="true"><use href="#i-quote"></use></svg></span>
+                    <h2>自我评价</h2>
+                    <span class="rs-sub">About Me</span>
+                </div>
+                <div class="eval-grid">
+                    <div class="eval-item">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-quote"></use></svg>
+                        <p>性格开朗，对生活和工作一直保持积极乐观的态度。遇到问题倾向于先拆解，而不是先焦虑。</p>
+                    </div>
+                    <div class="eval-item">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-quote"></use></svg>
+                        <p>有良好的沟通协作能力，工作认真负责。做过需求 owner，知道如何把“我觉得”变成团队共识。</p>
+                    </div>
+                    <div class="eval-item">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-quote"></use></svg>
+                        <p>能承受工作压力，能在有效时间内完成任务。比起加班时长，更在意把事情一次做对。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resume-contact" id="contact">
+                <div>
+                    <h2>如果觉得合适，聊聊？</h2>
+                    <p>武汉 · 前端工程师 / 前端负责人 · 全职。简历可打印或保存为 PDF，也可以直接邮件联系。</p>
+                    <div class="contact-actions">
+                        <a class="btn btn-white" href="mailto:18372620459@163.com">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>发送邮件
+                        </a>
+                        <button class="btn btn-line" type="button" id="copy-mail-2">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-copy"></use></svg>复制邮箱
+                        </button>
+                        <a class="btn btn-line" href="guestbook.html">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>留言
+                        </a>
+                    </div>
+                </div>
+                <div style="text-align:right;color:#c7d2fe;font-size:12px;line-height:2;">
+                    <div>18372620459</div>
+                    <div>18372620459@163.com</div>
+                    <div>武汉 · 洪山区</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="container" id="resume-loading" hidden>
+        <div class="resume-skeleton" style="margin-top:26px;">
+            <div class="sk sk-line" style="width:36%;height:22px;"></div>
+            <div class="sk sk-line" style="width:58%;"></div>
+            <div class="sk sk-line" style="width:100%;height:88px;margin:18px 0;"></div>
+            <div class="sk sk-line" style="width:92%;"></div>
+            <div class="sk sk-line" style="width:86%;"></div>
+            <div class="sk sk-line" style="width:64%;"></div>
+            <div class="sk sk-line" style="width:100%;height:88px;margin-top:18px;"></div>
+        </div>
+    </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+    var layout = document.getElementById('resume-layout');
+    var loading = document.getElementById('resume-loading');
+    var errorNote = document.getElementById('resume-error');
+    var nav = document.getElementById('resume-nav');
+
+    document.getElementById('print-btn').addEventListener('click', function () {
+        window.print();
+    });
+    ['copy-mail', 'copy-mail-2'].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', function () {
+            window.copyText('18372620459@163.com', '邮箱已复制');
+        });
+    });
+
+    document.querySelectorAll('[data-expand]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var card = btn.closest('.exp-card');
+            var expanded = card.classList.toggle('expanded');
+            var original = btn.getAttribute('data-label');
+            if (!original) {
+                original = btn.textContent.trim();
+                btn.setAttribute('data-label', original);
+            }
+            btn.innerHTML = (expanded ? '收起项目描述' : original) +
+                '<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevronDown"></use></svg>';
+        });
+    });
+
+    // 目录高亮
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.resume-main .resume-section, .resume-main #contact'));
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            var visible = entries.filter(function (e) { return e.isIntersecting; });
+            if (!visible.length) return;
+            var id = visible[0].target.getAttribute('id');
+            links.forEach(function (a) {
+                a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+            });
+        }, { rootMargin: '-95px 0px -62% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+    }
+
+    function setState(state) {
+        layout.hidden = state === 'loading';
+        loading.hidden = state !== 'loading';
+        errorNote.hidden = state !== 'error';
+        if (state === 'loading') {
+            setTimeout(function () {
+                if (!loading.hidden) setState('normal');
+            }, 1500);
+        }
+        if (state === 'normal') window.scrollTo({ top: 0 });
+    }
+    document.getElementById('resume-retry').addEventListener('click', function () {
+        setState('loading');
+    });
+
+    window.PROTO = {
+        states: [
+            { key: 'normal', label: '正常' },
+            { key: 'loading', label: '加载中' },
+            { key: 'error', label: '加载失败（默认内容）' }
+        ],
+        set: setState
+    };
+})();
+</script>
+</body>
+</html>

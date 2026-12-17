@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s · 青春的脚步</title>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/articles.css">
+    <link rel="stylesheet" href="assets/detail.css">
+</head>
+<body data-page="detail" data-nav="tech">
+<header id="site-header"></header>
+<div class="article-progress" id="progress-bar"><span id="progress"></span></div>
+
+<main class="article-page">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="index.html">首页</a><span class="sep">/</span>
+            <a href="articles.html?type=tech">技术笔记</a><span class="sep">/</span>
+            <span class="current">正文</span>
+        </nav>
+
+        <div class="detail-layout" id="article-view">
+            <div class="detail-main">
+                <header class="article-head">
+                    <div class="article-tags">
+                        <span class="tag tag-tech">技术</span>
+                        <span class="tag tag-plain">React</span>
+                        <span class="tag tag-plain">Webpack</span>
+                        <span class="tag tag-plain">性能优化</span>
+                    </div>
+                    <h1>React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</h1>
+                    <p class="article-lead">
+                        一次以数据为依据的构建优化。没有换机器、没有删功能、也没有重写业务代码，只做了四件事。
+                    </p>
+                    <div class="article-byline">
+                        <div class="byline-author">
+                            <span class="avatar avatar-md">青</span>
+                            <div>
+                                <strong>李正东</strong>
+                                <span>2026.12.10 · 12 分钟阅读 · 1,284 次阅读</span>
+                            </div>
+                        </div>
+                        <div class="byline-actions">
+                            <button class="byline-btn" type="button" data-like>
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-thumbsUp"></use></svg>
+                                <span data-like-count>86</span>
+                            </button>
+                            <button class="byline-btn" type="button" data-share>
+                                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"></use></svg>复制链接
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-bar">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg>
+                        <span>作者 / 管理员可见</span>
+                        <span class="tag tag-purple">我的文章</span>
+                        <span class="tag tag-success">公开</span>
+                        <span class="spacer"></span>
+                        <button class="btn btn-ghost" type="button" onclick="location.href='#'">编辑</button>
+                        <button class="btn btn-ghost btn-danger" type="button" id="delete-btn">删除</button>
+                    </div>
+                </header>
+
+                <div class="detail-cover">
+                    <div class="cover-inner">
+                        <div class="cover-copy">
+                            <span class="cover-kicker">PERFORMANCE NOTES</span>
+                            <strong>92s → 18s</strong>
+                            <em>REAL WORLD WEBPACK 5 MIGRATION</em>
+                        </div>
+                        <div class="cover-window" aria-hidden="true">
+                            <div class="win-head"><i></i><i></i><i></i></div>
+                            <pre>build start...
+cache: filesystem
+modules: 2,418
+<span style="color:#6ee7b7;">✔ done in 18.4s</span>
+chunks: 6 / 1.2MB gzip</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="article-prose" id="article-body">
+                    <p>2026 年 3 月，我接手了一个 2019 年创建的 React 17 后台项目。功能很稳定，代码也不算乱，只有一个问题：<strong>开发环境冷启动要 92 秒，生产构建要 214 秒。</strong>每次改一行样式，都要先等一分钟才能看到结果。</p>
+                    <p>这篇文章不讨论“要不要升级”。我只回答一个问题：<strong>在不改业务代码的前提下，怎样把构建时间压到可接受的范围。</strong>整个过程分四步：测量、升级、缓存、分包。每一步都有数据，也都有踩过的坑。</p>
+
+                    <h2 id="problem">一、问题：改一行，等一分钟</h2>
+                    <p>先看改造前的真实数据。测试机器是 2021 款 MacBook Pro（M1 Pro / 16G），Node 16，依赖全部使用 lock 文件锁定。每次记录取三次冷启动的中位数，避免偶发抖动。</p>
+                    <table>
+                        <thead>
+                            <tr><th>指标</th><th>改造前</th><th>改造后</th><th>变化</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>开发环境冷启动</td><td class="num-bad">92.0s</td><td class="num-good">18.4s</td><td>-80%</td></tr>
+                            <tr><td>热更新（HMR）</td><td class="num-bad">8.4s</td><td class="num-good">1.2s</td><td>-86%</td></tr>
+                            <tr><td>生产构建</td><td class="num-bad">214s</td><td class="num-good">46s</td><td>-78%</td></tr>
+                            <tr><td>CI 全流程</td><td class="num-bad">5m20s</td><td class="num-good">1m48s</td><td>-66%</td></tr>
+                        </tbody>
+                    </table>
+                    <p>这些数字不是一次性达成的。最开始只升级了 Webpack，构建时间反而从 92 秒涨到了 104 秒——这也是很多人升级失败后回滚的原因。<strong>版本升级本身不解决问题，配置方式才解决。</strong></p>
+
+                    <h2 id="measure">二、先量化：时间到底花在哪</h2>
+                    <p>不要凭感觉优化。Webpack 自带 profile 能力，先跑一次带统计的构建：</p>
+                    <pre data-lang="bash"><code>npx webpack --profile --json &gt; stats.json
+npx webpack-bundle-analyzer stats.json dist</code></pre>
+                    <p>再用 <code>speed-measure-webpack-plugin</code> 包一层，看每个 loader 和 plugin 的耗时。改造前的分布大致如下：</p>
+                    <ul>
+                        <li><strong>Babel 转译：约 43%</strong>。项目里有 1,800 多个模块，其中大量是 <code>node_modules</code> 里的 ES5 代码，根本不需要再转一遍。</li>
+                        <li><strong>Terser 压缩：约 22%</strong>。生产构建串行压缩，且没有开启多进程。</li>
+                        <li><strong>Sass 编译：约 11%</strong>。历史遗留的 <code>@import</code> 导致同一个变量文件被重复解析了几十次。</li>
+                        <li><strong>Source map：约 9%</strong>。开发和生产都生成了最完整的 <code>source-map</code>。</li>
+                        <li><strong>其余：15%</strong>。包括文件读写、模块解析和 plugin 钩子。</li>
+                    </ul>
+                    <blockquote>不做测量就优化，等于闭着眼睛改代码。先知道时间花在哪，再决定动哪里。</blockquote>
+
+                    <h2 id="steps">三、四步改造</h2>
+                    <h3>1. 升级依赖，先让构建能跑</h3>
+                    <p>Webpack 5 对 Node 版本、loader 的 peerDependencies 都有要求。我的顺序是：先升 <code>webpack</code> 与 <code>webpack-cli</code>，再逐个升 loader，最后处理 plugin。不要一次性全升，否则报错会互相掩盖。</p>
+                    <pre data-lang="json"><code>{
+  "devDependencies": {
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.2",
+    "babel-loader": "^9.1.3",
+    "css-loader": "^6.11.0",
+    "sass-loader": "^13.3.3",
+    "terser-webpack-plugin": "^5.3.10"
+  }
+}</code></pre>
+                    <p>升级过程中最容易忽略的是 <code>webpack-dev-server</code>。v4 的 <code>proxy</code> 配置结构变了，原来的 <code>proxy: { '/api': 'http://localhost:3000' }</code> 需要改成带 <code>target</code> 的对象，否则本地接口会全部 404。</p>
+
+                    <h3>2. 打开持久化缓存</h3>
+                    <p>这是收益最大的一步。Webpack 5 内置了文件系统缓存，但默认关闭。打开之后，第二次启动只重新编译变化的模块：</p>
+                    <pre data-lang="js"><code><span class="c-com">// webpack.config.js</span>
+module.exports = {
+  cache: {
+    type: <span class="c-str">'filesystem'</span>,
+    cacheDirectory: path.resolve(__dirname, <span class="c-str">'.cache/webpack'</span>),
+    buildDependencies: {
+      <span class="c-com">// 配置文件变化时自动失效</span>
+      config: [__filename]
+    },
+    version: <span class="c-str">'v1'</span>
+  }
+};</code></pre>
+                    <p>注意三个细节：<strong>缓存目录要写进 <code>.gitignore</code></strong>；<code>version</code> 建议与依赖锁文件关联，升级依赖时主动失效；CI 环境要缓存 <code>.cache/webpack</code> 目录，否则每次都是冷启动。</p>
+
+                    <h3>3. 拆分 vendor 与业务代码</h3>
+                    <p>原配置把所有依赖都打进了 <code>main.js</code>，导致任何业务改动都会让整个包失效。改为按变更频率分包：</p>
+                    <pre data-lang="js"><code>optimization: {
+  splitChunks: {
+    chunks: <span class="c-str">'all'</span>,
+    cacheGroups: {
+      react: {
+        test: /[\\/]node_modules[\\/](react|react-dom|react-router-dom)[\\/]/,
+        name: <span class="c-str">'vendor-react'</span>,
+        priority: <span class="c-num">30</span>
+      },
+      antd: {
+        test: /[\\/]node_modules[\\/](antd|@ant-design)[\\/]/,
+        name: <span class="c-str">'vendor-antd'</span>,
+        priority: <span class="c-num">20</span>
+      },
+      vendor: {
+        test: /[\\/]node_modules[\\/]/,
+        name: <span class="c-str">'vendor'</span>,
+        priority: <span class="c-num">10</span>
+      }
+    }
+  }
+}</code></pre>
+                    <p>分包的判断标准不是“包越小越好”，而是<strong>变更频率是否一致</strong>。React、Ant Design 和业务代码的更新节奏完全不同，放在一起只会互相拖累缓存。</p>
+
+                    <h3>4. 生产构建只保留必要的 source map</h3>
+                    <p>原来生产环境使用 <code>devtool: 'source-map'</code>，生成完整映射文件，既慢又会把源码暴露到 CDN。改为上传到错误监控平台、不随包发布：</p>
+                    <pre data-lang="js"><code>module.exports = {
+  devtool: isProd ? <span class="c-str">'hidden-source-map'</span> : <span class="c-str">'eval-cheap-module-source-map'</span>,
+  optimization: {
+    minimizer: [
+      <span class="c-key">new</span> TerserPlugin({
+        parallel: <span class="c-key">true</span>,
+        terserOptions: { compress: { drop_console: <span class="c-key">true</span> } }
+      })
+    ]
+  }
+};</code></pre>
+                    <p>开发环境用 <code>eval-cheap-module-source-map</code>，牺牲一点映射精度换取更快的重建；生产环境用 <code>hidden-source-map</code>，构建完成后单独上传 <code>.map</code> 文件。</p>
+
+                    <h2 id="pitfalls">四、踩过的三个坑</h2>
+                    <p>如果你正准备升级，下面这三个问题大概率也会遇到。我把现象、原因和修复方式整理成了一张表：</p>
+                    <table>
+                        <thead>
+                            <tr><th>现象</th><th>原因</th><th>修复</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>第二次启动仍然很慢</td>
+                                <td>缓存目录被写进了项目根目录并被 file watcher 监听</td>
+                                <td>把 <code>cacheDirectory</code> 移到 <code>node_modules/.cache</code></td>
+                            </tr>
+                            <tr>
+                                <td>样式偶尔不更新</td>
+                                <td><code>sass-loader</code> 与 <code>css-loader</code> 版本不匹配，缓存命中了旧结果</td>
+                                <td>对齐 loader 版本，并在升级后修改 <code>cache.version</code></td>
+                            </tr>
+                            <tr>
+                                <td>React 被打包了两份</td>
+                                <td>某个依赖自带 <code>react</code> 的副本，splitChunks 未命中</td>
+                                <td>用 <code>npm ls react</code> 排查，并通过 <code>resolve.alias</code> 统一</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>第二个坑最隐蔽：构建不报错，页面也不报错，只是样式停留在上一次。排查了半天才发现是缓存版本没有随 loader 升级而变化。<strong>凡是“偶尔”出现的问题，优先怀疑缓存。</strong></p>
+
+                    <h2 id="result">五、结果与复盘</h2>
+                    <p>改造完成后，开发环境冷启动从 92 秒降到 18.4 秒，热更新从 8.4 秒降到 1.2 秒。更重要的是，这个结果可以在 CI 和同事的机器上稳定复现，而不是某一次“感觉快了”。</p>
+                    <p>为了避免几个月后重新退化，我补了两件事：</p>
+                    <ol>
+                        <li>在 <code>package.json</code> 增加 <code>build:analyze</code> 脚本，每次发版前生成体积报告。</li>
+                        <li>在 CI 中记录构建耗时，超过基线 20% 时给出提醒，而不是直接失败。</li>
+                    </ol>
+                    <blockquote>构建优化的终点不是“这次快了”，而是“以后不会悄悄变慢”。能被持续观测的指标，才是真的指标。</blockquote>
+
+                    <h2 id="end">六、写在最后</h2>
+                    <p>这次迁移没有用到什么高深技巧，真正起作用的是顺序：<strong>先测量，再升级，最后才调配置。</strong>如果一开始就把网上所有“Webpack 5 优化清单”抄一遍，我很可能会在第一个报错处放弃。</p>
+                    <p>如果你也在维护一个上了年纪的 React 项目，希望这篇记录能帮你少走一点弯路。有问题欢迎在留言板交流，或者直接问我博客里的 AI 助手——它读过这篇文章。</p>
+                </article>
+
+                <div class="article-end">
+                    <div class="end-tags">
+                        <span class="label">本文标签</span>
+                        <span class="tag tag-plain">React</span>
+                        <span class="tag tag-plain">Webpack 5</span>
+                        <span class="tag tag-plain">构建优化</span>
+                        <span class="tag tag-plain">性能</span>
+                        <span class="tag tag-suggest" title="标签为建议新增字段">标签 · 建议新增</span>
+                    </div>
+                    <div class="copyright">
+                        <b>版权说明：</b>本文采用「署名-非商业性使用-相同方式共享 4.0」许可协议。转载请注明作者与原文链接。
+                        <br>原文链接：qingchun.dev/tech/webpack5-migration（示意地址）
+                    </div>
+                    <div class="end-actions">
+                        <button class="btn-like" type="button" data-like>
+                            <svg class="icon" aria-hidden="true"><use href="#i-thumbsUp"></use></svg>
+                            有帮助 · <span data-like-count>86</span>
+                        </button>
+                        <button class="btn btn-ghost" type="button" data-share>
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-link"></use></svg>复制链接
+                        </button>
+                        <a class="btn btn-ghost" href="guestbook.html">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>去留言
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="prev-next">
+                    <a href="article-detail.html" class="prev">
+                        <span>← 上一篇</span>
+                        <strong>用 Ant Design 4 重构后台筛选区：一次收敛 14 个重复组件</strong>
+                    </a>
+                    <a href="article-detail.html" class="next">
+                        <span>下一篇 →</span>
+                        <strong>Express + MySQL 分页查询的三种写法与索引踩坑</strong>
+                    </a>
+                </nav>
+
+                <section class="related">
+                    <div class="block-head">
+                        <h3><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>你可能还想读</h3>
+                        <span class="tag tag-suggest" title="相关推荐接口需新增">相关推荐 · 建议新增</span>
+                    </div>
+                    <div class="related-grid">
+                        <a class="related-card" href="article-detail.html">
+                            <span class="tag tag-tech">技术</span>
+                            <strong>用 Ant Design 4 重构后台筛选区：一次收敛 14 个重复组件</strong>
+                            <span>9 分钟 · 2026.11.26</span>
+                        </a>
+                        <a class="related-card" href="article-detail.html">
+                            <span class="tag tag-tech">技术</span>
+                            <strong>Express + MySQL 分页查询的三种写法与索引踩坑</strong>
+                            <span>8 分钟 · 2026.11.09</span>
+                        </a>
+                        <a class="related-card" href="article-detail.html">
+                            <span class="tag tag-tech">技术</span>
+                            <strong>前端如何做一次有效的性能复盘</strong>
+                            <span>10 分钟 · 2026.08.30</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="comment-preview">
+                    <div class="block-head">
+                        <h3><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>读者讨论</h3>
+                        <span class="tag tag-suggest" title="详情页评论可复用 Giscus 组件">详情页评论 · 建议新增</span>
+                    </div>
+                    <div class="comment-box">
+                        <div class="comment-tip">
+                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"></use></svg>
+                            线上将复用留言板的 Giscus 组件，按文章路径建立独立 discussion。当前为视觉示意。
+                        </div>
+                        <div class="comment-item">
+                            <span class="avatar avatar-sm avatar-soft" style="width:32px;height:32px;font-size:11px;">阿</span>
+                            <div class="comment-body">
+                                <strong>阿吉</strong><time>2 小时前</time>
+                                <p>照着 cache 和 splitChunks 的部分改完，构建从 78s 降到了 21s。第二个坑我也遇到了，样式不更新但没有任何报错，排查了很久。</p>
+                            </div>
+                        </div>
+                        <div class="comment-item">
+                            <span class="avatar avatar-sm avatar-soft" style="width:32px;height:32px;font-size:11px;">Mo</span>
+                            <div class="comment-body">
+                                <strong>Momo</strong><time>昨天</time>
+                                <p>请问 <code>hidden-source-map</code> 之后，本地怎么调试线上问题？是把 map 文件手动放到本地目录吗？</p>
+                            </div>
+                        </div>
+                        <a class="comment-more" href="guestbook.html">查看全部 12 条讨论 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="detail-aside">
+                <div class="toc-card">
+                    <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"></use></svg>本文目录</h4>
+                    <nav class="toc-list" id="toc">
+                        <a href="#problem" class="is-active">一、问题：改一行，等一分钟</a>
+                        <a href="#measure">二、先量化：时间花在哪</a>
+                        <a href="#steps">三、四步改造</a>
+                        <a href="#pitfalls">四、踩过的三个坑</a>
+                        <a href="#result">五、结果与复盘</a>
+                        <a href="#end">六、写在最后</a>
+                    </nav>
+                </div>
+
+                <div class="author-card">
+                    <span class="avatar avatar-lg">青</span>
+                    <h4>李正东</h4>
+                    <span class="role">前端工程师 · 9 年经验</span>
+                    <p>做过外包、滴滴与腾讯教育。现在更愿意把踩过的坑写下来，让后来的人少等一分钟。</p>
+                    <a class="btn btn-soft btn-sm btn-block" href="resume.html">查看完整简历</a>
+                </div>
+
+                <div class="side-card">
+                    <div class="side-title"><h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"></use></svg>同栏目文章</h4></div>
+                    <div class="side-links">
+                        <a href="article-detail.html">用 Ant Design 4 重构后台筛选区<span>11.26</span></a>
+                        <a href="article-detail.html">Express + MySQL 分页查询的三种写法<span>11.09</span></a>
+                        <a href="article-detail.html">从 0 到 1 给博客接入 AI 对话<span>10.21</span></a>
+                        <a href="article-detail.html">React Hooks 依赖数组的五个真实 Bug<span>09.28</span></a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="detail-state" id="state-loading" hidden>
+            <div class="skeleton-article">
+                <div class="sk sk-title"></div>
+                <div class="sk sk-line" style="width:46%;height:14px;"></div>
+                <div class="sk sk-cover"></div>
+                <div class="sk sk-line" style="width:100%;"></div>
+                <div class="sk sk-line" style="width:94%;"></div>
+                <div class="sk sk-line" style="width:88%;"></div>
+                <div class="sk sk-line" style="width:72%;"></div>
+            </div>
+        </div>
+
+        <div class="detail-state" id="state-404" hidden>
+            <div class="state-box">
+                <div class="detail-404">
+                    <span class="code">404</span>
+                    <h3 style="margin-top:8px;">这篇文章可能已经被移动或删除</h3>
+                    <p style="margin:8px auto 20px;">你可以回到文章列表继续浏览，或者使用搜索找到想看的内容。</p>
+                    <div style="display:flex;gap:10px;justify-content:center;">
+                        <a class="btn btn-primary btn-sm" href="articles.html">返回文章列表</a>
+                        <a class="btn btn-ghost btn-sm" href="index.html">回首页</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-state" id="state-private" hidden>
+            <div class="state-box">
+                <div class="state-icon" style="color:#b45309;background:#fffbeb;">
+                    <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                </div>
+                <h3>该文章为非公开状态</h3>
+                <p>只有文章作者或管理员可以查看。如果你认为这是一个错误，请联系站长。</p>
+                <div style="display:flex;gap:10px;">
+                    <a class="btn btn-primary btn-sm" href="#">去登录</a>
+                    <a class="btn btn-ghost btn-sm" href="articles.html">返回列表</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-state" id="state-error" hidden>
+            <div class="state-box is-error">
+                <div class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></div>
+                <h3>文章加载失败</h3>
+                <p>请求超时或服务暂时不可用。请稍后重试，内容不会丢失。</p>
+                <button class="btn btn-primary btn-sm" type="button" id="detail-retry">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>重新加载
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+    var view = document.getElementById('article-view');
+    var bar = document.getElementById('progress');
+    var likeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-like]'));
+    var likeCounts = Array.prototype.slice.call(document.querySelectorAll('[data-like-count]'));
+    var liked = false;
+    var BASE_LIKES = 86;
+
+    function setState(state) {
+        var hasView = state === 'normal';
+        view.hidden = !hasView;
+        document.querySelector('.article-page .breadcrumb').hidden = !hasView;
+        ['loading', '404', 'private', 'error'].forEach(function (key) {
+            document.getElementById('state-' + key).hidden = state !== key;
+        });
+        document.getElementById('progress-bar').style.display = hasView ? '' : 'none';
+        if (!hasView) window.scrollTo({ top: 0 });
+    }
+
+    function updateProgress() {
+        if (view.hidden) return;
+        var body = document.getElementById('article-body');
+        var rect = body.getBoundingClientRect();
+        var total = rect.height - window.innerHeight + 220;
+        var done = Math.min(Math.max(-rect.top + 90, 0), Math.max(total, 1));
+        bar.style.width = (done / Math.max(total, 1) * 100).toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    // 目录高亮
+    var headings = Array.prototype.slice.call(document.querySelectorAll('#article-body h2[id]'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    function setToc(id) {
+        links.forEach(function (a) {
+            a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+        });
+    }
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            var visible = entries.filter(function (e) { return e.isIntersecting; });
+            if (visible.length) setToc(visible[0].target.getAttribute('id'));
+        }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+        headings.forEach(function (h) { io.observe(h); });
+    }
+    links.forEach(function (a) {
+        a.addEventListener('click', function () { setToc(a.getAttribute('href').slice(1)); });
+    });
+
+    // 点赞
+    function renderLikes() {
+        likeButtons.forEach(function (btn) { btn.classList.toggle('is-liked', liked); });
+        likeCounts.forEach(function (el) { el.textContent = BASE_LIKES + (liked ? 1 : 0); });
+    }
+    likeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            liked = !liked;
+            renderLikes();
+            window.toast(liked ? '已点赞，感谢支持' : '已取消点赞');
+        });
+    });
+
+    // 分享
+    document.querySelectorAll('[data-share]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            window.copyText(location.href, '链接已复制，可以分享给朋友了');
+        });
+    });
+
+    document.getElementById('delete-btn').addEventListener('click', function () {
+        window.toast('原型演示：删除需二次确认，线上调用 /api/deleteArticle');
+    });
+    document.getElementById('detail-retry').addEventListener('click', function () {
+        setState('loading');
+        setTimeout(function () { setState('normal'); }, 1500);
+    });
+
+    window.PROTO = {
+        states: [
+            { key: 'normal', label: '正常' },
+            { key: 'loading', label: '加载中' },
+            { key: 'private', label: '非公开' },
+            { key: '404', label: '404' },
+            { key: 'error', label: '加载失败' }
+        ],
+        set: function (state) {
+            if (state === 'loading') {
+                setState('loading');
+                setTimeout(function () { setState('normal'); }, 1600);
+            } else {
+                setState(state);
+            }
+        }
+    };
+})();
+</script>
+</body>
+</html>

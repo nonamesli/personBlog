@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青春的脚步 · 一个前端工程师的笔记与生活</title>
+    <meta name="description" content="记录 React 与前端工程化实践、项目复盘，也收藏生活里值得被记住的小事。">
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/home.css">
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<main>
+    <!-- ================= Hero ================= -->
+    <section class="home-hero">
+        <div class="hero-bg" aria-hidden="true">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="orb orb-3"></span>
+        </div>
+        <div class="container hero-grid">
+            <div class="hero-copy fade-up">
+                <span class="eyebrow"><span class="dot-live"></span>HELLO，我是李正东 · 前端工程师</span>
+                <h1 class="hero-title">把九年的前端经验，<br><span class="grad-text">写成可以复用的答案</span></h1>
+                <p class="hero-lead">
+                    这里记录 React 与工程化实践、真实项目里的踩坑复盘，也收藏东湖的晚风、读过的书和偶尔的胡思乱想。
+                    愿每一次记录，都能帮你少走一点弯路。
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg" href="articles.html">
+                        开始阅读
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg>
+                    </a>
+                    <a class="btn btn-ghost btn-lg" href="resume.html">查看简历</a>
+                    <button class="btn btn-soft btn-lg" type="button" data-open-ai>
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                        和 AI 助手聊聊
+                    </button>
+                </div>
+                <div class="hero-links">
+                    <a href="#"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a>
+                    <span class="sep"></span>
+                    <a href="mailto:18372620459@163.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>18372620459@163.com</a>
+                    <span class="sep"></span>
+                    <a href="guestbook.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>留言板</a>
+                </div>
+            </div>
+
+            <div class="hero-visual fade-up">
+                <div class="portrait-card">
+                    <div class="portrait-avatar">青</div>
+                    <div class="portrait-info">
+                        <strong>李正东</strong>
+                        <span>Front-end Engineer</span>
+                    </div>
+                    <div class="portrait-footer">
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-location"></use></svg>武汉 · 洪山区</span>
+                        <span class="open"><span class="dot-live"></span>开放交流</span>
+                    </div>
+                </div>
+                <div class="float-card float-code">
+                    <div class="float-head">
+                        <span class="dots"><i></i><i></i><i></i></span>
+                        <span>theme.scss</span>
+                    </div>
+                    <pre><code><span class="c-com">// 保持热爱的第 9 年</span>
+<span class="c-key">$primary</span>: <span class="c-str">#6366f1</span>;
+<span class="c-key">$radius</span>: <span class="c-str">16px</span>;
+<span class="c-key">$write</span>: <span class="c-str">"记录，然后变好"</span>;</code></pre>
+                </div>
+                <div class="float-card float-note">
+                    <span class="float-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+                    <div>
+                        <strong>本周已更新 3 篇</strong>
+                        <span>最近：Webpack 5 构建优化</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container hero-stats">
+            <div class="stat"><strong>16<em>篇</em></strong><span>原创文章</span></div>
+            <div class="stat"><strong>2<em>个</em></strong><span>持续更新的栏目</span></div>
+            <div class="stat"><strong>9<em>年</em></strong><span>前端开发经验</span></div>
+            <div class="stat"><strong>128<em>条</em></strong><span>读者留言</span></div>
+        </div>
+    </section>
+
+    <!-- ================= 栏目 ================= -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">EXPLORE</span>
+                    <h2>从两个栏目开始逛</h2>
+                    <p>技术是工作，生活是答案。两条线并行更新，偶尔交叉。</p>
+                </div>
+                <a class="text-link" href="articles.html">全部文章 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+            </div>
+
+            <div class="category-grid">
+                <a class="category-card fade-up" href="articles.html?type=tech">
+                    <div class="cat-top">
+                        <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+                        <span class="tag tag-tech">TECH</span>
+                    </div>
+                    <h3>技术笔记</h3>
+                    <p>React、工程化、Node.js 与数据库。写真实项目里验证过的方案，也写那些踩过的坑。</p>
+                    <div class="cat-latest">
+                        <span>最新</span>
+                        <em>React 17 项目迁移 Webpack 5：构建从 92s 到 18s</em>
+                    </div>
+                    <div class="cat-foot">
+                        <span>8 篇文章 · 每月更新</span>
+                        <span class="go">进入栏目 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="category-card cat-life fade-up" href="articles.html?type=life">
+                    <div class="cat-top">
+                        <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg></span>
+                        <span class="tag tag-life">LIFE</span>
+                    </div>
+                    <h3>生活随笔</h3>
+                    <p>读书、旅行、复盘与一些无用的思考。技术之外，也想认真记录普通的日子。</p>
+                    <div class="cat-latest">
+                        <span>最新</span>
+                        <em>周末去了趟东湖：在城市里练习慢下来</em>
+                    </div>
+                    <div class="cat-foot">
+                        <span>8 篇文章 · 随缘更新</span>
+                        <span class="go">进入栏目 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </a>
+
+                <a class="category-card cat-talk fade-up" href="guestbook.html">
+                    <div class="cat-top">
+                        <span class="cat-icon"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg></span>
+                        <span class="tag tag-purple">TALK</span>
+                    </div>
+                    <h3>留言与交流</h3>
+                    <p>有问题想问、有想法要聊，或者只是路过打个招呼。雁过留声，人过留名。</p>
+                    <div class="cat-latest">
+                        <span>最新</span>
+                        <em>“Webpack 那篇的缓存配置帮我省了半天时间”</em>
+                    </div>
+                    <div class="cat-foot">
+                        <span>128 条留言 · 每条都会看</span>
+                        <span class="go">去留言 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 精选阅读 ================= -->
+    <section class="section section-tint">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="section-eyebrow">FEATURED</span>
+                    <h2>值得先读的三篇</h2>
+                    <p>如果时间有限，从这几篇开始，能最快了解我在写什么。</p>
+                </div>
+                <a class="text-link" href="articles.html">查看更多 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+            </div>
+
+            <div class="featured-grid">
+                <a class="featured-card fade-up" href="article-detail.html">
+                    <div class="feature-cover cover-a">
+                        <span class="cover-label">PERFORMANCE</span>
+                        <div class="cover-title">构建 92s → 18s<br>一次真实的 Webpack 5 迁移</div>
+                    </div>
+                    <div class="feature-body">
+                        <h3>React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</h3>
+                        <p>从量化耗时开始，四步改造持久化缓存、分包与依赖，附上三个最容易踩的坑。</p>
+                        <div class="feature-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.12.10</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>12 分钟</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>1,284</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="featured-card fade-up" href="article-detail.html">
+                    <div class="feature-cover cover-b">
+                        <span class="cover-label">ANT DESIGN</span>
+                        <div class="cover-title">14 个重复表单<br>如何收敛成一套配置</div>
+                    </div>
+                    <div class="feature-body">
+                        <h3>用 Ant Design 4 重构后台筛选区：一次收敛 14 个重复组件</h3>
+                        <p>不是封装一个更复杂的组件，而是先找到重复的边界，再用 schema 把差异表达出来。</p>
+                        <div class="feature-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.26</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>9 分钟</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>936</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a class="featured-card fade-up" href="article-detail.html">
+                    <div class="feature-cover cover-c">
+                        <span class="cover-label">LIFE</span>
+                        <div class="cover-title">在东湖边走边想<br>关于慢下来这件事</div>
+                    </div>
+                    <div class="feature-body">
+                        <h3>周末去了趟东湖：在城市里练习慢下来</h3>
+                        <p>不带电脑的一天，沿着湖边走完 12 公里。原来很多焦虑，只是走得太快时产生的错觉。</p>
+                        <div class="feature-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.18</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>721</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 最新文章 + 侧栏 ================= -->
+    <section class="section">
+        <div class="container home-columns">
+            <div class="home-main">
+                <div class="section-head compact">
+                    <div>
+                        <span class="section-eyebrow">LATEST</span>
+                        <h2>最新文章</h2>
+                    </div>
+                    <span class="filter-note">按发布时间倒序</span>
+                </div>
+
+                <div class="filter-row" id="home-filter">
+                    <button class="chip is-active" type="button" data-filter="all">全部</button>
+                    <button class="chip" type="button" data-filter="tech">技术 8</button>
+                    <button class="chip" type="button" data-filter="life">生活 8</button>
+                    <span class="filter-note" id="filter-count">共 5 篇最新</span>
+                </div>
+
+                <div class="latest-list" id="latest-list">
+                    <article class="latest-item" data-type="tech">
+                        <div class="latest-date"><strong>12.10</strong><span>2026</span></div>
+                        <div class="latest-body">
+                            <div class="latest-tags">
+                                <span class="tag tag-tech">技术</span>
+                                <span class="tag tag-plain">Webpack</span>
+                                <span class="tag tag-plain">性能优化</span>
+                            </div>
+                            <h3><a href="article-detail.html">React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</a></h3>
+                            <p>把“感觉变快了”变成可复现的数据：一次从依赖升级到持久化缓存的完整迁移记录。</p>
+                            <div class="meta-row">
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>李正东</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>12 分钟阅读</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>1,284 次阅读</span>
+                            </div>
+                        </div>
+                        <a class="latest-arrow" href="article-detail.html" aria-label="阅读文章"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </article>
+
+                    <article class="latest-item" data-type="tech">
+                        <div class="latest-date"><strong>11.26</strong><span>2026</span></div>
+                        <div class="latest-body">
+                            <div class="latest-tags">
+                                <span class="tag tag-tech">技术</span>
+                                <span class="tag tag-plain">Ant Design</span>
+                                <span class="tag tag-plain">重构</span>
+                            </div>
+                            <h3><a href="article-detail.html">用 Ant Design 4 重构后台筛选区：一次收敛 14 个重复组件</a></h3>
+                            <p>从 14 份相似的筛选表单里，抽出真正变化的部分，让新增一个筛选条件只需要改一处配置。</p>
+                            <div class="meta-row">
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>李正东</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>9 分钟阅读</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>936 次阅读</span>
+                            </div>
+                        </div>
+                        <a class="latest-arrow" href="article-detail.html" aria-label="阅读文章"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </article>
+
+                    <article class="latest-item" data-type="tech">
+                        <div class="latest-date"><strong>11.09</strong><span>2026</span></div>
+                        <div class="latest-body">
+                            <div class="latest-tags">
+                                <span class="tag tag-tech">技术</span>
+                                <span class="tag tag-plain">MySQL</span>
+                                <span class="tag tag-plain">Node.js</span>
+                            </div>
+                            <h3><a href="article-detail.html">Express + MySQL 分页查询的三种写法与索引踩坑</a></h3>
+                            <p>LIMIT 越大越慢？用真实执行计划解释深分页，并给出延迟关联与游标分页的取舍。</p>
+                            <div class="meta-row">
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>李正东</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>8 分钟阅读</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>802 次阅读</span>
+                            </div>
+                        </div>
+                        <a class="latest-arrow" href="article-detail.html" aria-label="阅读文章"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </article>
+
+                    <article class="latest-item" data-type="life">
+                        <div class="latest-date"><strong>11.18</strong><span>2026</span></div>
+                        <div class="latest-body">
+                            <div class="latest-tags">
+                                <span class="tag tag-life">生活</span>
+                                <span class="tag tag-plain">城市漫游</span>
+                            </div>
+                            <h3><a href="article-detail.html">周末去了趟东湖：在城市里练习慢下来</a></h3>
+                            <p>不带电脑的一天，沿着湖边走完 12 公里。原来很多焦虑，只是走得太快时产生的错觉。</p>
+                            <div class="meta-row">
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>李正东</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟阅读</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>721 次阅读</span>
+                            </div>
+                        </div>
+                        <a class="latest-arrow" href="article-detail.html" aria-label="阅读文章"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </article>
+
+                    <article class="latest-item" data-type="life">
+                        <div class="latest-date"><strong>10.28</strong><span>2026</span></div>
+                        <div class="latest-body">
+                            <div class="latest-tags">
+                                <span class="tag tag-life">生活</span>
+                                <span class="tag tag-plain">复盘</span>
+                            </div>
+                            <h3><a href="article-detail.html">前端工程师的年度复盘：把“做过”写成“可复用”</a></h3>
+                            <p>不再罗列项目名称，而是回答三个问题：解决了什么、沉淀了什么、下次能更快吗。</p>
+                            <div class="meta-row">
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>李正东</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>7 分钟阅读</span>
+                                <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>654 次阅读</span>
+                            </div>
+                        </div>
+                        <a class="latest-arrow" href="article-detail.html" aria-label="阅读文章"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                    </article>
+                </div>
+
+                <div class="center">
+                    <a class="btn btn-ghost" href="articles.html">查看全部 16 篇文章 <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></a>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="side-card about-card">
+                    <div class="avatar avatar-lg">青</div>
+                    <h4>李正东</h4>
+                    <span class="role">前端工程师 · 武汉</span>
+                    <p>写了九年前端，待过外包、滴滴与腾讯。相信“能讲清楚”才算真的学会，所以一直写到现在。</p>
+                    <div class="about-links">
+                        <a href="resume.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg>简历</a>
+                        <a href="guestbook.html"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>留言</a>
+                        <a href="mailto:18372620459@163.com"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"></use></svg>邮箱</a>
+                    </div>
+                </div>
+
+                <div class="side-card">
+                    <div class="side-title">
+                        <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-tag"></use></svg>热门标签</h4>
+                        <span class="tag tag-suggest" title="需新增文章标签字段">建议新增</span>
+                    </div>
+                    <div class="tag-cloud">
+                        <a href="articles.html?type=tech">React <em>6</em></a>
+                        <a href="articles.html?type=tech">Webpack <em>4</em></a>
+                        <a href="articles.html?type=tech">Ant Design <em>3</em></a>
+                        <a href="articles.html?type=tech">MySQL <em>3</em></a>
+                        <a href="articles.html?type=tech">Node.js <em>3</em></a>
+                        <a href="articles.html?type=tech">性能优化 <em>3</em></a>
+                        <a href="articles.html?type=life">读书 <em>3</em></a>
+                        <a href="articles.html?type=life">复盘 <em>2</em></a>
+                    </div>
+                </div>
+
+                <div class="side-card">
+                    <div class="side-title">
+                        <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>最新留言</h4>
+                        <a href="guestbook.html">全部</a>
+                    </div>
+                    <a class="mini-msg" href="guestbook.html">
+                        <div class="msg-top">
+                            <span class="avatar avatar-sm avatar-soft" style="width:24px;height:24px;font-size:10px;">阿</span>
+                            <strong>阿吉</strong>
+                            <time>2 小时前</time>
+                        </div>
+                        <p>Webpack 那篇的缓存配置照着改完，构建从 70 多秒降到 20 秒，回来还愿！</p>
+                    </a>
+                    <a class="mini-msg" href="guestbook.html">
+                        <div class="msg-top">
+                            <span class="avatar avatar-sm avatar-soft" style="width:24px;height:24px;font-size:10px;">Mo</span>
+                            <strong>Momo</strong>
+                            <time>昨天</time>
+                        </div>
+                        <p>想问下 Ant Design 表单那篇有完整示例吗？想在自己的后台里试一下。</p>
+                    </a>
+                    <a class="mini-msg" href="guestbook.html">
+                        <div class="msg-top">
+                            <span class="avatar avatar-sm avatar-soft" style="width:24px;height:24px;font-size:10px;">陈</span>
+                            <strong>陈默</strong>
+                            <time>3 天前</time>
+                        </div>
+                        <p>东湖那篇看得很舒服，周末也准备去走一圈，谢谢分享。</p>
+                    </a>
+                </div>
+
+                <div class="side-card ai-card">
+                    <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>博客 AI 助手</h4>
+                    <p>基于站内文章回答技术问题，也可以帮你找到对应的那一篇。</p>
+                    <button class="btn btn-sm btn-block" type="button" data-open-ai>开始对话</button>
+                </div>
+
+                <div class="side-card subscribe-card">
+                    <h4>订阅更新</h4>
+                    <p>每两周一封，只发新文章与值得读的链接。</p>
+                    <form class="subscribe-inline" data-subscribe>
+                        <input type="email" placeholder="输入邮箱" aria-label="邮箱地址" required>
+                        <button class="btn btn-primary" type="submit">订阅</button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ================= AI 横幅 ================= -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="ai-banner fade-up">
+                <div class="ai-orb"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+                <div class="ai-banner-copy">
+                    <h3>不确定从哪篇开始？问问我的 AI 助手</h3>
+                    <p>它读过站内的全部文章，可以按你的问题推荐阅读顺序，也能直接解释文章里的代码与配置。</p>
+                    <div class="ai-banner-chips">
+                        <button type="button" data-open-ai data-question="Webpack 5 迁移最容易踩什么坑？">Webpack 5 迁移最容易踩什么坑？</button>
+                        <button type="button" data-open-ai data-question="想学 React 工程化，应该按什么顺序读？">想学 React 工程化，按什么顺序读？</button>
+                        <button type="button" data-open-ai data-question="有没有适合周末读的生活随笔？">有适合周末读的随笔吗？</button>
+                    </div>
+                </div>
+                <button class="btn btn-lg" type="button" data-open-ai>立即体验</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 留言邀请 ================= -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="cta-card fade-up">
+                <div class="cta-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-coffee"></use></svg></div>
+                <h2>看到这里，不如留句话再走</h2>
+                <p>对文章有疑问、想补充一个更好的方案，或者只是路过打个招呼，都欢迎。每一条留言我都会看。</p>
+                <a class="btn btn-primary" href="guestbook.html">
+                    去留言板
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<!-- ================= AI 对话弹窗 ================= -->
+<div class="modal-mask" id="ai-modal" role="dialog" aria-modal="true" aria-label="博客 AI 助手">
+    <div class="ai-modal">
+        <div class="modal-head">
+            <div class="ai-orb"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+            <div>
+                <strong>博客 AI 助手</strong>
+                <span>基于站内文章回答 · 回复由 AI 生成</span>
+            </div>
+            <button class="modal-close" type="button" data-close-ai aria-label="关闭">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+            </button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="msg msg-ai">
+                <div class="msg-avatar"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>
+                <div class="bubble">你好，我是这个博客的 AI 助手。站内目前有 16 篇文章，覆盖 React、Webpack、Ant Design、Node.js 与生活随笔。想了解哪方面？</div>
+            </div>
+        </div>
+        <div class="chat-suggest" id="chat-suggest">
+            <button type="button" data-q="Webpack 5 迁移最容易踩什么坑？">Webpack 5 迁移的坑</button>
+            <button type="button" data-q="推荐一条 React 工程化的阅读顺序">React 工程化阅读顺序</button>
+            <button type="button" data-q="博客里有哪些生活类文章？">生活类文章</button>
+        </div>
+        <form class="chat-input" id="chat-form">
+            <input type="text" id="chat-input" placeholder="输入你的问题，回车发送…" autocomplete="off">
+            <button class="btn btn-primary" type="submit" aria-label="发送">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-send"></use></svg>
+            </button>
+        </form>
+        <div class="chat-tip">原型演示：回复为预置文案，线上由 /api/ai/chat 返回。</div>
+    </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+    // 最新文章筛选
+    var filter = document.getElementById('home-filter');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#latest-list .latest-item'));
+    var count = document.getElementById('filter-count');
+    if (filter) {
+        filter.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-filter]');
+            if (!btn) return;
+            var type = btn.getAttribute('data-filter');
+            filter.querySelectorAll('.chip').forEach(function (b) {
+                b.classList.toggle('is-active', b === btn);
+            });
+            var visible = items.filter(function (item) {
+                var show = type === 'all' || item.getAttribute('data-type') === type;
+                item.style.display = show ? '' : 'none';
+                return show;
+            });
+            count.textContent = '共 ' + visible.length + ' 篇最新';
+        });
+    }
+
+    // AI 弹窗
+    var modal = document.getElementById('ai-modal');
+    var body = document.getElementById('chat-body');
+    var form = document.getElementById('chat-form');
+    var input = document.getElementById('chat-input');
+    var ANSWERS = [
+        {
+            match: ['webpack', '构建', '迁移', '坑'],
+            text: '优先看《React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s》。最容易踩的三个坑是：<b>1）</b> cache 的 version 与依赖锁文件不一致导致缓存失效；<b>2）</b> splitChunks 默认配置改变后 vendor 体积反而变大；<b>3）</b> 旧版 loader 的 peerDependencies 没有同步升级。文章里给了逐项排查方法。'
+        },
+        {
+            match: ['react', '工程化', '顺序', '学习'],
+            text: '建议顺序：先读《用 Ant Design 4 重构后台筛选区》理解组件抽象，再读 Webpack 5 迁移建立构建认知，最后读《Express + MySQL 分页查询》补齐接口与数据层。三篇连起来正好是一条“页面—构建—数据”的完整链路。'
+        },
+        {
+            match: ['生活', '随笔', '周末', '读书'],
+            text: '生活栏目有 8 篇，适合周末从《周末去了趟东湖：在城市里练习慢下来》开始，再读《读〈纳瓦尔宝典〉：把注意力当成资产》和年度复盘。它们都和效率无关，但可能会让你更想把事情做久一点。'
+        },
+        {
+            match: ['简历', '工作', '经历'],
+            text: '站内“关于我”页有完整简历：9 年前端经验，经历外包、滴滴与腾讯教育与内容安全业务。如果你想了解某段经历的技术细节，可以继续问我。'
+        }
+    ];
+    function answerOf(q) {
+        var lower = q.toLowerCase();
+        for (var i = 0; i < ANSWERS.length; i++) {
+            if (ANSWERS[i].match.some(function (k) { return lower.indexOf(k) > -1; })) return ANSWERS[i].text;
+        }
+        return '这个问题我暂时没有在站内文章里找到直接答案。你可以先看看“技术笔记”栏目，或者在留言板留下问题，作者本人会回复。';
+    }
+    function openModal(question) {
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (question) setTimeout(function () { send(question); }, 320);
+    }
+    function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function append(role, text) {
+        var el = document.createElement('div');
+        el.className = 'msg ' + (role === 'user' ? 'msg-user' : 'msg-ai');
+        el.innerHTML = '<div class="msg-avatar">' +
+            (role === 'user' ? '青' : '<svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg>') +
+            '</div><div class="bubble">' + text + '</div>';
+        body.appendChild(el);
+        body.scrollTop = body.scrollHeight;
+        return el;
+    }
+    function send(question) {
+        var q = (question || input.value || '').trim();
+        if (!q) return;
+        append('user', q);
+        input.value = '';
+        var typing = document.createElement('div');
+        typing.className = 'msg msg-ai';
+        typing.innerHTML = '<div class="msg-avatar"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sparkles"></use></svg></div>' +
+            '<div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+        body.appendChild(typing);
+        body.scrollTop = body.scrollHeight;
+        setTimeout(function () {
+            typing.remove();
+            append('ai', answerOf(q));
+        }, 820);
+    }
+    document.querySelectorAll('[data-open-ai]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            openModal(btn.getAttribute('data-question') || '');
+        });
+    });
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal || e.target.closest('[data-close-ai]')) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        send();
+    });
+    document.getElementById('chat-suggest').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-q]');
+        if (btn) send(btn.getAttribute('data-q'));
+    });
+})();
+</script>
+</body>
+</html>

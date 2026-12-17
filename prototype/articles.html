@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术笔记 · 青春的脚步</title>
+    <link rel="stylesheet" href="assets/base.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <link rel="stylesheet" href="assets/articles.css">
+</head>
+<body data-page="articles">
+<header id="site-header"></header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="index.html">首页</a><span class="sep">/</span><span class="current" id="crumb-current">技术笔记</span>
+            </nav>
+            <div class="page-hero-grid">
+                <div>
+                    <span class="section-eyebrow" id="hero-eyebrow">COLUMN · TECH</span>
+                    <h1 id="hero-title">技术笔记</h1>
+                    <p class="page-desc" id="hero-desc">记录前端开发、工具链与后端协作中的实践和思考。从 React 到 Node.js，从 Webpack 到数据库，每一篇都来自真实项目，尽量给出可复现的步骤与取舍。</p>
+                    <div class="page-meta">
+                        <span>共 <b id="hero-count">8</b> 篇文章</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>最近更新 <b id="hero-updated">2026.12.10</b></span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>平均阅读 <b id="hero-avg">8</b> 分钟</span>
+                    </div>
+                </div>
+                <div class="hero-glyph" id="hero-glyph">
+                    <svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>
+                </div>
+            </div>
+            <div class="column-tabs" id="column-tabs">
+                <a href="articles.html?type=tech" class="is-active" data-column="tech">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-code"></use></svg>技术笔记<em>8</em>
+                </a>
+                <a href="articles.html?type=life" data-column="life">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-heart"></use></svg>生活随笔<em>8</em>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container articles-layout">
+        <div class="articles-main">
+            <div class="list-toolbar">
+                <label class="search-box">
+                    <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                    <input type="search" id="search-input" placeholder="搜索标题、摘要或标签" aria-label="搜索文章">
+                    <kbd>Enter</kbd>
+                </label>
+                <div class="sort-box">
+                    <select id="sort-select" aria-label="排序方式">
+                        <option value="desc">最新优先</option>
+                        <option value="asc">最早优先</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tag-filter" id="tag-filter">
+                <button class="chip is-active" type="button" data-tag="all">全部</button>
+                <button class="chip" type="button" data-tag="React">React</button>
+                <button class="chip" type="button" data-tag="工程化">工程化</button>
+                <button class="chip" type="button" data-tag="Node.js">Node.js</button>
+                <button class="chip" type="button" data-tag="性能优化">性能优化</button>
+                <button class="chip" type="button" data-tag="城市漫游" hidden>城市漫游</button>
+                <button class="chip" type="button" data-tag="读书" hidden>读书</button>
+                <button class="chip" type="button" data-tag="复盘" hidden>复盘</button>
+                <button class="chip" type="button" data-tag="生活" hidden>生活</button>
+                <span class="tag tag-suggest" title="标签字段与筛选接口需新增">标签筛选 · 建议新增</span>
+            </div>
+
+            <div class="list-result">
+                <span id="result-text">共 <strong>8</strong> 篇 · 当前显示第 1-5 篇</span>
+                <span class="live-filter" id="live-filter" hidden></span>
+            </div>
+
+            <!-- 置顶文章：技术 -->
+            <a class="featured-article" href="article-detail.html" data-featured="tech">
+                <div class="fa-cover">
+                    <div class="fa-cover-top"><span class="pin">置顶</span><span>PERFORMANCE</span></div>
+                    <div class="fa-cover-body">
+                        <strong>92s → 18s</strong>
+                        <em>REAL WORLD WEBPACK 5 MIGRATION</em>
+                    </div>
+                </div>
+                <div class="fa-body">
+                    <div class="article-tags">
+                        <span class="tag tag-tech">技术</span>
+                        <span class="tag tag-plain">Webpack</span>
+                        <span class="tag tag-plain">构建优化</span>
+                    </div>
+                    <h2>React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</h2>
+                    <p>不是换一个版本号那么简单。这篇记录了完整的量化、改造与回滚预案：持久化缓存怎么配、vendor 怎么拆、哪些 loader 会在升级后悄悄变慢。</p>
+                    <div class="article-meta">
+                        <span class="author"><span class="avatar avatar-sm" style="width:24px;height:24px;font-size:10px;">青</span>李正东</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.12.10</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>12 分钟</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>1,284</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- 置顶文章：生活 -->
+            <a class="featured-article" href="article-detail.html" data-featured="life" hidden>
+                <div class="fa-cover life">
+                    <div class="fa-cover-top"><span class="pin">推荐</span><span>LIFE</span></div>
+                    <div class="fa-cover-body">
+                        <strong>在城市里<br>练习慢下来</strong>
+                        <em>A WEEKEND BY THE EAST LAKE</em>
+                    </div>
+                </div>
+                <div class="fa-body">
+                    <div class="article-tags">
+                        <span class="tag tag-life">生活</span>
+                        <span class="tag tag-plain">城市漫游</span>
+                    </div>
+                    <h2>周末去了趟东湖：在城市里练习慢下来</h2>
+                    <p>不带电脑的一天，沿着湖边走完 12 公里。原来很多焦虑，只是走得太快时产生的错觉。</p>
+                    <div class="article-meta">
+                        <span class="author"><span class="avatar avatar-sm" style="width:24px;height:24px;font-size:10px;">青</span>李正东</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.18</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                        <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>721</span>
+                    </div>
+                </div>
+            </a>
+
+            <div class="article-cards" id="article-cards">
+                <!-- ================= 技术 ================= -->
+                <article class="article-card" data-type="tech" data-tag="React 工程化" data-date="2026-12-10">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">Webpack</span><span class="tag tag-plain">性能优化</span></div>
+                        <h3><a href="article-detail.html">React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</a></h3>
+                        <p class="desc">把“感觉变快了”变成可复现的数据：依赖升级、持久化缓存、分包策略与三个隐蔽的坑。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.12.10</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>1,284 次阅读</span>
+                            <span class="tag tag-plain">React</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>12 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="React 工程化" data-date="2026-11-26">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">Ant Design</span><span class="tag tag-plain">重构</span></div>
+                        <h3><a href="article-detail.html">用 Ant Design 4 重构后台筛选区：一次收敛 14 个重复组件</a></h3>
+                        <p class="desc">先找到重复的边界，再用 schema 表达差异。新增一个筛选条件，从改 14 个文件变成改一处配置。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.26</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>936 次阅读</span>
+                            <span class="tag tag-plain">工程化</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>9 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="Node.js" data-date="2026-11-09">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">MySQL</span><span class="tag tag-plain">Node.js</span></div>
+                        <h3><a href="article-detail.html">Express + MySQL 分页查询的三种写法与索引踩坑</a></h3>
+                        <p class="desc">LIMIT 越大越慢？用真实执行计划解释深分页，并给出延迟关联与游标分页的取舍。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.09</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>802 次阅读</span>
+                            <span class="tag tag-plain">Node.js</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>8 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="Node.js 工程化" data-date="2026-10-21">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">AI</span><span class="tag tag-plain">Node.js</span></div>
+                        <h3><a href="article-detail.html">从 0 到 1 给个人博客接入 AI 对话：提示词、流式与降级</a></h3>
+                        <p class="desc">不依赖 SDK，用 Express 代理模型请求；包含接口超时、限流与模型不可用时的兜底方案。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.10.21</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>764 次阅读</span>
+                            <span class="tag tag-plain">Node.js</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>11 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="工程化" data-date="2026-10-12">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">SCSS</span><span class="tag tag-plain">设计系统</span></div>
+                        <h3><a href="article-detail.html">用 SCSS 变量重做一套博客配色：从 37 个色值到 9 个 Token</a></h3>
+                        <p class="desc">把散落在页面里的颜色收敛为语义 Token，顺带解决暗色适配和设计稿对不上的老问题。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.10.12</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>588 次阅读</span>
+                            <span class="tag tag-plain">工程化</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>7 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="React 性能优化" data-date="2026-09-28">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">React</span><span class="tag tag-plain">Hooks</span></div>
+                        <h3><a href="article-detail.html">React Hooks 依赖数组的五个真实 Bug</a></h3>
+                        <p class="desc">从“闭包拿到旧值”到“effect 无限循环”，每个问题都附上最小复现和修复方式。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.09.28</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>693 次阅读</span>
+                            <span class="tag tag-plain">React</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>8 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="工程化" data-date="2026-09-15">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">联调</span><span class="tag tag-plain">协作</span></div>
+                        <h3><a href="article-detail.html">写给后端同学的前端联调清单：接口、错误码与空状态</a></h3>
+                        <p class="desc">一份可以直接贴进需求文档的清单，减少“接口好了但页面没法用”的返工。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.09.15</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>512 次阅读</span>
+                            <span class="tag tag-plain">协作</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="tech" data-tag="性能优化" data-date="2026-08-30">
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-tech">技术</span><span class="tag tag-plain">性能</span><span class="tag tag-plain">复盘</span></div>
+                        <h3><a href="article-detail.html">前端如何做一次有效的性能复盘</a></h3>
+                        <p class="desc">先定义“慢”的标准，再找瓶颈。附一份可直接复用的复盘模板与指标口径。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.08.30</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>647 次阅读</span>
+                            <span class="tag tag-plain">性能优化</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>10 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <!-- ================= 生活 ================= -->
+                <article class="article-card" data-type="life" data-tag="城市漫游" data-date="2026-11-18" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">城市漫游</span></div>
+                        <h3><a href="article-detail.html">周末去了趟东湖：在城市里练习慢下来</a></h3>
+                        <p class="desc">不带电脑的一天，沿着湖边走完 12 公里。原来很多焦虑，只是走得太快时产生的错觉。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.11.18</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>721 次阅读</span>
+                            <span class="tag tag-plain">城市漫游</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="复盘" data-date="2026-10-28" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">复盘</span></div>
+                        <h3><a href="article-detail.html">前端工程师的年度复盘：把“做过”写成“可复用”</a></h3>
+                        <p class="desc">不再罗列项目名称，而是回答三个问题：解决了什么、沉淀了什么、下次能更快吗。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.10.28</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>654 次阅读</span>
+                            <span class="tag tag-plain">复盘</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>7 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="读书" data-date="2026-10-06" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">读书</span></div>
+                        <h3><a href="article-detail.html">读《纳瓦尔宝典》：把注意力当成资产</a></h3>
+                        <p class="desc">书里最打动我的不是财富公式，而是“用判断力赚钱”和“把自己产品化”这两件事。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.10.06</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>498 次阅读</span>
+                            <span class="tag tag-plain">读书</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>5 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="生活" data-date="2026-09-20" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">日常</span></div>
+                        <h3><a href="article-detail.html">搬家之后，我重新布置了一张书桌</a></h3>
+                        <p class="desc">桌面越空，注意力越集中。记录一次从“什么都想放”到“只留三样”的整理过程。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.09.20</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>386 次阅读</span>
+                            <span class="tag tag-plain">日常</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>4 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="随笔" data-date="2026-09-02" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">随笔</span></div>
+                        <h3><a href="article-detail.html">给三年前的自己写一封信</a></h3>
+                        <p class="desc">那时候你正在纠结要不要离开舒适区。现在可以告诉你：会怕，但值得。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.09.02</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>573 次阅读</span>
+                            <span class="tag tag-plain">随笔</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="城市漫游" data-date="2026-08-18" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">城市漫游</span></div>
+                        <h3><a href="article-detail.html">在武汉的第三个秋天</a></h3>
+                        <p class="desc">从光谷到汉口，从加班到散步。一座城市住久了，才慢慢长出属于自己的路线。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.08.18</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>421 次阅读</span>
+                            <span class="tag tag-plain">城市漫游</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>4 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="生活实验" data-date="2026-07-30" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">生活实验</span></div>
+                        <h3><a href="article-detail.html">一次断网 48 小时的实验</a></h3>
+                        <p class="desc">没有消息、没有热搜、没有短视频。第一天难受，第二天才真正安静下来。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.07.30</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>358 次阅读</span>
+                            <span class="tag tag-plain">生活实验</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>5 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+
+                <article class="article-card" data-type="life" data-tag="读书" data-date="2026-07-12" hidden>
+                    <div class="card-main">
+                        <div class="article-tags"><span class="tag tag-life">生活</span><span class="tag tag-plain">读书</span></div>
+                        <h3><a href="article-detail.html">读《被讨厌的勇气》：课题分离不是冷漠</a></h3>
+                        <p class="desc">分清“谁的课题”，不是不管别人，而是不再用别人的评价惩罚自己。</p>
+                        <div class="article-meta">
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"></use></svg>2026.07.12</span>
+                            <span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"></use></svg>466 次阅读</span>
+                            <span class="tag tag-plain">读书</span>
+                        </div>
+                    </div>
+                    <div class="card-side">
+                        <span class="read-time"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-clock"></use></svg>6 分钟</span>
+                        <span class="card-arrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrowRight"></use></svg></span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="state-box" id="empty-state" hidden>
+                <div class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></div>
+                <h3 id="empty-title">这个栏目还没有文章</h3>
+                <p id="empty-desc">第一篇文章正在路上。你可以先去其他栏目逛逛，或者留言告诉我你想看什么。</p>
+                <div style="display:flex;gap:10px;">
+                    <button class="btn btn-primary btn-sm" type="button" onclick="location.href='index.html'">回首页</button>
+                    <button class="btn btn-ghost btn-sm" type="button" onclick="location.href='guestbook.html'">去留言</button>
+                </div>
+            </div>
+
+            <div class="state-box is-error" id="error-state" hidden>
+                <div class="state-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></div>
+                <h3>文章列表加载失败</h3>
+                <p>网络似乎开小差了。请检查连接后重试；如果多次失败，可以稍后再来。</p>
+                <button class="btn btn-primary btn-sm" type="button" id="retry-btn">
+                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-refresh"></use></svg>重新加载
+                </button>
+            </div>
+
+            <div class="article-skeleton" id="skeleton" hidden>
+                <div class="skeleton-card">
+                    <div class="sk sk-line title"></div>
+                    <div class="sk sk-line w-85"></div>
+                    <div class="sk sk-line short"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="sk sk-line title"></div>
+                    <div class="sk sk-line w-100"></div>
+                    <div class="sk sk-line short"></div>
+                </div>
+                <div class="skeleton-card">
+                    <div class="sk sk-line title"></div>
+                    <div class="sk sk-line w-60"></div>
+                    <div class="sk sk-line short"></div>
+                </div>
+            </div>
+
+            <div class="pagination" id="pagination">
+                <span class="pagination-total" id="pagination-total">第 1-5 篇 / 共 8 篇</span>
+                <div class="pager" id="pager"></div>
+            </div>
+
+            <div class="load-more-tip">上拉加载更多 · 已经到底了</div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="side-card">
+                <div class="side-title"><h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"></use></svg>栏目导航</h4></div>
+                <div class="column-nav">
+                    <a href="articles.html?type=tech" class="is-active" data-column-link="tech">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-code"></use></svg>技术笔记<span>8 篇</span>
+                    </a>
+                    <a href="articles.html?type=life" data-column-link="life">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-heart"></use></svg>生活随笔<span>8 篇</span>
+                    </a>
+                    <a href="guestbook.html">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"></use></svg>留言板<span>128</span>
+                    </a>
+                    <a href="resume.html">
+                        <svg class="icon icon-sm" aria-hidden="true"><use href="#i-user"></use></svg>关于作者<span>简历</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title">
+                    <h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"></use></svg>本栏目热门</h4>
+                    <span class="tag tag-suggest" title="需阅读量数据">建议新增</span>
+                </div>
+                <div class="rank-list" data-rank="tech">
+                    <div class="rank-item"><span class="rank-no">1</span><div><a href="article-detail.html">React 17 项目迁移 Webpack 5：构建时间从 92s 到 18s</a><span class="rank-meta">1,284 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">2</span><div><a href="article-detail.html">用 Ant Design 4 重构后台筛选区</a><span class="rank-meta">936 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">3</span><div><a href="article-detail.html">Express + MySQL 分页查询的三种写法</a><span class="rank-meta">802 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">4</span><div><a href="article-detail.html">从 0 到 1 给个人博客接入 AI 对话</a><span class="rank-meta">764 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">5</span><div><a href="article-detail.html">React Hooks 依赖数组的五个真实 Bug</a><span class="rank-meta">693 次阅读</span></div></div>
+                </div>
+                <div class="rank-list" data-rank="life" hidden>
+                    <div class="rank-item"><span class="rank-no">1</span><div><a href="article-detail.html">周末去了趟东湖：在城市里练习慢下来</a><span class="rank-meta">721 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">2</span><div><a href="article-detail.html">前端工程师的年度复盘：把“做过”写成“可复用”</a><span class="rank-meta">654 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">3</span><div><a href="article-detail.html">给三年前的自己写一封信</a><span class="rank-meta">573 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">4</span><div><a href="article-detail.html">读《纳瓦尔宝典》：把注意力当成资产</a><span class="rank-meta">498 次阅读</span></div></div>
+                    <div class="rank-item"><span class="rank-no">5</span><div><a href="article-detail.html">读《被讨厌的勇气》：课题分离不是冷漠</a><span class="rank-meta">466 次阅读</span></div></div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <div class="side-title"><h4><svg class="icon icon-sm" aria-hidden="true"><use href="#i-tag"></use></svg>标签云</h4></div>
+                <div class="tag-cloud">
+                    <a href="articles.html?type=tech">React <em>6</em></a>
+                    <a href="articles.html?type=tech">Webpack <em>4</em></a>
+                    <a href="articles.html?type=tech">Ant Design <em>3</em></a>
+                    <a href="articles.html?type=tech">MySQL <em>3</em></a>
+                    <a href="articles.html?type=tech">Node.js <em>3</em></a>
+                    <a href="articles.html?type=tech">性能优化 <em>3</em></a>
+                    <a href="articles.html?type=life">读书 <em>3</em></a>
+                    <a href="articles.html?type=life">复盘 <em>2</em></a>
+                </div>
+            </div>
+
+            <div class="side-card subscribe-card">
+                <h4>订阅更新</h4>
+                <p>新文章发布时收到一封邮件，不发广告。</p>
+                <form class="subscribe-inline" data-subscribe>
+                    <input type="email" placeholder="输入邮箱" aria-label="邮箱地址" required>
+                    <button class="btn btn-primary" type="submit">订阅</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+    var COLUMNS = {
+        tech: {
+            name: '技术笔记',
+            eyebrow: 'COLUMN · TECH',
+            updated: '2026.12.10',
+            avg: '8',
+            desc: '记录前端开发、工具链与后端协作中的实践和思考。从 React 到 Node.js，从 Webpack 到数据库，每一篇都来自真实项目，尽量给出可复现的步骤与取舍。'
+        },
+        life: {
+            name: '生活随笔',
+            eyebrow: 'COLUMN · LIFE',
+            updated: '2026.11.18',
+            avg: '5',
+            desc: '生活不止代码，还有诗和远方。这里分享日常感悟、读书笔记、城市漫游与一些无用的思考，以及那些与技术无关却同样珍贵的瞬间。'
+        }
+    };
+    var PAGE_SIZE = 5;
+    var column = (new URLSearchParams(location.search).get('type') === 'life') ? 'life' : 'tech';
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#article-cards .article-card'));
+    var featured = Array.prototype.slice.call(document.querySelectorAll('[data-featured]'));
+    var searchInput = document.getElementById('search-input');
+    var sortSelect = document.getElementById('sort-select');
+    var tagBox = document.getElementById('tag-filter');
+    var resultText = document.getElementById('result-text');
+    var liveFilter = document.getElementById('live-filter');
+    var empty = document.getElementById('empty-state');
+    var emptyTitle = document.getElementById('empty-title');
+    var emptyDesc = document.getElementById('empty-desc');
+    var errorState = document.getElementById('error-state');
+    var skeleton = document.getElementById('skeleton');
+    var pagination = document.getElementById('pagination');
+    var pager = document.getElementById('pager');
+    var totalText = document.getElementById('pagination-total');
+    var cardsBox = document.getElementById('article-cards');
+    var state = { tag: 'all', keyword: '', page: 1, mode: 'normal' };
+
+    function syncColumn() {
+        var info = COLUMNS[column];
+        document.title = info.name + ' · 青春的脚步';
+        document.getElementById('crumb-current').textContent = info.name;
+        document.getElementById('hero-title').textContent = info.name;
+        document.getElementById('hero-eyebrow').textContent = info.eyebrow;
+        document.getElementById('hero-desc').textContent = info.desc;
+        document.getElementById('hero-count').textContent = '8';
+        document.getElementById('hero-updated').textContent = info.updated;
+        document.getElementById('hero-avg').textContent = info.avg;
+        document.getElementById('hero-glyph').classList.toggle('life', column === 'life');
+        document.getElementById('hero-glyph').innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + (column === 'life' ? 'heart' : 'code') + '"></use></svg>';
+        document.querySelectorAll('[data-column]').forEach(function (a) {
+            a.classList.toggle('is-active', a.getAttribute('data-column') === column);
+        });
+        document.querySelectorAll('[data-column-link]').forEach(function (a) {
+            a.classList.toggle('is-active', a.getAttribute('data-column-link') === column);
+        });
+        document.querySelectorAll('[data-rank]').forEach(function (el) {
+            el.hidden = el.getAttribute('data-rank') !== column;
+        });
+        featured.forEach(function (f) {
+            f.hidden = f.getAttribute('data-featured') !== column;
+        });
+        document.querySelectorAll('[data-featured]').forEach(function (f) {
+            f.style.display = f.getAttribute('data-featured') === column ? '' : 'none';
+        });
+        // 标签筛选在当前栏目下仅保留有意义的标签
+        var tags = {};
+        cards.filter(function (c) { return c.getAttribute('data-type') === column; }).forEach(function (c) {
+            c.getAttribute('data-tag').split(' ').forEach(function (t) { tags[t] = true; });
+        });
+        tagBox.querySelectorAll('[data-tag]').forEach(function (btn) {
+            var t = btn.getAttribute('data-tag');
+            btn.hidden = t !== 'all' && !tags[t];
+        });
+    }
+
+    function filtered() {
+        var kw = state.keyword.trim().toLowerCase();
+        return cards.filter(function (card) {
+            if (card.getAttribute('data-type') !== column) return false;
+            if (state.tag !== 'all' && card.getAttribute('data-tag').indexOf(state.tag) === -1) return false;
+            if (kw && card.textContent.toLowerCase().indexOf(kw) === -1) return false;
+            return true;
+        });
+    }
+
+    function render() {
+        var list = filtered();
+        if (sortSelect.value === 'asc') {
+            list.sort(function (a, b) { return a.getAttribute('data-date') < b.getAttribute('data-date') ? -1 : 1; });
+        } else {
+            list.sort(function (a, b) { return a.getAttribute('data-date') > b.getAttribute('data-date') ? -1 : 1; });
+        }
+        cards.forEach(function (c) { c.hidden = true; });
+        var maxPage = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+        if (state.page > maxPage) state.page = maxPage;
+        var start = (state.page - 1) * PAGE_SIZE;
+        var pageItems = list.slice(start, start + PAGE_SIZE);
+        pageItems.forEach(function (c) { c.hidden = false; });
+
+        var hasFilter = state.tag !== 'all' || state.keyword.trim() !== '';
+        liveFilter.hidden = !hasFilter;
+        liveFilter.textContent = hasFilter
+            ? '筛选中：' + (state.tag === 'all' ? '' : state.tag + ' · ') + (state.keyword.trim() ? '“' + state.keyword.trim() + '”' : '') + ' ✕'
+            : '';
+
+        if (state.mode !== 'normal') {
+            cardsBox.hidden = true;
+            pagination.hidden = true;
+            empty.hidden = state.mode !== 'empty';
+            errorState.hidden = state.mode !== 'error';
+            skeleton.hidden = state.mode !== 'loading';
+            resultText.innerHTML = state.mode === 'loading' ? '正在加载文章…' : '共 <strong>0</strong> 篇';
+            return;
+        }
+
+        cardsBox.hidden = false;
+        pagination.hidden = false;
+        skeleton.hidden = true;
+        errorState.hidden = true;
+
+        if (list.length === 0) {
+            cardsBox.hidden = true;
+            pagination.hidden = true;
+            empty.hidden = false;
+            var isSearch = state.keyword.trim() !== '' || state.tag !== 'all';
+            emptyTitle.textContent = isSearch ? '没有找到匹配的文章' : '这个栏目还没有文章';
+            emptyDesc.textContent = isSearch
+                ? '试试更短的关键词，或清除标签筛选。也可以直接在留言板告诉我想看什么。'
+                : '第一篇文章正在路上。你可以先去其他栏目逛逛，或者留言告诉我你想看什么。';
+            resultText.innerHTML = '共 <strong>0</strong> 篇文章';
+            return;
+        }
+
+        empty.hidden = true;
+        resultText.innerHTML = '共 <strong>' + list.length + '</strong> 篇 · 当前显示第 ' + (start + 1) + '-' + (start + pageItems.length) + ' 篇';
+        totalText.textContent = '第 ' + (start + 1) + '-' + (start + pageItems.length) + ' 篇 / 共 ' + list.length + ' 篇';
+
+        var html = '<button type="button" class="' + (state.page === 1 ? 'disabled' : '') + '" data-page="' + (state.page - 1) + '" aria-label="上一页">‹</button>';
+        for (var i = 1; i <= maxPage; i++) {
+            html += '<button type="button" class="page-num ' + (i === state.page ? 'is-active' : '') + (i > 3 ? ' extra' : '') + '" data-page="' + i + '">' + i + '</button>';
+        }
+        html += '<button type="button" class="' + (state.page === maxPage ? 'disabled' : '') + '" data-page="' + (state.page + 1) + '" aria-label="下一页">›</button>';
+        pager.innerHTML = html;
+    }
+
+    function setMode(mode) {
+        if (mode === 'loading') {
+            state.mode = 'loading';
+            render();
+            setTimeout(function () {
+                if (state.mode === 'loading') { state.mode = 'normal'; render(); }
+            }, 1600);
+            return;
+        }
+        state.mode = mode;
+        render();
+    }
+
+    searchInput.addEventListener('input', function () {
+        state.keyword = searchInput.value;
+        state.page = 1;
+        if (state.mode !== 'normal') state.mode = 'normal';
+        render();
+    });
+    sortSelect.addEventListener('change', function () { render(); });
+    tagBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tag]');
+        if (!btn || btn.hidden) return;
+        state.tag = btn.getAttribute('data-tag');
+        state.page = 1;
+        tagBox.querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        render();
+    });
+    liveFilter.addEventListener('click', function () {
+        state.tag = 'all';
+        state.keyword = '';
+        state.page = 1;
+        searchInput.value = '';
+        tagBox.querySelectorAll('.chip').forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-tag') === 'all'); });
+        render();
+    });
+    pager.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-page]');
+        if (!btn || btn.classList.contains('disabled')) return;
+        state.page = Number(btn.getAttribute('data-page'));
+        render();
+        window.scrollTo({ top: document.querySelector('.articles-layout').offsetTop - 90, behavior: 'smooth' });
+    });
+    document.getElementById('retry-btn').addEventListener('click', function () {
+        setMode('loading');
+    });
+
+    window.PROTO = {
+        states: [
+            { key: 'normal', label: '正常' },
+            { key: 'loading', label: '加载中' },
+            { key: 'empty', label: '空数据' },
+            { key: 'error', label: '加载失败' }
+        ],
+        set: function (mode) {
+            if (mode === 'normal') { state.mode = 'normal'; render(); }
+            else if (mode === 'loading') setMode('loading');
+            else setMode(mode);
+        }
+    };
+
+    syncColumn();
+    render();
+})();
+</script>
+</body>
+</html>
