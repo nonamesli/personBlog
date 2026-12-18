@@ -1,0 +1,48 @@
+// 设计 token：编译期 SCSS 变量只用于断点/间距，颜色与圆角统一走 CSS 变量
+$bp-wide: 1080px;
+$bp-desktop: 960px;
+$bp-tablet: 768px;
+$bp-mobile: 560px;
+
+:root {
+  --primary: #6366f1;
+  --primary-600: #4f46e5;
+  --primary-700: #4338ca;
+  --primary-50: #eef2ff;
+  --primary-100: #e0e7ff;
+  --violet: #8b5cf6;
+  --pink: #ec4899;
+  --success: #10b981;
+  --success-50: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-50: #fffbeb;
+  --danger: #ef4444;
+  --danger-50: #fef2f2;
+
+  --text-1: #111827;
+  --text-2: #374151;
+  --text-3: #6b7280;
+  --text-4: #9ca3af;
+  --border: #e9ebf2;
+  --border-strong: #dcdfe9;
+  --bg-page: #f6f7fb;
+  --bg-soft: #fafbfe;
+  --white: #ffffff;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow-2: 0 4px 16px rgba(17, 24, 39, 0.08);
+  --shadow-3: 0 16px 40px rgba(79, 70, 229, 0.12);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+  --header-h: 64px;
+  --container: 1180px;
+}
